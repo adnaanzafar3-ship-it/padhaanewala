@@ -22,6 +22,14 @@ if grep -q 'REPLACE_WITH' .env.ec2; then
     exit 1
 fi
 
+# seed_mock_tests.py reads this file through a read-only bind mount. Missing it
+# is a deterministic failure that would otherwise crash-loop the container
+# forever, so catch it here with a message that names the file.
+if [ ! -f frontend/lib/data/mockTests.json ]; then
+    echo "frontend/lib/data/mockTests.json is missing; clone the full repository." >&2
+    exit 1
+fi
+
 export EC2_HOST="${EC2_HOST:-$(curl -fsS --max-time 5 http://169.254.169.254/latest/meta-data/public-ipv4 2>/dev/null || echo localhost)}"
 echo "[deploy] EC2_HOST=$EC2_HOST"
 echo "[deploy] building and starting backend on http://${EC2_HOST}:3000/health"

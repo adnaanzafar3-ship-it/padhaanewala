@@ -80,8 +80,14 @@ services:
       # Absolute path; only writable mount in the image. Survives rebuilds.
       MEDIA_ROOT: /var/lib/padhaanewala/media
       MEDIA_URL_PREFIX: /api/v1/media/files
+
+      # The backend image's build context is `backend/`, so it cannot contain
+      # frontend/lib/data/mockTests.json. seed_mock_tests.py reads this variable
+      # and needs the read-only bind mount below to find the source file.
+      MOCK_TESTS_JSON: /opt/padhaanewala/mockTests.json
     volumes:
       - media:/var/lib/padhaanewala/media
+      - ./frontend/lib/data/mockTests.json:/opt/padhaanewala/mockTests.json:ro
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health || exit 1"]
       interval: 30s
