@@ -19,13 +19,30 @@
 
 set -e
 
+# External databases (Render's free tier in particular) go idle and can refuse
+# the first connection while waking up. Set DB_WAIT_ATTEMPTS > 0 to retry before
+# giving up. Default 0 keeps the local Compose path fast and fail-fast.
+_ATTEMPTS="${DB_WAIT_ATTEMPTS:-0}"
+case "$_ATTEMPTS" in
+    ''|*[!0-9]*) _ATTEMPTS=0 ;;
+esac
+
 if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
     echo "[entrypoint] running database migrations"
-    # `sqlalchemy.url` in alembic.ini is a placeholder; env.py overrides it from
-    # Settings, which reads DATABASE_URL/DB_* — supplied as Compose environment.
-    # No wait loop here: Compose already gates the backend on db being
-    # `service_healthy`, so a retry loop would only hide a genuine failure.
-    alembic upgrade head
+    if [ "$_ATTEMPTS" -gt 0 ]; then
+        _i=1
+        until alembic upgrade head; do
+            if [ "$_i" -ge "$_ATTEMPTS" ]; then
+                echo "[entrypoint] migrations failed after $_ATTEMPTS attempts" >&2
+                exit 1
+            fi
+            echo "[entrypoint] database not ready (attempt $_i/$_ATTEMPTS); retrying in 5s"
+            _i=$((_i + 1))
+            sleep 5
+        done
+    else
+        alembic upgrade head
+    fi
     echo "[entrypoint] migrations complete"
 else
     echo "[entrypoint] skipping migrations (RUN_MIGRATIONS=${RUN_MIGRATIONS:-})"
@@ -48,21 +65,30 @@ fi
 # then set it back.
 if [ "${RUN_SEEDS:-false}" = "true" ]; then
     echo "[entrypoint] seeding reference data"
-    # Order matters: roles gate registration, locations and colleges reference
-    # states, and courses are attached to colleges. Each script is idempotent.
+    # Order matters: roles gate registration, locations and universities are the
+    # parents of colleges, scholarships need states, and mock tests need exams.
+    # Each script is idempotent.
     for script in \
         seed_roles.py \
         seed_locations.py \
-        seed_colleges_courses.py \
         seed_universities.py \
+        seed_colleges_courses.py \
+        seed_scholarships.py \
         seed_exams.py \
-        seed_scholarships.py
+        seed_mock_tests.py
     do
         echo "[entrypoint]   $script"
         python "scripts/$script"
     done
+
+    # Bootstrap the first superadmin only when a password was supplied. The
+    # script is idempotent: an existing account keeps its password unless
+    # --reset-password is passed explicitly.
+    if [ -n "${ADMIN_PASSWORD:-}" ]; then
+        echo "[entrypoint]   seed_admin.py"
+        python scripts/seed_admin.py
+    fi
     echo "[entrypoint] seeds complete"
-    echo "[entrypoint] bootstrap the first admin with: python scripts/seed_admin.py"
 else
     echo "[entrypoint] skipping seeds (RUN_SEEDS=${RUN_SEEDS:-false})"
 fi

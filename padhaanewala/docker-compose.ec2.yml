@@ -1,0 +1,98 @@
+# Padhaanewala — backend-only EC2 stack.
+#
+#   Internet :3000 ──> backend:8000 ──> Render PostgreSQL (external, SSL)
+#                              └──────> redis:6379  (local to this EC2 box)
+#
+# Unlike docker-compose.prod.yml this file publishes a port, because there is no
+# Caddy/frontend in front of it yet. The host port is fixed at 3000 as requested;
+# the container still listens on 8000, which is what the image's CMD and
+# healthcheck expect. Map 3000 -> 8000 rather than changing uvicorn's port so the
+# same image works in the full production stack unchanged.
+#
+# Only the backend publishes a port. Redis stays on the internal network, so it
+# cannot be reached from the internet even though it runs on this machine.
+#
+# EC2_HOST is interpolated from the shell (the deploy script reads it from the
+# instance metadata service). It is used for Host-header validation, CORS and
+# generated URLs. If you run Compose by hand, export it first.
+
+name: padhaanewala-ec2
+
+services:
+  # ------------------------------------------------------------------------- #
+  # redis — local, internal only
+  # ------------------------------------------------------------------------- #
+  redis:
+    image: redis@sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf
+    restart: unless-stopped
+    # Rate-limit counters only. No persistence: an AOF/RDB would add a disk
+    # write per request and restore nothing useful after a restart.
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - noeviction
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    networks:
+      - internal
+
+  # ------------------------------------------------------------------------- #
+  # backend — FastAPI, published on host port 3000
+  # ------------------------------------------------------------------------- #
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: padhaanewala-backend:ec2
+    restart: unless-stopped
+    env_file:
+      - .env.ec2
+    ports:
+      - "3000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      # Derived from the instance's public IP so a box with no domain name
+      # still passes TrustedHostMiddleware and CORS. Override EC2_HOST if you
+      # later put a domain in front of the API.
+      APP_URL: "http://${EC2_HOST:-localhost}:3000"
+      API_URL: "http://${EC2_HOST:-localhost}:3000"
+      CORS_ORIGINS: "http://${EC2_HOST:-localhost}:3000"
+      ALLOWED_HOSTS: "${EC2_HOST:-localhost},localhost,127.0.0.1"
+
+      # No reverse proxy in this topology, so the socket peer is the client.
+      TRUSTED_PROXY_HOPS: "0"
+
+      REDIS_URL: redis://redis:6379/0
+      RATE_LIMIT_ENABLED: "true"
+
+      # Absolute path; only writable mount in the image. Survives rebuilds.
+      MEDIA_ROOT: /var/lib/padhaanewala/media
+      MEDIA_URL_PREFIX: /api/v1/media/files
+    volumes:
+      - media:/var/lib/padhaanewala/media
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    networks:
+      - internal
+
+volumes:
+  media:
+
+networks:
+  internal:
