@@ -21,9 +21,7 @@ import { cache } from "react";
 const RAW_BACKEND = (
   process.env.BACKEND_URL ||
   process.env.NEXT_PUBLIC_API_URL ||
-  // IPv4 loopback, not `localhost` — see next.config.ts for why the name can
-  // resolve to a different service on a developer machine.
-  "http://127.0.0.1:8000"
+  "https://api.padhaanewala.com/"
 ).replace(/\/api\/v1\/?$/, "");
 
 export const SERVER_API = `${RAW_BACKEND.replace(/\/+$/, "")}/api/v1`;

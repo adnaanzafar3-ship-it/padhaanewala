@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 const BACKEND = (
   process.env.BACKEND_URL ||
   process.env.NEXT_PUBLIC_API_URL ||
-  "http://127.0.0.1:8000"
+  "https://api.padhaanewala.com/"
 ).replace(/\/+$/, "");
 
 const API = BACKEND.endsWith("/api/v1") ? BACKEND : `${BACKEND}/api/v1`;

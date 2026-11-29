@@ -13,7 +13,7 @@
 const BACKEND = (
   process.env.BACKEND_URL ||
   process.env.NEXT_PUBLIC_API_URL ||
-  "http://127.0.0.1:8000"
+  "https://api.padhaanewala.com/"
 )
   .replace(/\/api\/v1\/?$/, "")
   .replace(/\/+$/, "");
