@@ -46,9 +46,7 @@ services:
     networks:
       - internal
 
-  # ------------------------------------------------------------------------- #
-  # backend — FastAPI, published on host port 3000
-  # ------------------------------------------------------------------------- #
+  
   backend:
     build:
       context: ./backend

@@ -83,7 +83,11 @@ Admin login: `contact@padhaanewala.com` with the `ADMIN_PASSWORD` value from
 # Logs
 docker compose -f docker-compose.ec2.yml logs -f backend
 
-# Restart after editing .env.ec2
+# Restart after editing .env.ec2. Export EC2_HOST first: the compose file
+# interpolates it into ALLOWED_HOSTS / CORS / APP_URL, and plain `docker compose`
+# has no access to the value deploy.sh detects. Without it, external requests
+# fail with `400 Invalid host header`.
+export EC2_HOST="$(curl -fsS http://169.254.169.254/latest/meta-data/public-ipv4)"
 docker compose -f docker-compose.ec2.yml up -d --force-recreate
 
 # Stop everything
