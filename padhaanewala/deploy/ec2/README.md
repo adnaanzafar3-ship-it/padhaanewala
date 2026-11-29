@@ -2,8 +2,9 @@
 
 Runs the FastAPI backend on an AWS EC2 instance, connected to the external
 Render PostgreSQL database you supplied. Redis runs as a local container on the
-same EC2 box — no external Redis is needed. The API is reachable on **port 3000**
-of the instance (`http://<EC2_PUBLIC_IP>:3000`).
+same EC2 box — no external Redis is needed. The backend listens on **port 3000**
+of the instance; the public API is served through Cloudflare Tunnel at
+`https://api.padhaanewala.com`.
 
 ## Why `APP_ENV=staging`
 
@@ -64,15 +65,16 @@ The script:
 3. Starts Redis (internal only) and the backend on host port 3000.
 4. On container start, the entrypoint runs `alembic upgrade head`, then all seed
    scripts and the superadmin bootstrap, then uvicorn.
-5. Waits for `http://127.0.0.1:3000/health` and prints the public URL.
+5. Waits for `http://127.0.0.1:3000/health` and prints the detected origin URL.
 
-Verify from anywhere:
+Verify through Cloudflare Tunnel:
 
 ```bash
-curl http://<EC2_PUBLIC_IP>:3000/health
+curl -fsS https://api.padhaanewala.com/health
+curl -fsS https://api.padhaanewala.com/api/v1/stats/catalog
 ```
 
-Expected: `{"status":"ok","checks":{"database":{"ok":true},"redis":{"ok":true}}}`
+Expected: `/health` returns `{"status":"ok","checks":{"database":{"ok":true},"redis":{"ok":true}}}`. Neither endpoint may return `400 Invalid host header`.
 
 Admin login: `contact@padhaanewala.com` with the `ADMIN_PASSWORD` value from
 `.env.ec2` (do not paste that password into chat or commit it).
@@ -84,9 +86,9 @@ Admin login: `contact@padhaanewala.com` with the `ADMIN_PASSWORD` value from
 docker compose -f docker-compose.ec2.yml logs -f backend
 
 # Restart after editing .env.ec2. Export EC2_HOST first: the compose file
-# interpolates it into ALLOWED_HOSTS / CORS / APP_URL, and plain `docker compose`
-# has no access to the value deploy.sh detects. Without it, external requests
-# fail with `400 Invalid host header`.
+# interpolates it into ALLOWED_HOSTS, and plain `docker compose` has no access
+# to the value deploy.sh detects. Cloudflare hostname configuration is static
+# in docker-compose.ec2.yml.
 export EC2_HOST="$(curl -fsS http://169.254.169.254/latest/meta-data/public-ipv4)"
 docker compose -f docker-compose.ec2.yml up -d --force-recreate
 
@@ -120,5 +122,6 @@ container logs rather than silently lost.
 - The Render URL already includes `sslmode=require`; do not remove it.
 - The image pins a **linux/amd64** base digest. Use an amd64 EC2 instance type
   (e.g. t3.micro) or repin the digest for Graviton/arm64.
-- This stack exposes the API directly. Put Caddy or an ALB with TLS in front of
-  it before treating it as a public production endpoint.
+- This stack publishes only the internal origin port. Cloudflare Tunnel is the
+  TLS entry point for `https://api.padhaanewala.com`; keep the origin port
+  restricted to the tunnel and local health checks.

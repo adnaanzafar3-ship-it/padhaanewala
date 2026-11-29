@@ -13,8 +13,10 @@
 # cannot be reached from the internet even though it runs on this machine.
 #
 # EC2_HOST is interpolated from the shell (the deploy script reads it from the
-# instance metadata service). It is used for Host-header validation, CORS and
-# generated URLs. If you run Compose by hand, export it first.
+# instance metadata service) and remains in ALLOWED_HOSTS for direct-origin
+# checks. Cloudflare Tunnel serves the public API at api.padhaanewala.com, so
+# that hostname is explicitly allowed as well. If you run Compose by hand,
+# export EC2_HOST first.
 
 name: padhaanewala-ec2
 
@@ -61,16 +63,21 @@ services:
       redis:
         condition: service_healthy
     environment:
-      # Derived from the instance's public IP so a box with no domain name
-      # still passes TrustedHostMiddleware and CORS. Override EC2_HOST if you
-      # later put a domain in front of the API.
-      APP_URL: "http://${EC2_HOST:-localhost}:3000"
-      API_URL: "http://${EC2_HOST:-localhost}:3000"
-      CORS_ORIGINS: "http://${EC2_HOST:-localhost}:3000"
-      ALLOWED_HOSTS: "${EC2_HOST:-localhost},localhost,127.0.0.1"
+      # Cloudflare Tunnel forwards the public API hostname to the published
+      # host port, preserving the original Host header. FastAPI's
+      # TrustedHostMiddleware therefore sees `api.padhaanewala.com`; keeping it
+      # out of ALLOWED_HOSTS makes every request fail with 400 before it reaches
+      # a route. EC2_HOST and loopback remain allowed for direct health checks
+      # while bring-up and debugging.
+      APP_URL: "https://api.padhaanewala.com"
+      API_URL: "https://api.padhaanewala.com"
+      CORS_ORIGINS: "https://padhaanewala.com,https://www.padhaanewala.com"
+      ALLOWED_HOSTS: "${EC2_HOST:-localhost},localhost,127.0.0.1,api.padhaanewala.com"
 
-      # No reverse proxy in this topology, so the socket peer is the client.
-      TRUSTED_PROXY_HOPS: "0"
+      # Cloudflare is one reverse proxy in front of the app. With 0 the backend
+      # would record Cloudflare's IP rather than the client's for rate limiting
+      # and audit logs.
+      TRUSTED_PROXY_HOPS: "1"
 
       REDIS_URL: redis://redis:6379/0
       RATE_LIMIT_ENABLED: "true"

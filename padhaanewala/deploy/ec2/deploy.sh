@@ -3,9 +3,9 @@
 #
 #   ./deploy/ec2/deploy.sh
 #
-# Reads the instance's public IPv4 so Host-header validation, CORS and generated
-# URLs work on a box that has no domain name yet. Set EC2_HOST explicitly to
-# override the detection (e.g. once a domain exists).
+# Reads the instance's public IPv4 so direct-origin Health checks keep working.
+# The public API is served through Cloudflare Tunnel at api.padhaanewala.com;
+# set EC2_HOST explicitly only when you want to override the detected IP.
 
 set -euo pipefail
 
