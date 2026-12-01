@@ -808,7 +808,7 @@ function LoginFormContent() {
           </Button>
         </form>
 
-        {mode === "login" && (
+        {(mode === "login" || mode === "signup") && (
           <>
             <div className="my-6 flex items-center gap-3">
               <span className="h-px flex-1 bg-gray-200" aria-hidden="true" />

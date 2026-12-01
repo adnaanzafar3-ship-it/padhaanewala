@@ -125,14 +125,16 @@ describe("Google sign-in link", () => {
     expect(googleLink()?.getAttribute("href")).toBe("/api/v1/auth/google/login");
   });
 
-  it("is not offered while signing up or entering an OTP", () => {
-    for (const mode of ["signup", "otp"]) {
-      at(`?mode=${mode}`);
-      act(() => root.render(<LoginPage />));
-      expect(googleLink()).toBeNull();
-      act(() => root.unmount());
-      root = createRoot(container);
-    }
+  it("is not offered while entering an OTP, but is available on signup", () => {
+    at("?mode=signup");
+    act(() => root.render(<LoginPage />));
+    expect(googleLink()).not.toBeNull();
+    act(() => root.unmount());
+    root = createRoot(container);
+
+    at("?mode=otp");
+    act(() => root.render(<LoginPage />));
+    expect(googleLink()).toBeNull();
   });
 
   it("explains a failed Google callback and offers the password fallback", () => {
