@@ -38,8 +38,22 @@ class User(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
-    mobile: Mapped[str] = mapped_column(String(20), unique=True, index=True)
-    password_hash: Mapped[str] = mapped_column(String(255))
+    # A Google-only account has neither an Indian mobile number nor a local
+    # password. PostgreSQL's UNIQUE constraint allows multiple NULLs, so making
+    # these nullable does not weaken uniqueness for password accounts.
+    mobile: Mapped[str | None] = mapped_column(
+        String(20), unique=True, index=True, nullable=True
+    )
+    password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    # Stable, opaque Google subject id. This — never the email address — is the
+    # primary key for an already-linked account: email can change at Google and
+    # is case-insensitive, while `sub` cannot.
+    google_sub: Mapped[str | None] = mapped_column(
+        String(255), unique=True, index=True, nullable=True
+    )
+    # Display-only avatar URL. Stored so the UI does not call Google on every
+    # render; never used for authentication or account matching.
+    profile_picture: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     is_email_verified: Mapped[bool] = mapped_column(Boolean, default=False)
     is_mobile_verified: Mapped[bool] = mapped_column(Boolean, default=False)

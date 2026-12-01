@@ -72,11 +72,53 @@ const readLocationParams = () =>
  * handler validates it again.
  */
 export function nextPathFromLocation() {
+  return safeNextParam() ?? "/";
+}
+
+/**
+ * The same validation, but `null` when there is no usable destination.
+ *
+ * The Google link omits `?next=` in that case so the backend applies its own
+ * `/dashboard` default. Sending `/` instead would silently override it.
+ */
+export function safeNextParam(): string | null {
   const next = readLocationParams().get("next");
   if (!next || !/^\/(?!\/)/.test(next) || next.includes("\\") || /[\r\n]/.test(next)) {
-    return "/";
+    return null;
   }
   return next;
+}
+
+/**
+ * Google's four-colour "G". Inline because it is a brand mark, not part of the
+ * project's icon set. Decorative: the link text already names the provider.
+ */
+function GoogleMark({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        fill="#4285F4"
+        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+      />
+    </svg>
+  );
 }
 
 export default function LoginPage() {
@@ -115,6 +157,10 @@ function LoginFormContent() {
   }>({});
   const [serverError, setServerError] = useState("");
   const [fallbackNext, setFallbackNext] = useState("/");
+  // An <a> must have a hydration-stable href. Derive the Google destination in
+  // the same mount transition as `fallbackNext` instead of reading
+  // window.location during render.
+  const [googleNext, setGoogleNext] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   /**
    * Synchronous submit guard. `loading` only exists after a React state update,
@@ -153,12 +199,20 @@ function LoginFormContent() {
     startTransition(() => {
       setModeParam(params.get("mode"));
       setFallbackNext(nextPathFromLocation());
+      setGoogleNext(safeNextParam());
       // The no-JavaScript form posts to /api/auth/login and returns here with a
       // generic code. Never echo submitted credentials back into the URL.
       if (error === "credentials") {
         setServerError("Email or password is incorrect. Please try again.");
       } else if (error === "unverified") {
         setServerError("Please confirm your email address before signing in.");
+      } else if (error === "google") {
+        // The callback sends a generic code; no provider detail (or email) is
+        // reflected into the URL. The next step is explicit so the visitor is
+        // not left guessing which sign-in method still works.
+        setServerError(
+          "Google sign-in could not be completed. Try again, or sign in with your email and password.",
+        );
       }
     });
   }, [startTransition]);
@@ -406,6 +460,15 @@ function LoginFormContent() {
     const nextPath = qs ? `/login?${qs}` : "/login";
     router.replace(nextPath, { scroll: false });
   };
+
+  // A plain relative URL: the Next.js /api/v1 rewrite forwards it to the
+  // backend on the same origin, so the callback can set a host-only HttpOnly
+  // cookie that the site will send on every later request. Deliberately not a
+  // fetch and not a client-side router push — this must be a browser document
+  // navigation so Google's redirect and the session cookie both work.
+  const googleLoginHref = `/api/v1/auth/google/login${
+    googleNext ? `?next=${encodeURIComponent(googleNext)}` : ""
+  }`;
 
   return (
     <section className="mx-auto flex max-w-lg flex-col items-center px-4 pt-28 pb-16 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36">
@@ -744,6 +807,25 @@ function LoginFormContent() {
             )}
           </Button>
         </form>
+
+        {mode === "login" && (
+          <>
+            <div className="my-6 flex items-center gap-3">
+              <span className="h-px flex-1 bg-gray-200" aria-hidden="true" />
+              <span className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                or
+              </span>
+              <span className="h-px flex-1 bg-gray-200" aria-hidden="true" />
+            </div>
+            <a
+              href={googleLoginHref}
+              className="flex h-11 w-full touch-manipulation items-center justify-center gap-2.5 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-700 shadow-sm transition-colors hover:border-purple-300 hover:bg-purple-50 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600"
+            >
+              <GoogleMark className="h-4 w-4" />
+              Continue with Google
+            </a>
+          </>
+        )}
 
         <p className="mt-5 text-center text-sm text-gray-500">
           {mode === "login" ? (

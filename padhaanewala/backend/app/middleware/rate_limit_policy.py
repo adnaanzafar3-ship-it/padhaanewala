@@ -676,12 +676,26 @@ def default_policy_rules() -> tuple[RouteRule, ...]:
         fail_closed=True,
         dimensions=("ip", "identifier"),
     )
+    # Google's start and callback are GETs, so the write-only `auth_tight` policy
+    # does not reach them. They are still unauthenticated login endpoints and get
+    # the same ceiling and fail-closed behaviour as POST /auth/login; the read
+    # policy is keyed by the caller's IP, and the resolved route template keeps
+    # the query string (`?next=`, `?code=`, `?state=`) out of the bucket key.
+    auth_tight_read = _read_methods_policy(
+        category="authentication",
+        namespace="auth",
+        limit=5,
+        window_seconds=60,
+        fail_closed=True,
+    )
     rules: list[RouteRule] = [
         # Exact auth overrides (current tight set)
         RouteRule("/api/v1/auth/login", auth_tight, priority=300),
         RouteRule("/api/v1/auth/register", auth_tight, priority=300),
         RouteRule("/api/v1/auth/refresh", auth_tight, priority=300),
         RouteRule("/api/v1/auth/login/otp/verify", auth_tight, priority=300),
+        RouteRule("/api/v1/auth/google/login", auth_tight_read, priority=300),
+        RouteRule("/api/v1/auth/google/callback", auth_tight_read, priority=300),
         # Existing public write limits (write methods only in P2 for compatibility)
         RouteRule(
             "/api/v1/enquiries",

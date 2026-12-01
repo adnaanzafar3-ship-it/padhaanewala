@@ -17,6 +17,10 @@ const eslintConfig = defineConfig([
     // it does not own. The directory is gitignored (`/coverage`); this keeps it
     // out of the lint pass too.
     "coverage/**",
+    // Locally synced agent-skill documentation. It is not application source:
+    // the Tailwind v4 snapshot is source-available and kept local under its own
+    // licence, so linting the generated MDX would report errors we do not own.
+    ".agents/**",
   ]),
 ]);
 

@@ -71,6 +71,12 @@ services:
       # while bring-up and debugging.
       APP_URL: "https://api.padhaanewala.com"
       API_URL: "https://api.padhaanewala.com"
+      # Google's callback must run on the site origin: the refresh cookie is
+      # host-only, so setting it on api.padhaanewala.com would never reach the
+      # Next.js app. GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and
+      # OAUTH_STATE_SECRET are injected from the ignored .env.ec2 below.
+      FRONTEND_URL: "https://www.padhaanewala.com"
+      GOOGLE_REDIRECT_URI: "https://www.padhaanewala.com/api/v1/auth/google/callback"
       CORS_ORIGINS: "https://padhaanewala.com,https://www.padhaanewala.com"
       ALLOWED_HOSTS: "${EC2_HOST:-localhost},localhost,127.0.0.1,api.padhaanewala.com"
 

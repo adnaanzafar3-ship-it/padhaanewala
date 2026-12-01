@@ -7,6 +7,7 @@ from fastapi import FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
+from starlette.middleware.sessions import SessionMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.config import settings
@@ -34,6 +35,7 @@ from app.routers import (
     enrichment,
     exams,
     faqs,
+    google_auth,
     leads,
     locations,
     media,
@@ -105,9 +107,20 @@ app = FastAPI(
 
 # Starlette applies middleware in reverse registration order, so the list
 # below reads bottom-up as the runtime request path:
-#   CORSMiddleware -> RateLimit -> RequestContext -> ErrorHandling -> TrustedHost
+#   CORS -> RateLimit -> RequestContext -> ErrorHandling -> TrustedHost -> Session
 # CORS stays outermost so even a rejected Host still gets correct CORS
-# headers; TrustedHost is innermost so it guards the routes themselves.
+# headers. Session is innermost and host-only: it exists solely for Authlib's
+# short-lived `state`/`nonce`, so a rejected Host never gets to mint one. No
+# `domain` is set — the callback runs on the site origin, and the existing
+# `pdw_refresh` cookie stays host-only on that same origin.
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=settings.OAUTH_STATE_SECRET,
+    session_cookie="pdw_oauth_state",
+    max_age=600,
+    same_site="lax",
+    https_only=settings.APP_ENV == "production",
+)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_host_list)
 app.add_middleware(ErrorHandlingMiddleware)
 app.add_middleware(RequestContextMiddleware)
@@ -125,6 +138,7 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(google_auth.router)
 app.include_router(analytics.router)
 app.include_router(users.router)
 app.include_router(roles.router)

@@ -79,7 +79,16 @@ def hash_password(password: str) -> str:
     return pwd_context.hash(password)
 
 
-def verify_password(plain_password: str, hashed_password: str) -> bool:
+def verify_password(plain_password: str, hashed_password: str | None) -> bool:
+    """Return False for an account that has no local password.
+
+    Google-only users have `password_hash = NULL`. Passlib raises on that input,
+    which would turn an ordinary wrong-password attempt into a 500 — and a 500
+    on one account but a 401 on another is an account-existence oracle. Treating
+    "no password" as "no match" keeps every failed password login identical.
+    """
+    if not hashed_password:
+        return False
     return pwd_context.verify(plain_password, hashed_password)
 
 

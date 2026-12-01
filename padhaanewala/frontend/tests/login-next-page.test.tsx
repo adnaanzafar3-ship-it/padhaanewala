@@ -89,3 +89,60 @@ describe("native fallback hidden input", () => {
     expect(container.querySelector<HTMLInputElement>('input[name="next"]')?.value).toBe("/");
   });
 });
+
+describe("Google sign-in link", () => {
+  const googleLink = () =>
+    container.querySelector<HTMLAnchorElement>('a[href^="/api/v1/auth/google/login"]');
+
+  it("is a real same-origin anchor so the browser performs the OAuth redirect", () => {
+    at("?mode=login");
+
+    act(() => root.render(<LoginPage />));
+
+    const link = googleLink();
+    expect(link?.tagName).toBe("A");
+    expect(link?.getAttribute("href")).toBe("/api/v1/auth/google/login");
+    // No fetch and no client-side router handler: the callback sets an HttpOnly
+    // host-only cookie that only a document navigation can carry back.
+    expect(link?.hasAttribute("target")).toBe(false);
+  });
+
+  it("carries a validated next to the backend", () => {
+    at("?next=%2Fscholarships%3Ftag%3Dmerit&mode=login");
+
+    act(() => root.render(<LoginPage />));
+
+    expect(googleLink()?.getAttribute("href")).toBe(
+      "/api/v1/auth/google/login?next=%2Fscholarships%3Ftag%3Dmerit",
+    );
+  });
+
+  it("omits an unsafe next so the backend keeps its /dashboard default", () => {
+    at("?next=%2F%2Fevil.test&mode=login");
+
+    act(() => root.render(<LoginPage />));
+
+    expect(googleLink()?.getAttribute("href")).toBe("/api/v1/auth/google/login");
+  });
+
+  it("is not offered while signing up or entering an OTP", () => {
+    for (const mode of ["signup", "otp"]) {
+      at(`?mode=${mode}`);
+      act(() => root.render(<LoginPage />));
+      expect(googleLink()).toBeNull();
+      act(() => root.unmount());
+      root = createRoot(container);
+    }
+  });
+
+  it("explains a failed Google callback and offers the password fallback", () => {
+    at("?error=google");
+
+    act(() => root.render(<LoginPage />));
+
+    const alert = container.querySelector('[role="alert"]');
+    expect(alert?.textContent).toMatch(/Google sign-in could not be completed/);
+    expect(alert?.textContent).toMatch(/email and password/);
+    expect(googleLink()).not.toBeNull();
+  });
+});

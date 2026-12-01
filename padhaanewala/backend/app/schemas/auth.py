@@ -137,7 +137,8 @@ class OtpChallengeResponse(BaseModel):
 class UserResponse(BaseModel):
     id: int
     email: EmailStr
-    mobile: str
+    # NULL for accounts created through Google, which have no Indian mobile.
+    mobile: str | None
     is_active: bool
     is_email_verified: bool
     is_mobile_verified: bool
@@ -160,7 +161,7 @@ class UpdateProfileRequest(BaseModel):
 class ProfileResponse(BaseModel):
     id: int
     email: EmailStr
-    mobile: str
+    mobile: str | None
     name: str
     education_level: str | None
     course_interest: str | None
@@ -260,7 +261,7 @@ class AdminUpdateUserRequest(BaseModel):
 class UserAdminResponse(BaseModel):
     id: int
     email: EmailStr
-    mobile: str
+    mobile: str | None
     is_active: bool
     is_email_verified: bool
     is_mobile_verified: bool

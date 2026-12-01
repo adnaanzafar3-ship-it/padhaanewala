@@ -108,6 +108,19 @@ def change_my_password(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    if user.password_hash is None:
+        # A Google-only account has no "current password" to compare. The
+        # reset-password link is the supported way to add one: it proves control
+        # of the verified address without asking for a credential that never
+        # existed. `verify_password` would also return False here, but the
+        # generic message would send the user in circles.
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=(
+                "This account has no password yet. Use 'Forgot password' to set "
+                "one, then change it here."
+            ),
+        )
     if not verify_password(payload.current_password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

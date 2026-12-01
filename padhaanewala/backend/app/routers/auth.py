@@ -25,7 +25,13 @@ from app.schemas.auth import (
     VerifyEmailRequest,
 )
 from app.schemas.common import StandardResponse, TokenResponse
-from app.services import email_service, otp_service, session_service, sms_service
+from app.services import (
+    auth_session,
+    email_service,
+    otp_service,
+    session_service,
+    sms_service,
+)
 from app.services.compliance_service import GUARDIAN_CONSENT_VERSION
 from app.utils import audit
 from app.utils.client_ip import client_ip
@@ -39,50 +45,6 @@ router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
 
 logger = logging.getLogger(__name__)
 
-
-def _set_refresh_cookie(response: Response, token: str) -> None:
-    """Issue the session's refresh token as an HttpOnly cookie.
-
-    The 30-day credential never appears in a response body, so no script in the
-    origin — including an XSS payload — can read it. `Secure` is derived from
-    APP_ENV rather than a separate flag so a production deployment cannot
-    report development and silently ship a cookie that travels in cleartext.
-    """
-    response.set_cookie(
-        key=settings.REFRESH_COOKIE_NAME,
-        value=token,
-        max_age=settings.JWT_REFRESH_TOKEN_EXPIRE_DAYS * 86400,
-        httponly=True,
-        secure=settings.APP_ENV == "production",
-        samesite="strict",
-        path=settings.REFRESH_COOKIE_PATH,
-    )
-
-
-def _clear_refresh_cookie(response: Response) -> None:
-    response.delete_cookie(
-        key=settings.REFRESH_COOKIE_NAME, path=settings.REFRESH_COOKIE_PATH
-    )
-
-
-def _issue_session(
-    db: Session,
-    user: User,
-    request: Request | None,
-    response: Response,
-    family: str | None = None,
-) -> TokenResponse:
-    """Mint a refresh-ledger row, set its cookie, return the body token.
-
-    The access token is the only credential in the response body; the refresh
-    token travels as an HttpOnly cookie. The caller commits.
-    """
-    role_names = ",".join(role.name for role in user.roles) or RoleName.STUDENT.value
-    tokens = session_service.issue(db, user, role_names, request=request, family=family)
-    _set_refresh_cookie(response, tokens["refresh"].token)
-    return TokenResponse(
-        access_token=tokens["access"], refresh_token=None, token_type="bearer"
-    )
 
 #: One opaque message for every way a mobile OTP or email link can fail. The
 #: underlying reason is logged server-side, but a caller must not be able to
@@ -269,7 +231,7 @@ def register(
             data={"email": user.email, "is_email_verified": False},
         )
 
-    body = _issue_session(db, user, request=None, response=response)
+    body = auth_session.issue_session(db, user, request=None, response=response)
     db.commit()
     return body
 
@@ -323,7 +285,7 @@ def login(
         raise _email_not_verified(user)
 
     user.last_login_at = datetime.now(UTC)
-    body = _issue_session(db, user, request, response)
+    body = auth_session.issue_session(db, user, request, response)
     # A sign-in is a privileged event on the account and, until this existed,
     # the one thing a student's audit history never contained: the audit trail
     # only covered catalogue/admin mutations, so "when did this person last log
@@ -435,7 +397,7 @@ def refresh(
 
     role_names = ",".join(role.name for role in user.roles) or RoleName.STUDENT.value
     tokens = session_service.rotate(db, record, user, role_names, request)
-    _set_refresh_cookie(response, tokens["refresh"].token)
+    auth_session.set_refresh_cookie(response, tokens["refresh"].token)
     db.commit()
     return TokenResponse(
         access_token=tokens["access"], refresh_token=None, token_type="bearer"
@@ -473,7 +435,7 @@ def logout(
                 )
                 db.commit()
 
-    _clear_refresh_cookie(response)
+    auth_session.clear_refresh_cookie(response)
     return StandardResponse(
         success=True,
         message="Logged out successfully",
@@ -653,7 +615,7 @@ def verify_login_otp(
     # `send` instead (where it used to live) both leaked existence and was
     # trivially bypassed by calling this endpoint directly.
     #
-    # It must run *before* `_issue_session`: issuing first left a live refresh
+    # It must run *before* `auth_session.issue_session`: issuing first left a live refresh
     # cookie and ledger row behind a 403, which could then be rotated at
     # `/refresh` — an ungated route straight into an unverified account.
     if settings.EMAIL_VERIFICATION_REQUIRED and not user.is_email_verified:
@@ -664,7 +626,7 @@ def verify_login_otp(
     if not user.is_mobile_verified:
         user.is_mobile_verified = True
     user.last_login_at = datetime.now(UTC)
-    body = _issue_session(db, user, request, response)
+    body = auth_session.issue_session(db, user, request, response)
     db.commit()
 
     # Only a sign-in that actually returned tokens is recorded; a 403 for an

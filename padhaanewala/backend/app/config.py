@@ -362,9 +362,26 @@ class Settings(BaseSettings):
     APP_NAME: str = "Padhaanewala"
     APP_URL: str = "http://localhost:3000"
     API_URL: str = "http://localhost:8000"
+    #: Where the browser is sent after a completed OAuth flow. Kept separate
+    #: from APP_URL: the EC2 stack points APP_URL at the API host for email
+    #: links, and redirecting a freshly signed-in user there would strand them
+    #: on a JSON host with no usable session cookie.
+    FRONTEND_URL: str = "http://localhost:3000"
     SECRET_KEY: str = "change-me"
     CORS_ORIGINS: str = "http://localhost:3000"
     TIMEZONE: str = "Asia/Kolkata"
+
+    # --- Google OpenID Connect ------------------------------------------------
+    # Placeholder defaults keep import-time settings construction safe when no
+    # `.env` is present (tests, `alembic`, `seed_*`). `google_oauth_configured`
+    # is what the routes check before starting a flow, and the production guard
+    # below refuses to boot a deployed service on placeholders.
+    GOOGLE_CLIENT_ID: str = "change-me"
+    GOOGLE_CLIENT_SECRET: str = "change-me"
+    GOOGLE_REDIRECT_URI: str = "http://localhost:3000/api/v1/auth/google/callback"
+    #: Signs the short-lived Starlette session cookie that carries the OAuth
+    #: `state`/`nonce`. Never the Google client secret, never a JWT signing key.
+    OAUTH_STATE_SECRET: str = "change-me"
 
     #: Hosts permitted in the `Host` header. Empty means "derive from
     #: APP_URL/URL", never "allow everything" — a Host header is attacker
@@ -1114,6 +1131,20 @@ class Settings(BaseSettings):
                     "RATE_LIMIT_ENABLED must not be false in production; "
                     "unauthenticated auth and signup endpoints would be unlimited"
                 )
+            if not self.google_oauth_configured:
+                raise ValueError(
+                    "GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and OAUTH_STATE_SECRET "
+                    "must all be set to real values in production; a placeholder "
+                    "would make the Google login button fail at runtime"
+                )
+            if not self.GOOGLE_REDIRECT_URI.startswith(
+                (self.FRONTEND_URL.rstrip("/") + "/")
+            ):
+                raise ValueError(
+                    "GOOGLE_REDIRECT_URI must be an absolute URL under "
+                    f"FRONTEND_URL ({self.FRONTEND_URL}); the callback has to run "
+                    "on the site origin so the HttpOnly refresh cookie is usable"
+                )
             # An unverified signup would otherwise hold no usable session, but
             # leaving the flag off in production means nobody can sign in at all
             # and makes the gate look optional in the deployed configuration.
@@ -1130,6 +1161,18 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+
+    @property
+    def google_oauth_configured(self) -> bool:
+        """True only when every value needed for a Google flow is supplied."""
+        return not any(
+            _is_placeholder(value)
+            for value in (
+                self.GOOGLE_CLIENT_ID,
+                self.GOOGLE_CLIENT_SECRET,
+                self.OAUTH_STATE_SECRET,
+            )
+        )
 
     @property
     def allowed_host_list(self) -> list[str]:
