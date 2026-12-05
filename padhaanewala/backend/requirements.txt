@@ -3,7 +3,7 @@ annotated-doc==0.0.5
 annotated-types==0.8.0
 anyio==4.15.1
 authlib==1.9.10  # Google OpenID Connect (app/core/google_oauth.py); pulls joserfc below.
-bcrypt==4.0.1
+bcrypt==5.1.0
 cffi==2.1.1
 click==8.5.0
 cryptography==50.0.1
