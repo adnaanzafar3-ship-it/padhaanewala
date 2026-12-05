@@ -808,25 +808,6 @@ function LoginFormContent() {
           </Button>
         </form>
 
-        {(mode === "login" || mode === "signup") && (
-          <>
-            <div className="my-6 flex items-center gap-3">
-              <span className="h-px flex-1 bg-gray-200" aria-hidden="true" />
-              <span className="text-xs font-medium uppercase tracking-wide text-gray-400">
-                or
-              </span>
-              <span className="h-px flex-1 bg-gray-200" aria-hidden="true" />
-            </div>
-            <a
-              href={googleLoginHref}
-              className="flex h-11 w-full touch-manipulation items-center justify-center gap-2.5 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-700 shadow-sm transition-colors hover:border-purple-300 hover:bg-purple-50 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600"
-            >
-              <GoogleMark className="h-4 w-4" />
-              Continue with Google
-            </a>
-          </>
-        )}
-
         <p className="mt-5 text-center text-sm text-gray-500">
           {mode === "login" ? (
             <>
@@ -875,6 +856,16 @@ function LoginFormContent() {
               Use a one-time code instead
             </button>
           </p>
+        )}
+
+        {(mode === "login" || mode === "signup") && (
+          <a
+            href={googleLoginHref}
+            className="mt-4 flex h-11 w-full touch-manipulation items-center justify-center gap-2.5 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-700 shadow-sm transition-colors hover:border-purple-300 hover:bg-purple-50 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600"
+          >
+            <GoogleMark className="h-4 w-4" />
+            Continue with Google
+          </a>
         )}
       </div>
 
