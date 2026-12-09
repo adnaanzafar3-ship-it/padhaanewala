@@ -154,7 +154,7 @@ export default function AboutPage() {
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/15">
                 <MapPin className="h-4 w-4" />
               </span>
-              {SITE.address.locality}, {SITE.address.region}, India
+              {SITE.address.street}, {SITE.address.locality}, {SITE.address.region} {SITE.address.postalCode}, India
             </li>
           </ul>
         </div>

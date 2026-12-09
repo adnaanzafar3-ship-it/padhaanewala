@@ -29,12 +29,12 @@ export const SITE = {
    * `phoneRaw`/`whatsapp` are the same digits without formatting, for `tel:` and
    * `wa.me` links.
    */
-  email: "hello@padhaanewala.com",
-  phone: "+91 98765 43210",
-  phoneRaw: "919876543210",
-  whatsapp: "919876543210",
+  email: "padhaanewalaquery@gmail.com",
+  phone: "+91 97391 53349",
+  phoneRaw: "919739153349",
+  whatsapp: "919739153349",
   address: {
-    street: "Padhaanewala Edutech Services",
+    street: "Padhaane Wala, Live in Space, Electronic City Phase 2",
     locality: "Bengaluru",
     region: "Karnataka",
     postalCode: "560100",
@@ -50,7 +50,7 @@ export const SITE = {
 } as const;
 
 /** `${SITE.address...}` in one line, for legal and contact copy. */
-export const SITE_ADDRESS_LINE = `${SITE.legalName}, ${SITE.address.locality}, ${SITE.address.region} ${SITE.address.postalCode}, India`;
+export const SITE_ADDRESS_LINE = `${SITE.legalName}, ${SITE.address.street}, ${SITE.address.locality}, ${SITE.address.region} ${SITE.address.postalCode}, India`;
 
 export const SITE_URL =
   (process.env.NEXT_PUBLIC_SITE_URL ?? `https://${SITE.domain}`).replace(/\/+$/, "");

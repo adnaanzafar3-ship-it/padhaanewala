@@ -38,7 +38,7 @@ const CHANNELS: readonly Channel[] = [
   { icon: <Phone className="h-5 w-5" />, title: "Call us", value: SITE.phone, href: `tel:${SITE.phoneRaw}`, sub: "Mon–Sat, 9 AM – 8 PM IST" },
   { icon: <Mail className="h-5 w-5" />, title: "Email us", value: SITE.email, href: `mailto:${SITE.email}`, sub: "Replies within 24 hours on business days" },
   { icon: <MessageCircle className="h-5 w-5" />, title: "WhatsApp", value: SITE.phone, href: `https://wa.me/${SITE.whatsapp}`, sub: "Quick replies on WhatsApp" },
-  { icon: <MapPin className="h-5 w-5" />, title: "Office", value: `${SITE.address.locality}, ${SITE.address.region}`, sub: "Online counselling pan-India" },
+  { icon: <MapPin className="h-5 w-5" />, title: "Office", value: `${SITE.address.street}, ${SITE.address.locality} ${SITE.address.postalCode}`, sub: "Online counselling pan-India" },
 ];
 
 function ChannelBody({ channel }: { channel: Channel }) {

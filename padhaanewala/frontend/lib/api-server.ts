@@ -166,9 +166,11 @@ const MAX_PAGED_ROWS = 5000;
  * The page size used by a paged walk, per endpoint.
  *
  * **This cannot be one constant.** The backend caps `limit` per router
- * (`Query(..., le=N)`) and those caps differ: `/colleges`, `/courses`, `/exams`,
- * `/scholarships` and `/mock-tests` allow 100, while `/blogs` allows **50** and
- * `/exams/upcoming` allows **50**. A single `PAGE_SIZE = 100` therefore issued
+ * (`Query(..., le=N)`) and those caps differ: `/blogs` allows **50** and
+ * `/exams/upcoming` allows **50**, while the catalogue routes are looser —
+ * `/courses`, `/exams`, `/scholarships`, `/universities` and `/mock-tests`
+ * allow 100, and `/colleges` uses the shared `pagination.list_limit()` policy
+ * whose hard cap is 500. A single `PAGE_SIZE = 100` therefore issued
  * `GET /blogs?limit=100`, got a 422, and — because the failure was swallowed —
  * rendered `/blog` as an empty page with a 200. That is BUG-05.
  *
@@ -182,7 +184,19 @@ const MAX_PAGED_ROWS = 5000;
 export const DEFAULT_PAGE_SIZE = 50;
 
 export const ENDPOINT_PAGE_SIZES: Readonly<Record<string, number>> = {
-  "/colleges": 100,
+  /**
+   * The whole catalogue in one request.
+   *
+   * `/colleges` is the only paged walk whose row count (≈340) exceeds the
+   * default page, and the backend's shared `pagination.list_limit()` accepts up
+   * to 500. Every extra page is an extra sequential round trip, and the database
+   * lives in another region, so a 4-page walk paid 4× the per-request latency
+   * (handshake, pre-ping and three queries) to assemble one list. One 500-row
+   * request costs a few hundred ms more than one 100-row request and removes
+   * three round trips outright. The 5000-row ceiling in `MAX_PAGED_ROWS` still
+   * bounds a runaway walk if the catalogue ever outgrows the cap.
+   */
+  "/colleges": 500,
   "/courses": 100,
   "/exams": 100,
   "/mock-tests": 100,

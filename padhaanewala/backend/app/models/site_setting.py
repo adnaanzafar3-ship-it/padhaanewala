@@ -38,9 +38,9 @@ class SiteSetting(Base):
 
     site_name: Mapped[str] = mapped_column(String(120), default="padhaanewala")
     support_email: Mapped[str] = mapped_column(
-        String(254), default="hello@padhaanewala.com"
+        String(254), default="padhaanewalaquery@gmail.com"
     )
-    contact_phone: Mapped[str] = mapped_column(String(30), default="+91 98765 43210")
+    contact_phone: Mapped[str] = mapped_column(String(30), default="+91 97391 53349")
     counselling_hours: Mapped[str] = mapped_column(
         String(120), default="Mon\u2013Sat, 9 AM \u2013 8 PM IST"
     )

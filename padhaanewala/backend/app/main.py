@@ -7,6 +7,7 @@ from fastapi import FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -125,6 +126,13 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_host_li
 app.add_middleware(ErrorHandlingMiddleware)
 app.add_middleware(RequestContextMiddleware)
 app.add_middleware(RateLimitMiddleware)
+# Catalogue responses are JSON lists (a 500-college page is tens of kilobytes)
+# and the frontend server fetches them across a slow link. Compressing above a
+# threshold cuts that transfer without touching the payload: Starlette only
+# compresses when the client advertises gzip and skips already-encoded bodies.
+# Registered before CORS so CORS stays outermost and a rejected origin still
+# gets its headers on every response.
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,

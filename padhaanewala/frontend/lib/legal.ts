@@ -45,7 +45,7 @@
  *    request.
  */
 
-import { SITE } from "@/lib/site";
+import { SITE, SITE_ADDRESS_LINE } from "@/lib/site";
 
 /** Bumped whenever any document below changes substantively. */
 export const LEGAL_LAST_UPDATED = "2026-11-27";
@@ -87,7 +87,7 @@ export const GRIEVANCE_OFFICER = {
   email: SITE.email,
   /** Falls back to the published switchboard when no direct line is configured. */
   phone: CONFIGURED_PHONE || SITE.phone,
-  postalAddress: `${SITE.legalName}, ${SITE.address.locality}, ${SITE.address.region} ${SITE.address.postalCode}, India`,
+  postalAddress: SITE_ADDRESS_LINE,
   /** Statutory response window, in days. */
   responseWindowDays: 30,
 } as const;
@@ -141,7 +141,7 @@ export interface LegalDoc {
 }
 
 /** Used in contact paragraphs so SITE is never retyped. */
-const ADDRESS_LINE = `${SITE.legalName}, ${SITE.address.locality}, ${SITE.address.region} ${SITE.address.postalCode}, India`;
+const ADDRESS_LINE = SITE_ADDRESS_LINE;
 
 export const LEGAL_DOCS: readonly LegalDoc[] = [
   // ----------------------------------------------------------------- privacy

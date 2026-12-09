@@ -187,7 +187,7 @@ describe("page-size contract between frontend and backend", () => {
   it("resolves an unknown endpoint to the safe default rather than to a guess", () => {
     expect(pageSizeFor("/not-a-real-endpoint")).toBe(DEFAULT_PAGE_SIZE);
     expect(pageSizeFor("/blogs?status=published")).toBe(50);
-    expect(pageSizeFor("/colleges?state=Kerala")).toBe(100);
+    expect(pageSizeFor("/colleges?state=Kerala")).toBe(500);
   });
 
   it("gives the 50-capped endpoints a page size that is not larger than 50", () => {

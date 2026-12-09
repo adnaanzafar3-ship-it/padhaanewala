@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy import func, or_, select
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.database import get_db
 from app.dependencies import (
@@ -174,7 +174,7 @@ def list_colleges(
         )
 
     query = select(College).options(
-        selectinload(College.state), selectinload(College.university)
+        joinedload(College.state), joinedload(College.university)
     )
     if not include_inactive:
         query = query.where(College.is_active)
@@ -221,7 +221,7 @@ def search(
 
     college_query = (
         select(College)
-        .options(selectinload(College.state), selectinload(College.university))
+        .options(joinedload(College.state), joinedload(College.university))
         .where(
             College.is_active,
             or_(
@@ -322,8 +322,8 @@ def get_college(college_ref: str, db: Session = Depends(get_db)):
     college = db.scalar(
         select(College)
         .options(
-            selectinload(College.state),
-            selectinload(College.university),
+            joinedload(College.state),
+            joinedload(College.university),
             # `college_courses` is deliberately absent: `_get_detail` queries the
             # active links itself, and eager-loading them here would mean
             # fetching every link twice.
