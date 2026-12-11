@@ -89,7 +89,15 @@ function matchesCollege(c: College, q: string): boolean {
 export function applyFilters(c: College, f: SearchFilters): boolean {
   if (searchTokens(f.query).length && !matchesCollege(c, f.query)) return false;
   if (f.states.length && !f.states.includes(c.state)) return false;
-  if (f.cities.length && !f.cities.includes(c.city)) return false;
+  if (f.cities.length) {
+    const city = c.city.toLowerCase();
+    const cityState = `${c.city}, ${c.state}`.toLowerCase();
+    const matchesCity = f.cities.some((value) => {
+      const selected = value.toLowerCase();
+      return selected === city || selected === cityState;
+    });
+    if (!matchesCity) return false;
+  }
   if (f.districts.length && !f.districts.includes(c.district)) return false;
   if (f.universities.length && !f.universities.includes(c.university)) return false;
   if (f.admissionStatuses.length && !f.admissionStatuses.includes(c.admissionStatus)) return false;
