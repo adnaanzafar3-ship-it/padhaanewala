@@ -183,7 +183,7 @@ export default function CollegesExplorer({
         <div className="flex gap-8">
           {/* desktop sidebar */}
           <aside className="hidden w-72 shrink-0 lg:block">
-            <div className="sticky top-24 max-h-[calc(100vh-7.5rem)] overflow-hidden rounded-2xl bg-white ring-1 ring-purple-100/70 shadow-sm">
+            <div className="sticky top-24 flex h-[calc(100vh-7.5rem)] flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-purple-100/70 shadow-sm">
               <FiltersPanel
                 filters={filters}
                 onChange={updateFilters}

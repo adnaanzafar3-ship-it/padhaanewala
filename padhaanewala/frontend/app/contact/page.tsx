@@ -77,9 +77,9 @@ export default function ContactPage() {
           </p>
           <ContactForm />
         </div>
-        <div className="rounded-3xl border border-slate-100 bg-slate-50/70 p-6 sm:p-8">
-          <h2 className="font-display text-xl font-extrabold text-gray-900">Other ways to reach us</h2>
-          <p className="mt-1 text-sm text-gray-500">
+        <div className="rounded-3xl border border-slate-100 bg-slate-50/70 p-6 dark:border-slate-800 dark:bg-slate-900/70 sm:p-8">
+          <h2 className="font-display text-xl font-extrabold text-gray-900 dark:text-white">Other ways to reach us</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-slate-300">
             Prefer a call, WhatsApp or email? These channels reach the same team.
           </p>
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">

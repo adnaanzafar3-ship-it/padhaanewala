@@ -93,7 +93,7 @@ export function MiniChat({ colleges }: { colleges: College[] }) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about fees, placements, hostels..."
-          className="h-10 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm outline-none transition focus:border-purple-400 focus:bg-white"
+          className="h-10 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-purple-400 focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-800"
           aria-label="Ask AI about comparison"
         />
         <ButtonIcon />

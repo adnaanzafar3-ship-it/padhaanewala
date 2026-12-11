@@ -47,13 +47,13 @@ export function ScholarshipDetail({
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-green-100 bg-green-50/50 p-4">
-          <p className="text-xs text-slate-500">Scholarship amount</p>
-          <p className="text-lg font-extrabold text-green-700">{sch.amount}</p>
+        <div className="rounded-2xl border border-green-100 bg-green-50/50 p-4 dark:border-emerald-900/60 dark:bg-emerald-950/50">
+          <p className="text-xs text-slate-500 dark:text-slate-300">Scholarship amount</p>
+          <p className="text-lg font-extrabold text-green-700 dark:text-emerald-400">{sch.amount}</p>
         </div>
-        <div className="rounded-2xl border border-purple-100 bg-purple-50/50 p-4">
-          <p className="text-xs text-slate-500">Renewable</p>
-          <p className="text-lg font-extrabold text-purple-700">{sch.renewable ? "Yes" : "One-time"}</p>
+        <div className="rounded-2xl border border-purple-100 bg-purple-50/50 p-4 dark:border-purple-900/60 dark:bg-purple-950/50">
+          <p className="text-xs text-slate-500 dark:text-slate-300">Renewable</p>
+          <p className="text-lg font-extrabold text-purple-700 dark:text-purple-300">{sch.renewable ? "Yes" : "One-time"}</p>
         </div>
       </div>
 

@@ -143,7 +143,7 @@ export function FiltersPanel({ filters, onChange, onClear, onClose, facets = BUN
   const activeCount = countActiveFilters(filters);
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full min-h-0 flex-col">
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
         <p className="text-sm font-bold text-gray-900">
           Filters{" "}
