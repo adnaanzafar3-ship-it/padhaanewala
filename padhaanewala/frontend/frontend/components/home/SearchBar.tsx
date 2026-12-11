@@ -160,7 +160,7 @@ export function SearchBar({
           "flex items-center gap-2 bg-white transition-all",
           variant === "hero"
             ? cn(
-                "h-16 rounded-full border-2 border-white/95 shadow-[0_24px_60px_-16px_rgba(2,8,28,0.5)]",
+                "h-14 rounded-full border-2 border-white/95 shadow-[0_24px_60px_-16px_rgba(2,8,28,0.5)] sm:h-16",
                 focused
                   ? "border-white shadow-[0_0_0_3px_rgba(255,255,255,0.45),0_28px_70px_-18px_rgba(2,8,28,0.6)]"
                   : "border-white/90",
@@ -175,7 +175,7 @@ export function SearchBar({
       >
         <Search
           className={cn(
-            "ml-4 h-5 w-5 shrink-0",
+            "ml-3 h-5 w-5 shrink-0 sm:ml-4",
             variant === "hero" ? "text-brand" : "text-blue-600",
           )}
         />
@@ -204,8 +204,8 @@ export function SearchBar({
           aria-autocomplete="list"
           placeholder={placeholder ?? "Search by college, course, city or specialization…"}
           className={cn(
-            "min-w-0 flex-1 border-none bg-transparent px-1 text-[15px] text-gray-900 placeholder:text-gray-400 outline-none ring-0 focus:border-none focus:outline-none focus:ring-0 focus-visible:border-none focus-visible:outline-none focus-visible:ring-0",
-            variant === "hero" ? "h-16" : "h-14",
+            "min-w-0 flex-1 border-none bg-transparent px-1 text-sm text-gray-900 placeholder:text-gray-400 outline-none ring-0 focus:border-none focus:outline-none focus:ring-0 focus-visible:border-none focus-visible:outline-none focus-visible:ring-0 sm:text-[15px]",
+            variant === "hero" ? "h-14 sm:h-16" : "h-14",
           )}
           style={{ outline: "none", boxShadow: "none" }}
         />
@@ -232,7 +232,7 @@ export function SearchBar({
             type="button"
             aria-label="Submit search"
             onClick={() => submit(value)}
-            className="mr-1.5 grid h-12 w-12 shrink-0 place-items-center rounded-full bg-warm-gradient text-white shadow-lg shadow-orange-500/40 transition-all duration-300 hover:scale-[1.05] hover:bg-purple-600 hover:bg-none hover:shadow-purple-600/50 active:scale-95 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2"
+            className="mr-1.5 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-warm-gradient text-white shadow-lg shadow-orange-500/40 transition-all duration-300 hover:scale-[1.05] hover:bg-purple-600 hover:bg-none hover:shadow-purple-600/50 active:scale-95 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 sm:h-12 sm:w-12"
           >
             <ArrowRight className="h-5 w-5" />
           </button>

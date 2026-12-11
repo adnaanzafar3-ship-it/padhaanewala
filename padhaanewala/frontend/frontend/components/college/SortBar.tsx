@@ -20,10 +20,10 @@ export function SortBar({ total, shown, sortBy, onSort, activeFilters, onOpenFil
         colleges
       </p>
 
-      <div className="flex items-center gap-2">
+      <div className="flex w-full items-center gap-2 sm:w-auto">
         <button
           onClick={onOpenFilters}
-          className="inline-flex h-9.5 items-center gap-1.5 rounded-xl bg-purple-600 px-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-purple-700 active:scale-95 lg:hidden"
+          className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-purple-600 px-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-purple-700 active:scale-95 lg:hidden"
         >
           <SlidersHorizontal className="h-4 w-4" />
           Filters
@@ -34,13 +34,13 @@ export function SortBar({ total, shown, sortBy, onSort, activeFilters, onOpenFil
           )}
         </button>
 
-        <label className="flex h-9.5 items-center gap-2 rounded-xl bg-white dark:bg-slate-900 px-3 ring-1 ring-inset ring-gray-200 dark:ring-slate-800 transition-colors shadow-sm">
+        <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl bg-white px-3 shadow-sm ring-1 ring-inset ring-gray-200 transition-colors dark:bg-slate-900 dark:ring-slate-800 sm:flex-none">
           <ArrowUpDown className="h-4 w-4 shrink-0 text-purple-500 dark:text-purple-400" />
           <span className="sr-only">Sort colleges by</span>
           <select
             value={sortBy}
             onChange={(e) => onSort(e.target.value as SortKey)}
-            className="cursor-pointer bg-transparent text-sm font-medium text-gray-700 dark:text-slate-200 focus:outline-none"
+            className="w-full min-w-0 cursor-pointer bg-transparent text-sm font-medium text-gray-700 focus:outline-none dark:text-slate-200 sm:w-auto"
           >
             {SORT_OPTIONS.map((o) => (
               <option

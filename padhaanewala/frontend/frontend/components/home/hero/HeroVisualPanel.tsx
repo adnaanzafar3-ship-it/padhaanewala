@@ -135,27 +135,23 @@ export function HeroVisualPanel({ cards }: { cards?: HeroCard[] }) {
   const visible = cards ?? FALLBACK_CARDS;
 
   return (
-    <div className="relative hidden h-[600px] w-full lg:block">
-      {/* Handwriting doodle top right */}
-      <Handwriting />
+    <div className="relative w-full lg:h-[600px]">
+      {/* Handwriting doodle (desktop only) */}
+      <div className="hidden lg:block">
+        <Handwriting />
+      </div>
 
       {/*
-        Scrolling card column, starting below the handwriting doodle.
-        There is no cap: the admin adds as many cards as the slot needs and the
-        list scrolls inside the 600px panel (roughly six visible at a time)
-        instead of running past the canvas. The old three-slot absolute
-        positioning (`top: 140/235/330px`) only ever had room for three.
-
-        `overscroll-contain` stops a wheel gesture at the end of the list from
-        scrolling the page behind it, which otherwise makes the hero jump under
-        the cursor.
+        Responsive featured cards:
+        - Mobile/tablet: horizontal swipe row below hero content so cards remain discoverable.
+        - Desktop: vertical scrolling panel beside hero content (original behavior).
       */}
       <div
         role="region"
         aria-label="Featured updates"
-        className="absolute bottom-0 right-0 top-[140px] w-72 overflow-y-auto overflow-x-hidden overscroll-contain px-1 pb-6 [scrollbar-color:rgba(255,255,255,0.28)_transparent] [scrollbar-width:thin]"
+        className="mt-2 lg:absolute lg:bottom-0 lg:right-0 lg:top-[140px] lg:mt-0 lg:w-72 lg:overflow-y-auto lg:overflow-x-hidden lg:overscroll-contain lg:px-1 lg:pb-6 [scrollbar-color:rgba(255,255,255,0.28)_transparent] [scrollbar-width:thin]"
       >
-        <div className="flex flex-col gap-3">
+        <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory no-scrollbar lg:flex-col lg:gap-3 lg:overflow-visible lg:pb-0">
           {visible.map((card, index) => {
             const external = opensInNewTab(card.href);
             return (
@@ -166,13 +162,13 @@ export function HeroVisualPanel({ cards }: { cards?: HeroCard[] }) {
                 // Capped: card 20 should not wait three seconds to appear. The
                 // stagger is a flourish, not a queue.
                 style={{ animationDelay: `${Math.min(0.3 + index * 0.15, 0.9)}s` }}
-                className="animate-fade-in-right w-full shrink-0"
+                className="animate-fade-in-right w-[min(18rem,calc(100vw-3rem))] shrink-0 snap-start sm:w-72 lg:w-full"
               >
                 <Link
                   href={card.href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  className="group flex items-center gap-3 rounded-xl border border-white/20 bg-slate-900/60 p-2.5 shadow-xl backdrop-blur-md transition-all duration-300 hover:scale-[1.03] hover:border-white/40 hover:bg-slate-900/75"
+                  className="group flex h-full items-center gap-3 rounded-xl border border-white/20 bg-slate-900/60 p-2.5 shadow-xl backdrop-blur-md transition-all duration-300 hover:scale-[1.01] hover:border-white/40 hover:bg-slate-900/75 lg:hover:scale-[1.03]"
                 >
                   <CardThumb thumb={card.thumb} title={card.title} />
                   <div className="min-w-0 flex-1">
