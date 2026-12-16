@@ -61,15 +61,15 @@ export function DataTable<T extends { id: string }>({
       <div className="overflow-x-auto scroll-thin">
         <table className="w-full min-w-[560px] text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-100 bg-slate-50/70 text-xs uppercase tracking-wide text-slate-400">
+            <tr className="border-b border-slate-100 bg-slate-50/70 text-xs uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-300">
               {columns.map((c) => (
                 <th key={c.key} className={cn("px-4 py-3 font-semibold", c.className)}>{c.header}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-50">
+          <tbody className="divide-y divide-slate-50 dark:divide-slate-800">
             {pageRows.map((row) => (
-              <tr key={row.id} className="transition-colors hover:bg-slate-50/50">
+              <tr key={row.id} className="transition-colors hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
                 {columns.map((c) => (
                   <td key={c.key} className={cn("px-4 py-3", c.className)}>
                     {c.render ? c.render(row) : String(row[c.key as keyof T] ?? "—")}
