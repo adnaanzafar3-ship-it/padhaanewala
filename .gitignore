@@ -52,6 +52,7 @@ padhaanewala/backend/data/
 # copy at the root would otherwise be unprotected.
 node_modules/
 .next/
+.turbo/
 __pycache__/
 *.tsbuildinfo
 *.py[cod]
