@@ -9,6 +9,7 @@ interface SectionHeadingProps {
   align?: "left" | "center";
   className?: string;
   action?: ReactNode;
+  as?: "h1" | "h2";
 }
 
 const eyebrowTones = {
@@ -26,7 +27,9 @@ export function SectionHeading({
   align = "left",
   className,
   action,
+  as = "h2",
 }: SectionHeadingProps) {
+  const Heading = as;
   return (
     <div
       className={cn(
@@ -46,9 +49,9 @@ export function SectionHeading({
         </p>
       )}
       <div className={cn("flex flex-wrap items-end justify-between gap-4", align === "center" && "justify-center")}>
-        <h2 className="section-title font-display font-extrabold text-purple-950">
+        <Heading className="section-title font-display font-extrabold text-purple-950">
           {title}
-        </h2>
+        </Heading>
         {action}
       </div>
       {description && (

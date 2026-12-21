@@ -42,6 +42,7 @@ export default function AddCollegePage() {
       <JsonLd data={jsonLd} />
       <div className="mb-8 max-w-2xl">
         <SectionHeading
+          as="h1"
           eyebrow="For college owners and representatives"
           title="Add Your College"
           description="Run a college that is missing from Padhaanewala? Add it here. Every submission is checked by a person before it is published, so nothing you send goes live on its own — and you can track its status from this page."

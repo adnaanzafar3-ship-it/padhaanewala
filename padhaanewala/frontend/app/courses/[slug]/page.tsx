@@ -52,9 +52,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       noindex: true,
     });
   }
+  const description =
+    course.description.trim() ||
+    `${course.name} (${course.level}${course.duration ? `, ${course.duration}` : ""}): overview, eligibility, career options and colleges in India.`;
   return pageMetadata({
     title: `${course.name} — Course Details`,
-    description: course.description,
+    description,
     path: `/courses/${course.slug}`,
     type: "article",
     image: ogImage(`${course.name} — duration, fees and eligibility`),

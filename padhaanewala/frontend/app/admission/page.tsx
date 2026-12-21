@@ -42,6 +42,7 @@ export default function AdmissionPage() {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-start">
         <div>
           <SectionHeading
+            as="h1"
             eyebrow="Free Counselling"
             eyebrowTone="warm"
             title="Get Admission Help"
