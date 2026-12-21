@@ -119,7 +119,7 @@ export function FaqFormFields({
           />
         </Field>
         <div>
-          <label htmlFor="faq-answer" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+          <label htmlFor="faq-answer" className="mb-1.5 block text-sm font-medium text-gray-700">
             Answer
           </label>
           <Textarea

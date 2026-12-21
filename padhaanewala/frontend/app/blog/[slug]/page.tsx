@@ -130,9 +130,9 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
       {/* `@tailwindcss/typography` is not a dependency, so article typography is
           expressed with real utilities here rather than a dead `prose` class. */}
-      <div className="max-w-none text-[1.0625rem] leading-[1.75] text-slate-700 dark:text-slate-300">
+      <div className="max-w-none text-[1.0625rem] leading-[1.75] text-slate-700">
         {post.content.map((paragraph, i) => (
-          <p key={i} className="mt-5 first:mt-0 [&:first-of-type]:text-lg [&:first-of-type]:font-medium [&:first-of-type]:text-slate-900 dark:[&:first-of-type]:text-white">
+          <p key={i} className="mt-5 first:mt-0 [&:first-of-type]:text-lg [&:first-of-type]:font-medium [&:first-of-type]:text-slate-900">
             {paragraph}
           </p>
         ))}

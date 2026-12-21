@@ -87,7 +87,7 @@ export function BlogFormFields({
         )}
 
         <div>
-          <label htmlFor="blog-content" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+          <label htmlFor="blog-content" className="mb-1.5 block text-sm font-medium text-gray-700">
             Article body
           </label>
           <Textarea
@@ -133,7 +133,7 @@ export function BlogFormFields({
             </Select>
           </Field>
         </div>
-        <label className="flex items-center gap-2.5 text-sm font-medium text-gray-700 dark:text-slate-300">
+        <label className="flex items-center gap-2.5 text-sm font-medium text-gray-700">
           <input
             type="checkbox"
             checked={values.is_featured}

@@ -103,7 +103,7 @@ export function CourseFormFields({
         note="These three are not on the course list row — they come from the course detail endpoint, so an edit loads them before it can be saved."
       >
         <div>
-          <label htmlFor="course-overview" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+          <label htmlFor="course-overview" className="mb-1.5 block text-sm font-medium text-gray-700">
             Overview
           </label>
           <Textarea
@@ -116,7 +116,7 @@ export function CourseFormFields({
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="course-eligibility" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+            <label htmlFor="course-eligibility" className="mb-1.5 block text-sm font-medium text-gray-700">
               Eligibility
             </label>
             <Textarea
@@ -128,7 +128,7 @@ export function CourseFormFields({
             />
           </div>
           <div>
-            <label htmlFor="course-career" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+            <label htmlFor="course-career" className="mb-1.5 block text-sm font-medium text-gray-700">
               Career information
             </label>
             <Textarea

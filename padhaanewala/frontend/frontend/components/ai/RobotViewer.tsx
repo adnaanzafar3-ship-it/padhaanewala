@@ -161,9 +161,8 @@ export function RobotViewer({
       backLight.position.set(0, 4, -4);
       scene.add(backLight);
 
-      // Helper to apply stealth black metallic palette in White mode matching reference image
+      // Apply the stealth black metallic palette matching reference image
       const applyThemeColor = (model: THREE.Object3D) => {
-        const isDark = document.documentElement.classList.contains("dark");
         const hsl = { h: 0, s: 0, l: 0 };
 
         model.traverse((child) => {
@@ -174,39 +173,24 @@ export function RobotViewer({
               materials.forEach((mat) => {
                 if (mat && "color" in mat && (mat as THREE.MeshStandardMaterial).color) {
                   const m = mat as THREE.MeshStandardMaterial;
-                  if (!m.userData.origColor) {
-                    m.userData.origColor = m.color.clone();
-                  }
+                  const nameLower = mesh.name.toLowerCase();
+                  m.color.getHSL(hsl);
 
-                  if (!isDark) {
-                    // White mode: stealth dark metallic black (as shown in image media_1789937995166)
-                    const nameLower = mesh.name.toLowerCase();
-                    m.userData.origColor.getHSL(hsl);
-
-                    if (nameLower.includes("eye") || nameLower.includes("visor") || nameLower.includes("light")) {
-                      // Visor eyes -> Electric Cyan #00F0FF
-                      m.color.setHex(0x00f0ff);
-                    } else if (hsl.l > 0.5) {
-                      // Head, helmet, hands, limbs -> Stealth Dark Metallic Black #18181B
-                      m.color.setHex(0x18181b);
-                    } else if (hsl.l > 0.15 || nameLower.includes("chest") || nameLower.includes("torso")) {
-                      // Chest torso armor -> Dark Charcoal #27272A
-                      m.color.setHex(0x27272a);
-                    } else {
-                      // Joints & inner frame -> Deep Midnight Black #090D16
-                      m.color.setHex(0x090d16);
-                    }
-                    m.roughness = 0.35;
-                    m.metalness = 0.25;
+                  if (nameLower.includes("eye") || nameLower.includes("visor") || nameLower.includes("light")) {
+                    // Visor eyes -> Electric Cyan #00F0FF
+                    m.color.setHex(0x00f0ff);
+                  } else if (hsl.l > 0.5) {
+                    // Head, helmet, hands, limbs -> Stealth Dark Metallic Black #18181B
+                    m.color.setHex(0x18181b);
+                  } else if (hsl.l > 0.15 || nameLower.includes("chest") || nameLower.includes("torso")) {
+                    // Chest torso armor -> Dark Charcoal #27272A
+                    m.color.setHex(0x27272a);
                   } else {
-                    // Dark mode: restore original ceramic white & graphite model colors
-                    m.color.copy(m.userData.origColor);
-                    if (mesh.name.toLowerCase().includes("eye") || mesh.name.toLowerCase().includes("visor")) {
-                      m.color.setHex(0x38bdf8);
-                    }
-                    m.roughness = 0.35;
-                    m.metalness = 0.1;
+                    // Joints & inner frame -> Deep Midnight Black #090D16
+                    m.color.setHex(0x090d16);
                   }
+                  m.roughness = 0.35;
+                  m.metalness = 0.25;
                 }
               });
             }
@@ -266,18 +250,6 @@ export function RobotViewer({
           console.error("Failed to load 3D bot model:", err);
           setError(true);
         });
-
-      // Listen to theme mode changes (dark <-> light toggle)
-      const themeObserver = new MutationObserver(() => {
-        if (robotModel) {
-          applyThemeColor(robotModel);
-        }
-      });
-
-      themeObserver.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ["class"],
-      });
 
       // Mouse interaction handlers
       let mouseX = 0;
@@ -384,7 +356,6 @@ export function RobotViewer({
         if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
         resizeObserver.disconnect();
         visibilityObserver.disconnect();
-        themeObserver.disconnect();
         timer.dispose();
         if (interactive) {
           window.removeEventListener("mousemove", handleMouseMove);

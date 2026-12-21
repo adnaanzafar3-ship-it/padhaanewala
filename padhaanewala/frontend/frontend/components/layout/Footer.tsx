@@ -44,13 +44,13 @@ const FOOTER_COLS = NAV_FOOTER_COLS;
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-purple-100 dark:border-slate-800/80 bg-white dark:bg-[#070b14]">
+    <footer className="mt-auto border-t border-purple-100 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-6">
           {/* Brand & Social Column */}
           <div className="lg:col-span-2">
             <Logo showTagline={true} />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-gray-500 dark:text-slate-400">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-gray-500">
               Your trusted partner in finding the right college, course and career path.
             </p>
 
@@ -58,13 +58,13 @@ export function Footer() {
                 once; they used to be bare `https://instagram.com` et al, which
                 linked every visitor to the social home page of the platform
                 rather than to this company. */}
-            <div className="mt-6 flex items-center gap-3 text-gray-700 dark:text-slate-300">
+            <div className="mt-6 flex items-center gap-3 text-gray-700">
               <a
                 href={SITE.social.instagram}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                className="grid h-8 w-8 place-items-center rounded-lg border border-gray-200 dark:border-slate-800 text-gray-700 dark:text-slate-300 transition-all hover:border-purple-300 dark:hover:border-purple-500/60 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/40"
+                className="grid h-8 w-8 place-items-center rounded-lg border border-gray-200 text-gray-700 transition-all hover:border-purple-300 hover:text-purple-600 hover:bg-purple-50/50"
               >
                 <InstagramIcon className="h-4 w-4" />
               </a>
@@ -73,7 +73,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="grid h-8 w-8 place-items-center rounded-lg border border-gray-200 dark:border-slate-800 text-gray-700 dark:text-slate-300 transition-all hover:border-purple-300 dark:hover:border-purple-500/60 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/40"
+                className="grid h-8 w-8 place-items-center rounded-lg border border-gray-200 text-gray-700 transition-all hover:border-purple-300 hover:text-purple-600 hover:bg-purple-50/50"
               >
                 <LinkedinIcon className="h-4 w-4" />
               </a>
@@ -82,7 +82,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="YouTube"
-                className="grid h-8 w-8 place-items-center rounded-lg border border-gray-200 dark:border-slate-800 text-gray-700 dark:text-slate-300 transition-all hover:border-purple-300 dark:hover:border-purple-500/60 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/40"
+                className="grid h-8 w-8 place-items-center rounded-lg border border-gray-200 text-gray-700 transition-all hover:border-purple-300 hover:text-purple-600 hover:bg-purple-50/50"
               >
                 <YoutubeIcon className="h-4 w-4" />
               </a>
@@ -91,7 +91,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="X (Twitter)"
-                className="grid h-8 w-8 place-items-center rounded-lg border border-gray-200 dark:border-slate-800 text-gray-700 dark:text-slate-300 transition-all hover:border-purple-300 dark:hover:border-purple-500/60 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-50/50 dark:hover:bg-purple-950/40"
+                className="grid h-8 w-8 place-items-center rounded-lg border border-gray-200 text-gray-700 transition-all hover:border-purple-300 hover:text-purple-600 hover:bg-purple-50/50"
               >
                 <XIcon className="h-3.5 w-3.5" />
               </a>
@@ -101,13 +101,13 @@ export function Footer() {
           {/* 3 Nav Columns */}
           {FOOTER_COLS.map((col) => (
             <div key={col.title}>
-              <h3 className="text-sm font-bold text-gray-900 dark:text-slate-100">{col.title}</h3>
+              <h3 className="text-sm font-bold text-gray-900">{col.title}</h3>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="inline-block text-sm text-gray-500 dark:text-slate-400 transition-all duration-200 hover:translate-x-1 hover:text-purple-600 dark:hover:text-purple-400"
+                      className="inline-block text-sm text-gray-500 transition-all duration-200 hover:translate-x-1 hover:text-purple-600"
                     >
                       {link.label}
                     </Link>
@@ -120,7 +120,7 @@ export function Footer() {
           {/* Right handwritten doodle */}
           <div className="flex flex-col items-center justify-center lg:items-end">
             <div className="text-right select-none">
-              <p className="font-hand text-3xl font-bold leading-tight text-purple-900 dark:text-purple-300">
+              <p className="font-hand text-3xl font-bold leading-tight text-purple-900">
                 Better
                 <br />
                 Colleges
@@ -148,19 +148,19 @@ export function Footer() {
             column would have meant either a 7th track with ~15rem-wide columns
             or dropping the brand block. A single wrapping row is also the more
             conventional placement, and it keeps the six documents together. */}
-        <div className="mt-12 border-t border-gray-100 pt-6 dark:border-slate-800/80">
+        <div className="mt-12 border-t border-gray-100 pt-6">
           <nav aria-label="Legal">
             <ul className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:justify-start">
               {LEGAL_NAV.map((entry, index) => (
                 <li key={entry.slug} className="flex items-center gap-2">
                   {index > 0 && (
-                    <span aria-hidden="true" className="text-gray-300 dark:text-slate-700">
+                    <span aria-hidden="true" className="text-gray-300">
                       |
                     </span>
                   )}
                   <Link
                     href={entry.href}
-                    className="text-xs text-gray-500 transition-colors hover:text-purple-600 dark:text-slate-400 dark:hover:text-purple-400"
+                    className="text-xs text-gray-500 transition-colors hover:text-purple-600 "
                   >
                     {entry.label}
                   </Link>
@@ -168,7 +168,7 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <p className="mt-4 text-center text-xs text-gray-400 sm:text-left dark:text-slate-500">
+          <p className="mt-4 text-center text-xs text-gray-400 sm:text-left">
             © {SITE.foundedYear}–2026 {SITE.name}. {SITE.legalName}, {SITE.address.locality},{" "}
             {SITE.address.region} {SITE.address.postalCode}. All rights reserved.
           </p>

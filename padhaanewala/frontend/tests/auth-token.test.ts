@@ -133,10 +133,10 @@ describe("purgeLegacyTokenStorage", () => {
   });
 
   it("leaves preference keys alone", () => {
-    window.localStorage.setItem("cp_theme", "dark");
+    window.localStorage.setItem("cp_recent_searches", "[]");
     window.localStorage.setItem("cp_saved", "[]");
     purgeLegacyTokenStorage();
-    expect(window.localStorage.getItem("cp_theme")).toBe("dark");
+    expect(window.localStorage.getItem("cp_recent_searches")).toBe("[]");
     expect(window.localStorage.getItem("cp_saved")).toBe("[]");
   });
 

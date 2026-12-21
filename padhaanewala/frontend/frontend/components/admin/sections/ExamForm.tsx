@@ -94,7 +94,7 @@ export function ExamFormFields({
           </Field>
         </div>
         <div>
-          <label htmlFor="exam-eligibility" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+          <label htmlFor="exam-eligibility" className="mb-1.5 block text-sm font-medium text-gray-700">
             Eligibility
           </label>
           <Textarea

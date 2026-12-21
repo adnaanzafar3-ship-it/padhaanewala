@@ -159,7 +159,7 @@ export function AuditSection() {
           e.preventDefault();
           apply(filters);
         }}
-        className="mb-4 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900"
+        className="mb-4 rounded-2xl border border-slate-200 bg-white p-3 "
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="flex-1">
@@ -192,7 +192,7 @@ export function AuditSection() {
                 "inline-flex h-10 items-center gap-1.5 rounded-xl px-3.5 text-sm font-semibold transition",
                 filters.loginsOnly
                   ? "bg-purple-600 text-white shadow-sm shadow-purple-600/30"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700",
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200 ",
               )}
             >
               <LogIn aria-hidden className="h-4 w-4" /> Logins only
@@ -215,14 +215,14 @@ export function AuditSection() {
             )}
           </div>
         </div>
-        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-2 text-xs text-slate-500">
           Matches the person&apos;s name or email, and also the action, entity type or
           IP address. Leave it empty to see everything.
         </p>
       </form>
 
       {error && (
-        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 ">
           {error}
         </p>
       )}
@@ -245,13 +245,13 @@ export function AuditSection() {
               return (
                 <div
                   key={l.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-800/60"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-4 py-3"
                 >
                   <div>
-                    <p className="text-sm font-semibold text-gray-900 dark:text-slate-100">
+                    <p className="text-sm font-semibold text-gray-900">
                       {actionLabelOf(l)}
                       {method && (
-                        <span className="ml-2 rounded-full bg-purple-100 px-2 py-0.5 text-[11px] font-semibold text-purple-700 dark:bg-purple-950/60 dark:text-purple-300">
+                        <span className="ml-2 rounded-full bg-purple-100 px-2 py-0.5 text-[11px] font-semibold text-purple-700 ">
                           {method}
                         </span>
                       )}

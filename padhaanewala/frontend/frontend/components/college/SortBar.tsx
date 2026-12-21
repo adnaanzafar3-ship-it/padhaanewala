@@ -14,9 +14,9 @@ interface SortBarProps {
 export function SortBar({ total, shown, sortBy, onSort, activeFilters, onOpenFilters }: SortBarProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <p className="text-sm text-gray-500 dark:text-slate-400">
-        <span className="font-display font-bold text-gray-900 dark:text-white tabular-nums">{shown}</span>{" "}
-        of <span className="font-display font-bold text-gray-900 dark:text-white tabular-nums">{total}</span>{" "}
+      <p className="text-sm text-gray-500">
+        <span className="font-display font-bold text-gray-900 tabular-nums">{shown}</span>{" "}
+        of <span className="font-display font-bold text-gray-900 tabular-nums">{total}</span>{" "}
         colleges
       </p>
 
@@ -34,19 +34,19 @@ export function SortBar({ total, shown, sortBy, onSort, activeFilters, onOpenFil
           )}
         </button>
 
-        <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl bg-white px-3 shadow-sm ring-1 ring-inset ring-gray-200 transition-colors dark:bg-slate-900 dark:ring-slate-800 sm:flex-none">
-          <ArrowUpDown className="h-4 w-4 shrink-0 text-purple-500 dark:text-purple-400" />
+        <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl bg-white px-3 shadow-sm ring-1 ring-inset ring-gray-200 transition-colors sm:flex-none">
+          <ArrowUpDown className="h-4 w-4 shrink-0 text-purple-500" />
           <span className="sr-only">Sort colleges by</span>
           <select
             value={sortBy}
             onChange={(e) => onSort(e.target.value as SortKey)}
-            className="w-full min-w-0 cursor-pointer bg-transparent text-sm font-medium text-gray-700 focus:outline-none dark:text-slate-200 sm:w-auto"
+            className="w-full min-w-0 cursor-pointer bg-transparent text-sm font-medium text-gray-700 focus:outline-none sm:w-auto"
           >
             {SORT_OPTIONS.map((o) => (
               <option
                 key={o.value}
                 value={o.value}
-                className="bg-white dark:bg-slate-900 text-gray-900 dark:text-slate-100"
+                className="bg-white text-gray-900"
               >
                 {o.label}
               </option>

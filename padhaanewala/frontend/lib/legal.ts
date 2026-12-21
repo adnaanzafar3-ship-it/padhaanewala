@@ -190,7 +190,7 @@ export const LEGAL_DOCS: readonly LegalDoc[] = [
           p("We process personal data for the following purposes, and no others:"),
           ul(
             "To create and operate your account, sign you in, and let you use features that need a saved identity: shortlists, mock-test history, reviews and enquiry tracking.",
-            "To show you the college, course, exam and scholarship information you have asked for, and to remember your preferences such as dark-mode choice and recently viewed items.",
+            "To show you the college, course, exam and scholarship information you have asked for, and to remember your preferences and recently viewed items.",
             "To answer your messages through the AI assistant.",
             "To respond to admission-enquiry and counselling requests you submit to us.",
             "To display the reviews you have chosen to publish, with your name, so that other students can read them.",
@@ -424,7 +424,7 @@ export const LEGAL_DOCS: readonly LegalDoc[] = [
             {
               term: "Saved items, comparison lists and preferences",
               detail:
-                "Purpose: to show the colleges, courses and scholarships you have shortlisted, and to remember choices such as your theme. Lawful basis: performance of a contract with you. Retention: for the life of the account. Some of this is also cached in your browser's local storage, where you can clear it at any time — see our Cookie Policy for the exact keys.",
+                "Purpose: to show the colleges, courses and scholarships you have shortlisted. Lawful basis: performance of a contract with you. Retention: for the life of the account. Some of this is also cached in your browser's local storage, where you can clear it at any time — see our Cookie Policy for the exact keys.",
             },
             {
               term: "Reviews, ratings and comments you publish",
@@ -748,7 +748,7 @@ export const LEGAL_DOCS: readonly LegalDoc[] = [
             "That one cookie is marked HttpOnly, so no script running on this site — including ours — can read it. It is marked Secure, so it is only ever sent over an encrypted connection, and SameSite=Strict, so it is not attached to requests made by other websites. Its path is limited to the sign-in endpoints.",
           ),
           p(
-            "Your short-lived access token is not stored at all. It is held in the page's memory while you are using the site, which is why a page reload exchanges the cookie for a new one. Your preferences — theme, shortlists, comparison, recent searches — are kept in your browser's local storage, and every key is listed below.",
+            "Your short-lived access token is not stored at all. It is held in the page's memory while you are using the site, which is why a page reload exchanges the cookie for a new one. Your preferences — shortlists, comparison, recent searches — are kept in your browser's local storage, and every key is listed below.",
           ),
           note(
             "If we ever add another cookie we will update this page with its purpose, name, type and duration before it ships.",
@@ -773,7 +773,6 @@ export const LEGAL_DOCS: readonly LegalDoc[] = [
           ),
           ul(
             "cp_user — the basic account details the interface needs to render your name and initials.",
-            "cp_theme — whether you chose light or dark mode.",
             "cp_saved, cp_saved_courses, cp_saved_scholarships, cp_compare, cp_profile — your shortlisted colleges, courses, scholarships, comparison list and profile selections.",
             "cp_recent_views, cp_recent_searches, cp_recent_locations, cp_compare_history — recently viewed items and your search history, so the site can show “continue where you left off”.",
             "cp_enquiries, cp_test_history, cp_notifications, cp_reviews — your enquiry records, mock-test attempt history, in-app notifications and drafts of your reviews.",
@@ -813,7 +812,7 @@ export const LEGAL_DOCS: readonly LegalDoc[] = [
         heading: "How to manage or clear what is stored",
         blocks: [
           p(
-            "Use the sign-out button. It clears the sign-in cookie and the account details on this device, and it revokes the session on our servers so it cannot be resumed. To clear everything else, open your browser's site-data settings for this domain and clear it; in Chrome and Edge this is the padlock or tune icon in the address bar, then “Cookies and other site data”. Clearing your browser's data will also reset your theme and shortlisted items on that device, but it will not delete anything stored in your account on our servers.",
+            "Use the sign-out button. It clears the sign-in cookie and the account details on this device, and it revokes the session on our servers so it cannot be resumed. To clear everything else, open your browser's site-data settings for this domain and clear it; in Chrome and Edge this is the padlock or tune icon in the address bar, then “Cookies and other site data”. Clearing your browser's data will also reset your shortlisted items on that device, but it will not delete anything stored in your account on our servers.",
           ),
         ],
       },

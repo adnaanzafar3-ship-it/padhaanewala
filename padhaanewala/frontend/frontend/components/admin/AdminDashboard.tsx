@@ -109,9 +109,9 @@ export function AdminDashboard() {
 
       <div className="flex flex-col gap-6 lg:flex-row">
         <aside className="lg:w-60 lg:shrink-0">
-          <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-24">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-800/70">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-300">ADMIN NAVIGATION</span>
+          <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white lg:sticky lg:top-24">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-slate-50 px-4 py-3 ">
+              <span className="text-xs font-bold text-slate-500">ADMIN NAVIGATION</span>
               <Badge variant="purple" className="shrink-0 whitespace-nowrap">{visibleNav.length} modules</Badge>
             </div>
             <nav className="flex overflow-x-auto p-2 no-scrollbar lg:max-h-[calc(100vh-12rem)] lg:flex-col lg:overflow-y-auto lg:scroll-thin">

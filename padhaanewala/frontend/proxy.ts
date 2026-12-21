@@ -42,9 +42,8 @@ import { NextResponse, type NextRequest } from "next/server";
  * So `script-src` keeps `'unsafe-inline'`, and the real work is to make it
  * mean as little as possible:
  *
- *   - Phase 5.1 removed the only first-party inline script (the theme
- *     bootstrap) to `public/theme-init.js`. The inline scripts that remain are
- *     Next's own `<script>self.__next_f.push(…)</script>` flight-payload
+ *   - There is no first-party blocking script. The inline scripts that remain
+ *     are Next's own `<script>self.__next_f.push(…)</script>` flight-payload
  *     bootstrap, which no amount of refactoring removes.
  *   - The two `<script type="application/ld+json">` JSON-LD blocks are data
  *     blocks, not executed scripts, so `script-src` does not apply to them.

@@ -19,9 +19,8 @@ import "./globals.css";
  *     `./globals.css` is imported here; that import is what makes the Tailwind
  *     utilities in this file resolve. The built-in 500 page has no stylesheet at
  *     all, which is why it looks the way it does.
- *   - Nothing above it runs, so the theme class is absent and the page follows
- *     the OS colour scheme. That is also why there are no `dark:` variants
- *     below: they would never match.
+ *   - Nothing above it runs, so the page always uses the site's light styling;
+ *     there are no theme variants below.
  */
 export default function GlobalError({
   error,

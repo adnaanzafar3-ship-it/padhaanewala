@@ -59,11 +59,11 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
   return (
     <section className="mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36 lg:pb-20">
       <nav aria-label="Breadcrumb">
-        <ol className="flex flex-wrap items-center gap-1.5 text-xs text-gray-400 dark:text-slate-500">
+        <ol className="flex flex-wrap items-center gap-1.5 text-xs text-gray-400">
           <li>
             <Link
               href="/"
-              className="inline-flex items-center gap-1 transition-colors hover:text-purple-600 dark:hover:text-purple-400"
+              className="inline-flex items-center gap-1 transition-colors hover:text-purple-600"
             >
               <Home className="h-3 w-3" aria-hidden="true" />
               Home
@@ -73,23 +73,23 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
             <ChevronRight className="h-3 w-3" />
           </li>
           <li>
-            <span className="text-gray-500 dark:text-slate-400">{doc.title}</span>
+            <span className="text-gray-500">{doc.title}</span>
           </li>
         </ol>
       </nav>
 
       <header className="mt-5 max-w-3xl">
-        <span className="inline-flex items-center gap-2 rounded-full bg-purple-50 px-3.5 py-1.5 text-xs font-bold text-purple-700 ring-1 ring-inset ring-purple-200 dark:bg-purple-900/50 dark:text-purple-300 dark:ring-purple-800/60">
+        <span className="inline-flex items-center gap-2 rounded-full bg-purple-50 px-3.5 py-1.5 text-xs font-bold text-purple-700 ring-1 ring-inset ring-purple-200 ">
           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
           Legal
         </span>
-        <h1 className="font-display mt-4 text-3xl font-extrabold tracking-tight text-purple-950 text-balance dark:text-white sm:text-4xl">
+        <h1 className="font-display mt-4 text-3xl font-extrabold tracking-tight text-purple-950 text-balance sm:text-4xl">
           {doc.title}
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-gray-500 dark:text-gray-400">
+        <p className="mt-3 text-base leading-relaxed text-gray-500">
           {doc.description}
         </p>
-        <p className="mt-4 text-xs text-gray-400 dark:text-slate-500">
+        <p className="mt-4 text-xs text-gray-400">
           Last updated:{" "}
           <time dateTime={LEGAL_LAST_UPDATED}>{LAST_UPDATED_LABEL}</time>
         </p>
@@ -98,13 +98,13 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
       <div className="mt-12 gap-12 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <nav aria-label={`${doc.title} contents`}>
-            <p className="eyebrow text-gray-400 dark:text-slate-500">On this page</p>
-            <ol className="mt-4 space-y-1 border-l border-purple-100 pl-4 dark:border-slate-800">
+            <p className="eyebrow text-gray-400">On this page</p>
+            <ol className="mt-4 space-y-1 border-l border-purple-100 pl-4">
               {doc.sections.map((section) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="-ml-[1.0625rem] block border-l-2 border-transparent pl-3 text-sm leading-snug text-gray-500 transition-colors hover:border-purple-400 hover:text-purple-700 dark:text-slate-400 dark:hover:text-purple-300"
+                    className="-ml-[1.0625rem] block border-l-2 border-transparent pl-3 text-sm leading-snug text-gray-500 transition-colors hover:border-purple-400 hover:text-purple-700 "
                   >
                     {section.heading}
                   </a>
@@ -143,9 +143,9 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
                               {block.items.map((item) => (
                                 <div
                                   key={item.term}
-                                  className="rounded-2xl bg-white/60 p-5 ring-1 ring-purple-100/60 dark:bg-slate-900/60 dark:ring-slate-800"
+                                  className="rounded-2xl bg-white/60 p-5 ring-1 ring-purple-100/60 "
                                 >
-                                  <dt className="font-semibold text-purple-950 dark:text-white">
+                                  <dt className="font-semibold text-purple-950">
                                     {item.term}
                                   </dt>
                                   <dd className="mt-1.5">{item.detail}</dd>
@@ -166,8 +166,8 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
 
           </article>
 
-          <nav aria-label="Other legal documents" className="mt-16 border-t border-purple-100 pt-8 dark:border-slate-800/80">
-            <p className="eyebrow text-gray-400 dark:text-slate-500">
+          <nav aria-label="Other legal documents" className="mt-16 border-t border-purple-100 pt-8">
+            <p className="eyebrow text-gray-400">
               Other legal documents
             </p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -175,10 +175,10 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
                 <li key={entry.slug}>
                   <Link
                     href={entry.href}
-                    className="group flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3.5 ring-1 ring-purple-100/60 transition-colors hover:bg-purple-50/50 hover:ring-purple-200 dark:bg-slate-900 dark:ring-slate-800 dark:hover:bg-slate-800/60 dark:hover:ring-slate-700"
+                    className="group flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3.5 ring-1 ring-purple-100/60 transition-colors hover:bg-purple-50/50 hover:ring-purple-200 "
                   >
                     <span className="min-w-0">
-                      <span className="block text-sm font-semibold text-gray-900 dark:text-slate-100">
+                      <span className="block text-sm font-semibold text-gray-900">
                         {entry.title}
                       </span>
                     </span>
@@ -192,18 +192,18 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
             </ul>
           </nav>
 
-          <p className="mt-8 text-xs leading-relaxed text-gray-400 dark:text-slate-500">
+          <p className="mt-8 text-xs leading-relaxed text-gray-400">
             Questions about this document? Email{" "}
             <a
               href={`mailto:${SITE.email}`}
-              className="font-semibold text-purple-600 underline underline-offset-2 hover:text-purple-700 dark:text-purple-400"
+              className="font-semibold text-purple-600 underline underline-offset-2 hover:text-purple-700"
             >
               {SITE.email}
             </a>
             . You can also read how to escalate a complaint on our{" "}
             <Link
               href={legalHref("grievance")}
-              className="font-semibold text-purple-600 underline underline-offset-2 hover:text-purple-700 dark:text-purple-400"
+              className="font-semibold text-purple-600 underline underline-offset-2 hover:text-purple-700"
             >
               Grievance Redressal
             </Link>{" "}

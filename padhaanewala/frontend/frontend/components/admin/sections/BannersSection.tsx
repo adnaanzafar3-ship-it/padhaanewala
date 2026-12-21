@@ -413,7 +413,7 @@ export function BannersSection() {
       <p className="mb-4 text-xs text-slate-500">{slotMeta.description}</p>
 
       {error && (
-        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 ">
           {error}
         </p>
       )}

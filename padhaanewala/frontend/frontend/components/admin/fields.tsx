@@ -26,7 +26,7 @@ import { Label } from "@/components/ui/FormField";
  * the point of the module.
  */
 export const TEXTAREA_CLASS =
-  "w-full rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-slate-100 shadow-sm transition-colors focus:border-purple-400 focus:ring-2 focus:ring-purple-200 focus:outline-none";
+  "w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-900 shadow-sm transition-colors focus:border-purple-400 focus:ring-2 focus:ring-purple-200 focus:outline-none";
 
 export function Textarea({
   id,
@@ -117,7 +117,7 @@ export function FieldSet({
 }) {
   return (
     <fieldset className="space-y-3" disabled={disabled}>
-      <legend className="text-sm font-semibold text-gray-900 dark:text-slate-100">{legend}</legend>
+      <legend className="text-sm font-semibold text-gray-900">{legend}</legend>
       {note && <p className="text-xs text-slate-500">{note}</p>}
       {children}
     </fieldset>

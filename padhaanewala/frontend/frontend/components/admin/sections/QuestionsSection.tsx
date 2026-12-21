@@ -132,7 +132,7 @@ function describeError(err: unknown, fallback: string): string {
 
 function FieldErrorText({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
+    <p className="mt-1 text-xs font-medium text-rose-600">
       {children}
     </p>
   );
@@ -333,7 +333,7 @@ export function QuestionsSection() {
         }}
       />
 
-      <div className="mb-4 grid gap-3 rounded-2xl border border-slate-200 p-3 sm:grid-cols-2 lg:grid-cols-4 dark:border-slate-800">
+      <div className="mb-4 grid gap-3 rounded-2xl border border-slate-200 p-3 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Label htmlFor="q-filter-paper">Paper</Label>
           <Select
@@ -453,13 +453,13 @@ export function QuestionsSection() {
       </div>
 
       {facetError && (
-        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 ">
           {facetError} The paper, type and status filters still work.
         </p>
       )}
 
       {error && (
-        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 ">
           {error}
         </p>
       )}
@@ -738,7 +738,7 @@ function QuestionEditor({
     >
       <div className="space-y-4">
         {formError && (
-          <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+          <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 ">
             {formError}
           </p>
         )}

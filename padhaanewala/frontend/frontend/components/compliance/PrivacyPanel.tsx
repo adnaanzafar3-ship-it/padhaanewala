@@ -166,7 +166,7 @@ export function PrivacyPanel() {
 
   if (state === "loading") {
     return (
-      <div className="mt-5 flex items-center gap-2.5 px-6 py-8 text-[14px] text-[#8A96A9] dark:text-slate-500">
+      <div className="mt-5 flex items-center gap-2.5 px-6 py-8 text-[14px] text-[#8A96A9]">
         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
         Loading your privacy settings…
       </div>
@@ -176,7 +176,7 @@ export function PrivacyPanel() {
   if (state === "error" || !status) {
     return (
       <div className="mt-5 px-6 py-8 text-center">
-        <p className="text-[14px] text-[#55637B] dark:text-slate-400">
+        <p className="text-[14px] text-[#55637B]">
           We could not load your privacy settings.
         </p>
         <button
@@ -185,7 +185,7 @@ export function PrivacyPanel() {
             setState("loading");
             load().catch(() => setState("error"));
           }}
-          className="mt-2 text-[13px] font-bold text-[#3159C9] hover:underline dark:text-indigo-400"
+          className="mt-2 text-[13px] font-bold text-[#3159C9] hover:underline"
         >
           Try again
         </button>
@@ -198,15 +198,15 @@ export function PrivacyPanel() {
   const blocked = gateNotice(status);
 
   return (
-    <div className="divide-y divide-[#EEE9E2] dark:divide-slate-800">
+    <div className="divide-y divide-[#EEE9E2]">
       {/* -------------------------------------------------------- the state */}
       <div className="px-6 py-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-[13px] font-bold uppercase tracking-wide text-[#8A96A9] dark:text-slate-500">
+            <p className="text-[13px] font-bold uppercase tracking-wide text-[#8A96A9]">
               Age and consent
             </p>
-            <p className="mt-1.5 flex items-center gap-2 text-[15px] font-semibold text-[#16204A] dark:text-white">
+            <p className="mt-1.5 flex items-center gap-2 text-[15px] font-semibold text-[#16204A]">
               {status.age_band === null ? (
                 <>
                   <AlertCircle className="h-4 w-4 text-amber-500" aria-hidden="true" />
@@ -214,7 +214,7 @@ export function PrivacyPanel() {
                 </>
               ) : status.is_minor ? (
                 <>
-                  <ShieldCheck className="h-4 w-4 text-indigo-500 dark:text-indigo-400" aria-hidden="true" />
+                  <ShieldCheck className="h-4 w-4 text-indigo-500" aria-hidden="true" />
                   Under 18 —{" "}
                   {consent?.status === "verified" ? "consent confirmed" : "consent outstanding"}
                 </>
@@ -227,14 +227,14 @@ export function PrivacyPanel() {
             </p>
 
             {blocked ? (
-              <p className="mt-1.5 text-[14px] text-[#55637B] dark:text-slate-400">{blocked}</p>
+              <p className="mt-1.5 text-[14px] text-[#55637B]">{blocked}</p>
             ) : consent && consent.status === "verified" && consent.verified_at ? (
-              <p className="mt-1.5 text-[14px] text-[#55637B] dark:text-slate-400">
+              <p className="mt-1.5 text-[14px] text-[#55637B]">
                 Confirmed by your guardian on {formatDate(consent.verified_at)}.
                 Valid until {formatDate(consent.expires_at)}.
               </p>
             ) : status.is_minor ? (
-              <p className="mt-1.5 text-[14px] text-[#55637B] dark:text-slate-400">
+              <p className="mt-1.5 text-[14px] text-[#55637B]">
                 Until a parent or guardian confirms, we cannot save anything to your
                 account. The prompt reappears when you sign in.
               </p>
@@ -246,7 +246,7 @@ export function PrivacyPanel() {
               type="button"
               onClick={withdraw}
               disabled={busy}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#EEE9E2] px-3.5 py-2 text-[13px] font-bold text-[#55637B] transition hover:border-red-300 hover:text-red-600 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:border-red-800 dark:hover:text-red-400"
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#EEE9E2] px-3.5 py-2 text-[13px] font-bold text-[#55637B] transition hover:border-red-300 hover:text-red-600 disabled:opacity-50 "
             >
               {busy ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -261,21 +261,21 @@ export function PrivacyPanel() {
         {notice ? (
           <p
             role="status"
-            className="mt-4 flex items-start gap-2 rounded-xl bg-[#EEF1FF] px-3.5 py-2.5 text-[13px] text-[#3159C9] dark:bg-indigo-500/15 dark:text-indigo-300"
+            className="mt-4 flex items-start gap-2 rounded-xl bg-[#EEF1FF] px-3.5 py-2.5 text-[13px] text-[#3159C9] "
           >
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             {notice}
           </p>
         ) : null}
 
-        <p className="mt-4 text-[13px] leading-relaxed text-[#8A96A9] dark:text-slate-500">
+        <p className="mt-4 text-[13px] leading-relaxed text-[#8A96A9]">
           We record only whether you are under 18, never your date of birth — that is
           the only distinction the law turns on.{" "}
           <a
             href="/legal/dpdp-notice"
             target="_blank"
             rel="noreferrer"
-            className="font-bold text-[#3159C9] hover:underline dark:text-indigo-400"
+            className="font-bold text-[#3159C9] hover:underline"
           >
             Read the full notice
           </a>
@@ -285,10 +285,10 @@ export function PrivacyPanel() {
 
       {/* ------------------------------------------------- raise a request */}
       <form onSubmit={raise} className="px-6 py-5" noValidate>
-        <p className="text-[13px] font-bold uppercase tracking-wide text-[#8A96A9] dark:text-slate-500">
+        <p className="text-[13px] font-bold uppercase tracking-wide text-[#8A96A9]">
           Exercise your rights
         </p>
-        <p className="mt-1.5 text-[14px] text-[#55637B] dark:text-slate-400">
+        <p className="mt-1.5 text-[14px] text-[#55637B]">
           Every request is logged with a statutory deadline of{" "}
           <strong>{status.sla_days} days</strong> from the day we receive it.
         </p>
@@ -296,7 +296,7 @@ export function PrivacyPanel() {
         {raised ? (
           <div
             role="status"
-            className="mt-4 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[14px] text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
+            className="mt-4 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[14px] text-emerald-800 "
           >
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
@@ -313,8 +313,8 @@ export function PrivacyPanel() {
               key={option.value}
               className={`flex cursor-pointer items-start gap-2.5 rounded-xl border px-3.5 py-3 transition ${
                 type === option.value
-                  ? "border-indigo-400 bg-[#EEF1FF] dark:border-indigo-500 dark:bg-indigo-500/15"
-                  : "border-[#EEE9E2] hover:border-indigo-300 dark:border-slate-700 dark:hover:border-indigo-700"
+                  ? "border-indigo-400 bg-[#EEF1FF] "
+                  : "border-[#EEE9E2] hover:border-indigo-300 "
               }`}
             >
               <input
@@ -329,10 +329,10 @@ export function PrivacyPanel() {
                 className="mt-1 h-4 w-4 shrink-0 border-gray-300 accent-indigo-600"
               />
               <span className="min-w-0">
-                <span className="block text-[14px] font-semibold text-[#16204A] dark:text-white">
+                <span className="block text-[14px] font-semibold text-[#16204A]">
                   {option.label}
                 </span>
-                <span className="mt-0.5 block text-[12.5px] leading-snug text-[#8A96A9] dark:text-slate-500">
+                <span className="mt-0.5 block text-[12.5px] leading-snug text-[#8A96A9]">
                   {option.hint}
                 </span>
               </span>
@@ -343,7 +343,7 @@ export function PrivacyPanel() {
         <div className="mt-4">
           <label
             htmlFor="dsr-details"
-            className="mb-1.5 block text-sm font-medium text-[#55637B] dark:text-slate-300"
+            className="mb-1.5 block text-sm font-medium text-[#55637B]"
           >
             What do you need?
           </label>
@@ -357,7 +357,7 @@ export function PrivacyPanel() {
             }}
             placeholder="Describe what you are asking for, and any detail we need to find the right records."
             aria-invalid={Boolean(formError)}
-            className="w-full rounded-xl border border-[#EEE9E2] bg-white px-3.5 py-2.5 text-sm text-[#16204A] outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:ring-indigo-950"
+            className="w-full rounded-xl border border-[#EEE9E2] bg-white px-3.5 py-2.5 text-sm text-[#16204A] outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 "
           />
           {formError ? (
             <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
@@ -384,12 +384,12 @@ export function PrivacyPanel() {
 
       {/* ------------------------------------------------------ my requests */}
       <div className="px-6 py-5">
-        <p className="text-[13px] font-bold uppercase tracking-wide text-[#8A96A9] dark:text-slate-500">
+        <p className="text-[13px] font-bold uppercase tracking-wide text-[#8A96A9]">
           Your requests
         </p>
 
         {requests.length === 0 ? (
-          <p className="mt-3 flex items-center gap-2 text-[14px] text-[#8A96A9] dark:text-slate-500">
+          <p className="mt-3 flex items-center gap-2 text-[14px] text-[#8A96A9]">
             <FileText className="h-4 w-4" aria-hidden="true" />
             Nothing logged yet.
           </p>
@@ -400,26 +400,26 @@ export function PrivacyPanel() {
               return (
                 <li
                   key={r.id}
-                  className="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-[#FAF9F6] px-4 py-3 dark:bg-slate-800/60"
+                  className="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-[#FAF9F6] px-4 py-3"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="text-[14px] font-semibold text-[#16204A] dark:text-white">
+                    <p className="text-[14px] font-semibold text-[#16204A]">
                       #{r.id} ·{" "}
                       {REQUEST_TYPES.find((t) => t.value === r.request_type)?.label ??
                         r.request_type}
                     </p>
-                    <p className="mt-0.5 line-clamp-2 text-[13px] text-[#55637B] dark:text-slate-400">
+                    <p className="mt-0.5 line-clamp-2 text-[13px] text-[#55637B]">
                       {r.details}
                     </p>
-                    <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-[#8A96A9] dark:text-slate-500">
+                    <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-[#8A96A9]">
                       <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
                       Received {formatDate(r.received_at)} · due {formatDate(r.due_at)}
                       {closed ? null : r.overdue ? (
-                        <span className="font-bold text-red-600 dark:text-red-400">
+                        <span className="font-bold text-red-600">
                           · {Math.abs(r.days_remaining)} days overdue
                         </span>
                       ) : (
-                        <span className="font-bold text-[#3159C9] dark:text-indigo-400">
+                        <span className="font-bold text-[#3159C9]">
                           · {r.days_remaining} day{r.days_remaining === 1 ? "" : "s"} left
                         </span>
                       )}
@@ -428,10 +428,10 @@ export function PrivacyPanel() {
                   <span
                     className={`shrink-0 rounded-full px-2.5 py-1 text-[12px] font-bold ${
                       closed
-                        ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                        ? "bg-emerald-100 text-emerald-700 "
                         : r.overdue
-                          ? "bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300"
-                          : "bg-[#EEF1FF] text-[#3159C9] dark:bg-indigo-500/15 dark:text-indigo-300"
+                          ? "bg-red-100 text-red-700 "
+                          : "bg-[#EEF1FF] text-[#3159C9] "
                     }`}
                   >
                     {STATUS_LABEL[r.status]}

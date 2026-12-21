@@ -355,7 +355,7 @@ export function SeoSection() {
               href="/robots.txt"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50 "
             >
               <Bot className="h-3.5 w-3.5" /> robots.txt <ExternalLink className="h-3 w-3" />
             </a>
@@ -363,7 +363,7 @@ export function SeoSection() {
               href="/sitemap.xml"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50 "
             >
               <Globe className="h-3.5 w-3.5" /> sitemap.xml <ExternalLink className="h-3 w-3" />
             </a>
@@ -373,7 +373,7 @@ export function SeoSection() {
 
       {/* KPI Stats Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm ">
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">SEO Health Score</p>
             <Sparkles className="h-4 w-4 text-purple-600" />
@@ -390,33 +390,33 @@ export function SeoSection() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4 shadow-sm dark:border-emerald-900/50 dark:bg-emerald-950/20">
+        <div className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4 shadow-sm ">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Passing Routes</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">Passing Routes</p>
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           </div>
-          <p className="mt-2 text-3xl font-black text-emerald-900 dark:text-emerald-100">{summary.clean}</p>
-          <p className="mt-1 text-xs text-emerald-700/80 dark:text-emerald-300/80">
+          <p className="mt-2 text-3xl font-black text-emerald-900">{summary.clean}</p>
+          <p className="mt-1 text-xs text-emerald-700/80">
             {Math.round((summary.clean / summary.total) * 100)}% defect-free metadata
           </p>
         </div>
 
-        <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-4 shadow-sm dark:border-blue-900/50 dark:bg-blue-950/20">
+        <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-4 shadow-sm ">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300">Indexable Pages</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">Indexable Pages</p>
             <Globe className="h-4 w-4 text-blue-600" />
           </div>
-          <p className="mt-2 text-3xl font-black text-blue-900 dark:text-blue-100">{summary.indexable}</p>
-          <p className="mt-1 text-xs text-blue-700/80 dark:text-blue-300/80">Available for search engines</p>
+          <p className="mt-2 text-3xl font-black text-blue-900">{summary.indexable}</p>
+          <p className="mt-1 text-xs text-blue-700/80">Available for search engines</p>
         </div>
 
-        <div className="rounded-2xl border border-amber-100 bg-amber-50/40 p-4 shadow-sm dark:border-amber-900/50 dark:bg-amber-950/20">
+        <div className="rounded-2xl border border-amber-100 bg-amber-50/40 p-4 shadow-sm ">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">Audited Warnings</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">Audited Warnings</p>
             <AlertTriangle className="h-4 w-4 text-amber-600" />
           </div>
-          <p className="mt-2 text-3xl font-black text-amber-900 dark:text-amber-100">{summary.warnings + summary.failed}</p>
-          <p className="mt-1 text-xs text-amber-700/80 dark:text-amber-300/80">Length & indexing notices</p>
+          <p className="mt-2 text-3xl font-black text-amber-900">{summary.warnings + summary.failed}</p>
+          <p className="mt-1 text-xs text-amber-700/80">Length & indexing notices</p>
         </div>
       </div>
 
@@ -444,7 +444,7 @@ export function SeoSection() {
                 className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                   auditFilter === "all"
                     ? "bg-purple-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 "
                 }`}
               >
                 All Pages ({auditedRoutes.length})
@@ -455,7 +455,7 @@ export function SeoSection() {
                 className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                   auditFilter === "issues"
                     ? "bg-purple-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 "
                 }`}
               >
                 Needs Review ({summary.warnings + summary.failed})
@@ -466,7 +466,7 @@ export function SeoSection() {
                 className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                   auditFilter === "clean"
                     ? "bg-purple-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 "
                 }`}
               >
                 Clean Passing ({summary.clean})
@@ -480,7 +480,7 @@ export function SeoSection() {
                 placeholder="Search route or keyword..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-8.5 w-full rounded-xl border border-slate-200 bg-white pl-8 pr-3 text-xs shadow-sm focus:border-purple-400 focus:outline-none dark:border-slate-800 dark:bg-slate-900"
+                className="h-8.5 w-full rounded-xl border border-slate-200 bg-white pl-8 pr-3 text-xs shadow-sm focus:border-purple-400 focus:outline-none "
               />
             </div>
           </div>
@@ -492,7 +492,7 @@ export function SeoSection() {
                 header: "Route Path",
                 render: (row) => (
                   <div>
-                    <span className="font-mono text-xs font-semibold text-purple-700 dark:text-purple-400">
+                    <span className="font-mono text-xs font-semibold text-purple-700">
                       {row.path}
                     </span>
                     <span className="mt-0.5 block truncate text-xs text-slate-400 max-w-[200px]">
@@ -512,8 +512,8 @@ export function SeoSection() {
                       <span
                         className={`inline-flex items-center rounded-lg px-2 py-0.5 font-mono text-[11px] font-bold ${
                           isOk
-                            ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
-                            : "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
+                            ? "bg-emerald-50 text-emerald-700 "
+                            : "bg-amber-50 text-amber-700 "
                         }`}
                       >
                         {len}/{TITLE_MAX}
@@ -533,8 +533,8 @@ export function SeoSection() {
                       <span
                         className={`inline-flex items-center rounded-lg px-2 py-0.5 font-mono text-[11px] font-bold ${
                           isOk
-                            ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
-                            : "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
+                            ? "bg-emerald-50 text-emerald-700 "
+                            : "bg-amber-50 text-amber-700 "
                         }`}
                       >
                         {len}/{DESCRIPTION_MAX}
@@ -603,8 +603,8 @@ export function SeoSection() {
       {activeTab === "serp" && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Controls form */}
-          <div className="space-y-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="font-bold text-gray-900 dark:text-white">Metadata Inspector</h3>
+          <div className="space-y-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm lg:col-span-5 ">
+            <h3 className="font-bold text-gray-900">Metadata Inspector</h3>
             <p className="text-xs text-slate-500">
               Pick a route or customize title & description in real time to simulate Google search snippets.
             </p>
@@ -670,7 +670,7 @@ export function SeoSection() {
                 rows={3}
                 value={customDescription}
                 onChange={(e) => setCustomDescription(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-gray-900 shadow-sm focus:border-purple-400 focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-white"
+                className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-gray-900 shadow-sm focus:border-purple-400 focus:outline-none "
               />
               <div className="mt-1 h-1 w-full rounded-full bg-slate-100">
                 <div
@@ -688,7 +688,7 @@ export function SeoSection() {
               </div>
             </div>
 
-            <div className="border-t border-slate-100 pt-3 dark:border-slate-800">
+            <div className="border-t border-slate-100 pt-3">
               <p className="text-xs font-semibold text-slate-500">Core Target Keywords</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {SITE_KEYWORDS.slice(0, 6).map((kw) => {
@@ -700,8 +700,8 @@ export function SeoSection() {
                       key={kw}
                       className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-medium ${
                         present
-                          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
-                          : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                          ? "bg-emerald-50 text-emerald-700 "
+                          : "bg-slate-100 text-slate-500 "
                       }`}
                     >
                       {present && <Check className="h-3 w-3" />} {kw}
@@ -714,19 +714,19 @@ export function SeoSection() {
 
           {/* Live Preview Screen */}
           <div className="space-y-5 lg:col-span-7">
-            <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm ">
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Globe className="h-4 w-4 text-purple-600" />
-                  <h4 className="font-bold text-gray-900 dark:text-white">Google SERP Snippet</h4>
+                  <h4 className="font-bold text-gray-900">Google SERP Snippet</h4>
                 </div>
-                <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-medium dark:bg-slate-800">
+                <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-medium">
                   <button
                     type="button"
                     onClick={() => setPreviewDevice("desktop")}
                     className={`rounded-md px-2.5 py-1 ${
                       previewDevice === "desktop"
-                        ? "bg-white text-purple-700 shadow-sm dark:bg-slate-900 dark:text-purple-300"
+                        ? "bg-white text-purple-700 shadow-sm "
                         : "text-slate-500"
                     }`}
                   >
@@ -737,7 +737,7 @@ export function SeoSection() {
                     onClick={() => setPreviewDevice("mobile")}
                     className={`rounded-md px-2.5 py-1 ${
                       previewDevice === "mobile"
-                        ? "bg-white text-purple-700 shadow-sm dark:bg-slate-900 dark:text-purple-300"
+                        ? "bg-white text-purple-700 shadow-sm "
                         : "text-slate-500"
                     }`}
                   >
@@ -748,7 +748,7 @@ export function SeoSection() {
 
               {/* Exact Google Search Result Card */}
               <div
-                className={`rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-950 ${
+                className={`rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm ${
                   previewDevice === "mobile" ? "max-w-sm" : ""
                 }`}
               >
@@ -757,7 +757,7 @@ export function SeoSection() {
                     P
                   </div>
                   <div>
-                    <span className="block text-xs font-medium text-slate-800 dark:text-slate-200">
+                    <span className="block text-xs font-medium text-slate-800">
                       padhaanewala.com
                     </span>
                     <span className="block text-[11px] text-slate-400">
@@ -769,26 +769,26 @@ export function SeoSection() {
                 <a
                   href={`#`}
                   onClick={(e) => e.preventDefault()}
-                  className="mt-2 block font-medium text-[#1a0dab] hover:underline dark:text-[#8ab4f8]"
+                  className="mt-2 block font-medium text-[#1a0dab] hover:underline"
                   style={{ fontSize: previewDevice === "mobile" ? "18px" : "20px", lineHeight: "1.3" }}
                 >
                   {customTitle || "Page Title Here"}
                 </a>
 
-                <p className="mt-1 text-sm text-[#4d5156] dark:text-[#bdc1c6] leading-relaxed">
+                <p className="mt-1 text-sm text-[#4d5156] leading-relaxed">
                   {customDescription || "Your page meta description will be displayed here in search results."}
                 </p>
               </div>
             </div>
 
             {/* Social Sharing OpenGraph Preview */}
-            <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm ">
               <div className="mb-4 flex items-center gap-2">
                 <Share2 className="h-4 w-4 text-purple-600" />
-                <h4 className="font-bold text-gray-900 dark:text-white">Social Sharing Preview (OpenGraph / Twitter)</h4>
+                <h4 className="font-bold text-gray-900">Social Sharing Preview (OpenGraph / Twitter)</h4>
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950 max-w-md">
+              <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 max-w-md">
                 <div className="relative aspect-[1200/630] w-full bg-gradient-to-tr from-purple-700 via-indigo-700 to-purple-900 p-6 flex flex-col justify-between text-white">
                   <div className="flex items-center justify-between">
                     <span className="font-display font-extrabold text-lg tracking-tight">padhaanewala</span>
@@ -805,11 +805,11 @@ export function SeoSection() {
                     </p>
                   </div>
                 </div>
-                <div className="p-3 bg-white dark:bg-slate-900">
+                <div className="p-3 bg-white">
                   <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
                     {SITE.domain}
                   </p>
-                  <p className="mt-0.5 font-bold text-xs text-gray-900 dark:text-white truncate">
+                  <p className="mt-0.5 font-bold text-xs text-gray-900 truncate">
                     {customTitle}
                   </p>
                   <p className="mt-0.5 text-xs text-slate-500 line-clamp-1">
@@ -850,39 +850,39 @@ export function SeoSection() {
             }
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 mb-5">
-              <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
+              <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 ">
                 <p className="text-xs font-semibold text-slate-500">Static Pages</p>
-                <p className="mt-1 text-xl font-black text-gray-900 dark:text-white">
+                <p className="mt-1 text-xl font-black text-gray-900">
                   {SITEMAP_PAGES.filter((p) => !isBetaHidden(p.path) && !isNoindex(p.path)).length}
                 </p>
                 <p className="text-[11px] text-slate-400">Core static landing routes</p>
               </div>
 
-              <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
+              <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 ">
                 <p className="text-xs font-semibold text-slate-500">Dynamic Catalogue Sections</p>
-                <p className="mt-1 text-xl font-black text-gray-900 dark:text-white">
+                <p className="mt-1 text-xl font-black text-gray-900">
                   {SITEMAP_SLUG_SECTIONS.length}
                 </p>
                 <p className="text-[11px] text-slate-400">Colleges, courses, exams, blogs, tests</p>
               </div>
 
-              <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
+              <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 ">
                 <p className="text-xs font-semibold text-slate-500">Change Frequency</p>
-                <p className="mt-1 text-xl font-black text-gray-900 dark:text-white">Weekly / Monthly</p>
+                <p className="mt-1 text-xl font-black text-gray-900">Weekly / Monthly</p>
                 <p className="text-[11px] text-slate-400">Cache revalidation interval: 3600s</p>
               </div>
             </div>
 
-            <div className="divide-y divide-slate-100 rounded-xl border border-slate-100 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+            <div className="divide-y divide-slate-100 rounded-xl border border-slate-100 bg-white ">
               {SITEMAP_PAGES.map((page) => (
                 <div
                   key={page.path}
-                  className="flex items-center justify-between p-3.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                  className="flex items-center justify-between p-3.5 text-xs hover:bg-slate-50"
                 >
                   <div className="flex items-center gap-3">
                     <Globe className="h-4 w-4 text-purple-600" />
                     <div>
-                      <span className="font-semibold text-gray-900 dark:text-white">
+                      <span className="font-semibold text-gray-900">
                         {page.path}
                       </span>
                       <span className="ml-2 text-slate-400">
@@ -891,7 +891,7 @@ export function SeoSection() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600 ">
                       Priority: {page.priority}
                     </span>
                     <Badge variant="blue">{page.changeFrequency}</Badge>
@@ -907,8 +907,8 @@ export function SeoSection() {
       {activeTab === "robots" && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Rules inspector */}
-          <div className="space-y-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="font-bold text-gray-900 dark:text-white">Robots Policy Definition</h3>
+          <div className="space-y-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm lg:col-span-5 ">
+            <h3 className="font-bold text-gray-900">Robots Policy Definition</h3>
             <p className="text-xs text-slate-500">
               Generated by Next.js from <code className="text-purple-600">app/robots.ts</code>.
             </p>
@@ -924,8 +924,8 @@ export function SeoSection() {
               <p className="mt-3 text-purple-300">Sitemap: {SITE_URL}/sitemap.xml</p>
             </div>
 
-            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-800/40">
-              <p className="font-semibold text-gray-900 dark:text-white">Why are these routes disallowed?</p>
+            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-xs text-slate-600 ">
+              <p className="font-semibold text-gray-900">Why are these routes disallowed?</p>
               <ul className="mt-1.5 list-disc pl-4 space-y-1 text-slate-500">
                 <li><code className="text-purple-600">/admin</code> — Private admin console.</li>
                 <li><code className="text-purple-600">/api</code> — Internal REST API endpoints.</li>
@@ -936,10 +936,10 @@ export function SeoSection() {
           </div>
 
           {/* Crawler Simulator Sandbox */}
-          <div className="space-y-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+          <div className="space-y-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm lg:col-span-7 ">
             <div className="flex items-center gap-2">
               <Bot className="h-5 w-5 text-purple-600" />
-              <h3 className="font-bold text-gray-900 dark:text-white">Crawler Sandbox & Policy Tester</h3>
+              <h3 className="font-bold text-gray-900">Crawler Sandbox & Policy Tester</h3>
             </div>
             <p className="text-xs text-slate-500">
               Test whether Googlebot, Bingbot, or other web crawlers are allowed or blocked for any URL path on your domain.
@@ -978,7 +978,7 @@ export function SeoSection() {
                       rule: isDisallowed ? `Disallow: ${preset}` : "Allow: /",
                     });
                   }}
-                  className="rounded-lg bg-slate-100 px-2 py-0.5 hover:bg-purple-100 hover:text-purple-700 dark:bg-slate-800"
+                  className="rounded-lg bg-slate-100 px-2 py-0.5 hover:bg-purple-100 hover:text-purple-700"
                 >
                   {preset}
                 </button>
@@ -989,8 +989,8 @@ export function SeoSection() {
               <div
                 className={`rounded-2xl border p-4 ${
                   crawlerResult.allowed
-                    ? "border-emerald-200 bg-emerald-50/50 dark:border-emerald-900/60 dark:bg-emerald-950/20"
-                    : "border-rose-200 bg-rose-50/50 dark:border-rose-900/60 dark:bg-rose-950/20"
+                    ? "border-emerald-200 bg-emerald-50/50 "
+                    : "border-rose-200 bg-rose-50/50 "
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -1001,7 +1001,7 @@ export function SeoSection() {
                   )}
                   <span
                     className={`font-display text-base font-bold ${
-                      crawlerResult.allowed ? "text-emerald-800 dark:text-emerald-300" : "text-rose-800 dark:text-rose-300"
+                      crawlerResult.allowed ? "text-emerald-800" : "text-rose-800"
                     }`}
                   >
                     {crawlerResult.allowed ? "CRAWL PERMITTED (200)" : "CRAWL BLOCKED (DISALLOWED)"}
@@ -1011,7 +1011,7 @@ export function SeoSection() {
                 <div className="mt-3 space-y-1.5 text-xs">
                   <p>
                     <span className="font-semibold text-slate-500">Tested Path:</span>{" "}
-                    <code className="font-mono font-bold text-gray-900 dark:text-white">
+                    <code className="font-mono font-bold text-gray-900">
                       {crawlerResult.testedUrl}
                     </code>
                   </p>
@@ -1021,7 +1021,7 @@ export function SeoSection() {
                   </p>
                   <p>
                     <span className="font-semibold text-slate-500">Crawler Impact:</span>{" "}
-                    <span className="text-slate-700 dark:text-slate-300">{crawlerResult.reason}</span>
+                    <span className="text-slate-700">{crawlerResult.reason}</span>
                   </p>
                 </div>
               </div>
@@ -1050,10 +1050,10 @@ export function SeoSection() {
               ].map((item) => (
                 <div
                   key={item.tag}
-                  className="flex flex-col justify-between rounded-xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                  className="flex flex-col justify-between rounded-xl border border-slate-100 bg-white p-4 shadow-sm "
                 >
                   <div>
-                    <span className="font-bold text-gray-900 dark:text-white">{item.name}</span>
+                    <span className="font-bold text-gray-900">{item.name}</span>
                     <p className="mt-1 text-xs text-slate-400">{item.desc}</p>
                     <p className="mt-2 font-mono text-[11px] text-purple-600">
                       Tag: catalog:{item.tag}

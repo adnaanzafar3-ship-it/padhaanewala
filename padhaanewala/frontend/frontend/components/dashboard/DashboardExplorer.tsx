@@ -11,31 +11,27 @@ import { PrivacyPanel } from "@/components/compliance/PrivacyPanel";
  * Signed-in account page: the colleges the user saved, and the notifications we
  * sent them.
  *
- * Dark mode. Every surface here was a hardcoded light-mode hex with no `dark:`
- * variant, so the global theme toggle — which persists to `localStorage` and adds
- * a class to `<html>` before first paint — did nothing at all on this page. A
- * student who chose dark mode, then signed in, got a white page. The tokens are
- * declared once below rather than repeated per element, so this cannot drift
- * again: a new element picks up the right colour in both themes by naming a
- * token, not by inventing a hex.
+ * Colours are declared as tokens once below rather than repeated per element,
+ * so a new element picks up the right colour by naming a token instead of
+ * inventing a hex.
  *
  * Navigation. The sidebar used to carry its own hardcoded list that duplicated
  * the header's and had already drifted from it. It now renders `DASHBOARD_NAV`,
  * which is derived from `PRIMARY_NAV` in `lib/nav.ts`.
  */
 const T = {
-  page: "bg-[#FAF9F6] dark:bg-[#0b1020] text-[#16204A] dark:text-slate-100",
-  aside: "border-[#EEE9E2] dark:border-slate-800 bg-white dark:bg-slate-900",
-  card: "bg-white dark:bg-slate-900 ring-1 ring-[#EFE9E2] dark:ring-slate-800",
-  subtle: "bg-[#FAF9F6] dark:bg-slate-800/60 ring-1 ring-[#EFE9E2] dark:ring-slate-800",
-  divider: "bg-[#EEE9E2] dark:bg-slate-800",
-  heading: "text-[#16204A] dark:text-white",
-  body: "text-[#55637B] dark:text-slate-400",
-  muted: "text-[#8A96A9] dark:text-slate-500",
-  accent: "text-[#3159C9] dark:text-indigo-400",
-  navIdle: "text-[#55637B] dark:text-slate-400 hover:bg-[#F4F2EC] dark:hover:bg-slate-800",
-  navActive: "bg-[#EEF1FF] text-[#3159C9] dark:bg-indigo-500/15 dark:text-indigo-300",
-  avatar: "bg-[#DCE4F5] text-[#3159C9] dark:bg-indigo-500/20 dark:text-indigo-300",
+  page: "bg-[#FAF9F6] text-[#16204A]",
+  aside: "border-[#EEE9E2] bg-white",
+  card: "bg-white ring-1 ring-[#EFE9E2]",
+  subtle: "bg-[#FAF9F6] ring-1 ring-[#EFE9E2]",
+  divider: "bg-[#EEE9E2]",
+  heading: "text-[#16204A]",
+  body: "text-[#55637B]",
+  muted: "text-[#8A96A9]",
+  accent: "text-[#3159C9]",
+  navIdle: "text-[#55637B] hover:bg-[#F4F2EC]",
+  navActive: "bg-[#EEF1FF] text-[#3159C9] ",
+  avatar: "bg-[#DCE4F5] text-[#3159C9] ",
 } as const;
 
 function Avatar({ initial, className = "" }: { initial: string; className?: string }) {
@@ -77,7 +73,7 @@ export default function DashboardExplorer() {
       <aside className={`hidden border-r px-4 pb-6 pt-24 lg:block ${T.aside}`}>
         {/* brand */}
         <Link href="/" className="flex items-center gap-2.5 px-2">
-          <span className="grid h-10 w-10 place-items-center rounded-[14px] bg-[#16204A] text-white dark:bg-indigo-600">
+          <span className="grid h-10 w-10 place-items-center rounded-[14px] bg-[#16204A] text-white">
             <GraduationCap className="h-5 w-5" />
           </span>
           <span>
@@ -147,7 +143,7 @@ export default function DashboardExplorer() {
             <Link
               href="/colleges"
               aria-label="Search colleges"
-              className={`grid h-10 w-10 place-items-center rounded-full transition ${T.subtle} ${T.muted} hover:text-[#3159C9] dark:hover:text-indigo-300`}
+              className={`grid h-10 w-10 place-items-center rounded-full transition ${T.subtle} ${T.muted} hover:text-[#3159C9]`}
             >
               <Search className="h-[18px] w-[18px]" />
             </Link>
@@ -162,8 +158,8 @@ export default function DashboardExplorer() {
 
         {/* saved / compare summary */}
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
-          <Link href="/colleges" className={`group flex flex-col overflow-hidden rounded-[24px] p-6 transition hover:ring-indigo-300 dark:hover:ring-indigo-500/40 ${T.card}`}>
-            <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-[#EEF1FF] text-[#3159C9] dark:bg-indigo-500/15 dark:text-indigo-300">
+          <Link href="/colleges" className={`group flex flex-col overflow-hidden rounded-[24px] p-6 transition hover:ring-indigo-300 ${T.card}`}>
+            <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-[#EEF1FF] text-[#3159C9] ">
               <Bookmark className="h-5 w-5" />
             </span>
             <p className={`font-display mt-4 text-3xl font-extrabold tabular-nums ${T.heading}`}>
@@ -179,8 +175,8 @@ export default function DashboardExplorer() {
             </span>
           </Link>
 
-          <Link href="/compare" className={`group flex flex-col overflow-hidden rounded-[24px] p-6 transition hover:ring-indigo-300 dark:hover:ring-indigo-500/40 ${T.card}`}>
-            <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-[#FFF2E8] text-[#B3660F] dark:bg-amber-500/15 dark:text-amber-400">
+          <Link href="/compare" className={`group flex flex-col overflow-hidden rounded-[24px] p-6 transition hover:ring-indigo-300 ${T.card}`}>
+            <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-[#FFF2E8] text-[#B3660F] ">
               <Scale className="h-5 w-5" />
             </span>
             <p className={`font-display mt-4 text-3xl font-extrabold tabular-nums ${T.heading}`}>{compareList.length}</p>
@@ -191,7 +187,7 @@ export default function DashboardExplorer() {
           </Link>
 
           <div className={`flex flex-col overflow-hidden rounded-[24px] p-6 ${T.card}`}>
-            <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-[#FDE8EE] text-[#F45D76] dark:bg-rose-500/15 dark:text-rose-400">
+            <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-[#FDE8EE] text-[#F45D76] ">
               <Bell className="h-5 w-5" />
             </span>
             <p className={`font-display mt-4 text-3xl font-extrabold tabular-nums ${T.heading}`}>{unread}</p>
@@ -244,7 +240,7 @@ export default function DashboardExplorer() {
                 <Link
                   key={record.id}
                   href={`/colleges/${record.college.slug}`}
-                  className={`flex items-center justify-between gap-4 px-6 py-4 transition hover:bg-[#FAF9F7] dark:hover:bg-slate-800/60`}
+                  className={`flex items-center justify-between gap-4 px-6 py-4 transition hover:bg-[#FAF9F7]`}
                 >
                   <div className="min-w-0">
                     <p className={`truncate text-[15px] font-semibold ${T.heading}`}>{record.college.name}</p>
@@ -266,7 +262,7 @@ export default function DashboardExplorer() {
             <h2 className={`font-display text-[17px] font-extrabold tracking-tight ${T.heading}`}>Recent updates</h2>
             <div className="flex items-center gap-2">
               {unread > 0 ? (
-                <span className="rounded-full bg-[#FDE8EE] px-3 py-1 text-[12px] font-bold text-[#F45D76] dark:bg-rose-500/15 dark:text-rose-400">
+                <span className="rounded-full bg-[#FDE8EE] px-3 py-1 text-[12px] font-bold text-[#F45D76] ">
                   {unread} unread
                 </span>
               ) : null}
@@ -281,7 +277,7 @@ export default function DashboardExplorer() {
                 <button
                   type="button"
                   onClick={markAllNotificationsRead}
-                  className={`rounded-full px-3 py-1 text-[12px] font-semibold transition-colors hover:bg-[#F4F2EC] dark:hover:bg-slate-800 ${T.accent}`}
+                  className={`rounded-full px-3 py-1 text-[12px] font-semibold transition-colors hover:bg-[#F4F2EC] ${T.accent}`}
                 >
                   Mark all read
                 </button>
@@ -300,13 +296,13 @@ export default function DashboardExplorer() {
                   type="button"
                   onClick={() => markNotificationRead(n.id)}
                   disabled={n.read}
-                  className={`block w-full px-6 py-4 text-left transition-colors enabled:hover:bg-[#FAF9F6] dark:enabled:hover:bg-slate-800/60 disabled:cursor-default`}
+                  className={`block w-full px-6 py-4 text-left transition-colors enabled:hover:bg-[#FAF9F6] disabled:cursor-default`}
                 >
                   <span className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
                       className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                        n.read ? "bg-transparent" : "bg-[#3159C9] dark:bg-indigo-400"
+                        n.read ? "bg-transparent" : "bg-[#3159C9]"
                       }`}
                     />
                     <span className="min-w-0">

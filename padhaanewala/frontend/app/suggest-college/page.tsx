@@ -30,13 +30,13 @@ export default async function SuggestCollegePage() {
   return (
     <section className="mx-auto max-w-7xl px-4 pt-28 pb-12 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36 lg:pb-16">
       <div className="mb-8 text-center">
-        <p className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-purple-50 dark:bg-purple-950/60 px-3.5 py-1 text-xs font-semibold text-purple-700 dark:text-purple-300">
+        <p className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3.5 py-1 text-xs font-semibold text-purple-700">
           Guided college suggestions
         </p>
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-purple-950 dark:text-white sm:text-4xl">
+        <h1 className="font-display text-3xl font-extrabold tracking-tight text-purple-950 sm:text-4xl">
           Find colleges that fit you
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm text-gray-600 dark:text-slate-300">
+        <p className="mx-auto mt-3 max-w-xl text-sm text-gray-600">
           Tell us what you are looking for. We score {colleges.length.toLocaleString("en-IN")}{" "}
           colleges in our catalogue and show the closest matches.
         </p>

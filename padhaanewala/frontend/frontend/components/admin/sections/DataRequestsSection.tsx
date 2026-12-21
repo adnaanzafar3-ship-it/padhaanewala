@@ -147,7 +147,7 @@ export function DataRequestsSection() {
       />
 
       {error && (
-        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 ">
           {error}
         </p>
       )}
@@ -171,20 +171,20 @@ export function DataRequestsSection() {
           <div
             className={`rounded-xl px-4 py-3 ${
               overdue > 0
-                ? "bg-red-50 dark:bg-red-950/40"
-                : "bg-slate-50 dark:bg-slate-800/60"
+                ? "bg-red-50"
+                : "bg-slate-50"
             }`}
           >
             <p
               className={`flex items-center gap-1.5 text-xs font-medium ${
-                overdue > 0 ? "text-red-600 dark:text-red-300" : "text-slate-400"
+                overdue > 0 ? "text-red-600" : "text-slate-400"
               }`}
             >
               <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" /> Past deadline
             </p>
             <p
               className={`mt-1 font-display text-2xl font-extrabold ${
-                overdue > 0 ? "text-red-600 dark:text-red-300" : "text-gray-900 dark:text-white"
+                overdue > 0 ? "text-red-600" : "text-gray-900"
               }`}
             >
               {overdue}
@@ -223,28 +223,28 @@ export function DataRequestsSection() {
                 key={r.id}
                 className={`rounded-xl border px-4 py-3.5 ${
                   r.overdue && !closed
-                    ? "border-red-200 bg-red-50/60 dark:border-red-900 dark:bg-red-950/30"
-                    : "border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-slate-800/40"
+                    ? "border-red-200 bg-red-50/60 "
+                    : "border-slate-100 bg-slate-50 "
                 }`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white">
+                    <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-gray-900">
                       <span className="text-slate-400">#{r.id}</span>
                       {TYPE_LABEL[r.request_type]}
                       <span
                         className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
                           closed
-                            ? "bg-green-100 text-green-700 dark:bg-green-950/60 dark:text-green-300"
+                            ? "bg-green-100 text-green-700 "
                             : r.overdue
-                              ? "bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300"
-                              : "bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300"
+                              ? "bg-red-100 text-red-700 "
+                              : "bg-blue-100 text-blue-700 "
                         }`}
                       >
                         {STATUS_LABEL[r.status]}
                       </span>
                     </p>
-                    <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">{r.details}</p>
+                    <p className="mt-1.5 text-sm text-slate-600">{r.details}</p>
                     {r.subject ? (
                       <p className="mt-1 text-xs text-slate-400">Subject: {r.subject}</p>
                     ) : null}
@@ -253,18 +253,18 @@ export function DataRequestsSection() {
                       <span>Due {formatDate(r.due_at)}</span>
                       {!closed &&
                         (r.overdue ? (
-                          <span className="font-bold text-red-600 dark:text-red-400">
+                          <span className="font-bold text-red-600">
                             {Math.abs(r.days_remaining)} days overdue
                           </span>
                         ) : (
-                          <span className="font-bold text-blue-600 dark:text-blue-400">
+                          <span className="font-bold text-blue-600">
                             {r.days_remaining} day{r.days_remaining === 1 ? "" : "s"} left
                           </span>
                         ))}
                       {closed && r.completed_at ? <span>Closed {formatDate(r.completed_at)}</span> : null}
                     </p>
                     {r.resolution ? (
-                      <p className="mt-2 rounded-lg bg-white px-3 py-2 text-xs text-slate-600 ring-1 ring-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800">
+                      <p className="mt-2 rounded-lg bg-white px-3 py-2 text-xs text-slate-600 ring-1 ring-slate-100 ">
                         <CheckCircle2 className="mr-1 inline h-3.5 w-3.5 text-green-500" aria-hidden="true" />
                         {r.resolution}
                       </p>
@@ -273,14 +273,14 @@ export function DataRequestsSection() {
                 </div>
 
                 {!closed && (
-                  <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+                  <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
                     <input
                       type="text"
                       value={resolution[r.id] ?? ""}
                       onChange={(e) => setResolution((prev) => ({ ...prev, [r.id]: e.target.value }))}
                       placeholder="Resolution note (required to close)"
                       aria-label={`Resolution for request ${r.id}`}
-                      className="h-9 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-xs text-gray-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                      className="h-9 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-xs text-gray-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 "
                     />
                     {options.map((next) => (
                       <Button

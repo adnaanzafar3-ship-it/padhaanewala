@@ -94,7 +94,7 @@ export function ChatWidget({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="false"
       aria-labelledby={titleId}
-      className="fixed inset-x-3 bottom-32 z-[80] flex h-[min(32rem,70dvh)] flex-col overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-2xl shadow-purple-900/20 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/50 sm:inset-x-auto sm:right-6 sm:h-[32rem] sm:w-[23rem]"
+      className="fixed inset-x-3 bottom-32 z-[80] flex h-[min(32rem,70dvh)] flex-col overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-2xl shadow-purple-900/20 sm:inset-x-auto sm:right-6 sm:h-[32rem] sm:w-[23rem]"
     >
       <div className="flex items-center gap-3 bg-gradient-to-r from-purple-700 to-indigo-700 px-4 py-3.5">
         <span className="relative flex h-9 w-9 flex-shrink-0 items-center justify-center">
@@ -132,7 +132,7 @@ export function ChatWidget({ onClose }: { onClose: () => void }) {
             <span
               className={
                 m.role === "user"
-                  ? "mt-0.5 grid h-7 w-7 flex-shrink-0 place-items-center rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300"
+                  ? "mt-0.5 grid h-7 w-7 flex-shrink-0 place-items-center rounded-full bg-slate-100 text-slate-500 "
                   : "mt-0.5 relative flex h-7 w-7 flex-shrink-0 items-center justify-center"
               }
             >
@@ -146,7 +146,7 @@ export function ChatWidget({ onClose }: { onClose: () => void }) {
               className={
                 m.role === "user"
                   ? "max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-purple-600 px-3.5 py-2.5 text-sm leading-relaxed text-white"
-                  : "max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-tl-sm border border-slate-100 bg-slate-50 px-3.5 py-2.5 text-sm leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-100"
+                  : "max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-tl-sm border border-slate-100 bg-slate-50 px-3.5 py-2.5 text-sm leading-relaxed text-slate-800 "
               }
             >
               {m.text}
@@ -159,7 +159,7 @@ export function ChatWidget({ onClose }: { onClose: () => void }) {
             <span className="mt-0.5 relative flex h-7 w-7 flex-shrink-0 items-center justify-center">
               <RobotViewer className="h-full w-full" autoRotate={true} modelScale={1.35} animationMode="bounce" />
             </span>
-            <span className="flex items-center gap-2 rounded-2xl rounded-tl-sm border border-slate-100 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-400">
+            <span className="flex items-center gap-2 rounded-2xl rounded-tl-sm border border-slate-100 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-500 ">
               <Loader2 className="h-4 w-4 animate-spin text-purple-500" aria-hidden="true" />
               <span className="sr-only" role="status">
                 Thinking
@@ -171,14 +171,14 @@ export function ChatWidget({ onClose }: { onClose: () => void }) {
       </div>
 
       {messages.length <= 1 && (
-        <div className="border-t border-slate-100 px-3.5 py-2.5 dark:border-slate-800">
+        <div className="border-t border-slate-100 px-3.5 py-2.5">
           <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1 no-scrollbar">
             {SUGGESTIONS.map((q) => (
               <button
                 key={q}
                 type="button"
                 onClick={() => send(q)}
-                className="shrink-0 rounded-full border border-purple-200 bg-white px-3 py-1.5 text-xs font-medium text-purple-700 transition hover:bg-purple-50 dark:border-purple-800/60 dark:bg-slate-800 dark:text-purple-300 dark:hover:bg-slate-700"
+                className="shrink-0 rounded-full border border-purple-200 bg-white px-3 py-1.5 text-xs font-medium text-purple-700 transition hover:bg-purple-50 "
               >
                 {q}
               </button>
@@ -192,7 +192,7 @@ export function ChatWidget({ onClose }: { onClose: () => void }) {
           e.preventDefault();
           void send(input);
         }}
-        className="flex items-center gap-2 border-t border-slate-100 p-2.5 dark:border-slate-800"
+        className="flex items-center gap-2 border-t border-slate-100 p-2.5"
       >
         <input
           ref={inputRef}
@@ -201,7 +201,7 @@ export function ChatWidget({ onClose }: { onClose: () => void }) {
           maxLength={MAX_MESSAGE_CHARS}
           placeholder="Ask about colleges, exams, fees…"
           aria-label="Type your question"
-          className="h-10 min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-purple-400 focus:bg-white focus:ring-4 focus:ring-purple-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-purple-500 dark:focus:bg-slate-800 dark:focus:ring-purple-900/30"
+          className="h-10 min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-purple-400 focus:bg-white focus:ring-4 focus:ring-purple-100 "
         />
         <button
           type="submit"
@@ -213,13 +213,13 @@ export function ChatWidget({ onClose }: { onClose: () => void }) {
         </button>
       </form>
 
-      <div className="flex items-center justify-between gap-2 border-t border-slate-100 px-3.5 py-2 dark:border-slate-800">
-        <p className="text-[11px] leading-snug text-slate-400 dark:text-slate-500">
+      <div className="flex items-center justify-between gap-2 border-t border-slate-100 px-3.5 py-2">
+        <p className="text-[11px] leading-snug text-slate-400">
           Answers are informational. Verify details on official websites.
         </p>
         <Link
           href="/ask-ai"
-          className="flex flex-shrink-0 items-center gap-0.5 text-[11px] font-semibold text-purple-700 hover:text-purple-800 dark:text-purple-300 dark:hover:text-purple-200"
+          className="flex flex-shrink-0 items-center gap-0.5 text-[11px] font-semibold text-purple-700 hover:text-purple-800 "
         >
           Full chat
           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

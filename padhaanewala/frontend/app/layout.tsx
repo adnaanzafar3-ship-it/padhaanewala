@@ -92,11 +92,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: SITE_THEME_COLOR },
-    { media: "(prefers-color-scheme: dark)", color: "#071426" },
-  ],
-  colorScheme: "light dark",
+  themeColor: SITE_THEME_COLOR,
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -118,25 +115,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-background pb-16 text-foreground transition-colors duration-300 lg:pb-0" suppressHydrationWarning>
-        {/*
-          Blocking, first in <body>, no `defer`/`async`. React renders a
-          non-hoisted <script> exactly where it sits, so this executes before
-          the first paint — which is the requirement for the dark-mode class to
-          be present before anything is drawn. It used to be an inline
-          `dangerouslySetInnerHTML` blob; Phase 5.1 moved it to
-          `public/theme-init.js` so the CSP in `proxy.ts` needs no
-          `'unsafe-inline'` in script-src for our own code. `next/script` is
-          deliberately not used: it appends to the document asynchronously,
-          which reintroduces the white flash.
-
-          `no-sync-scripts` is suppressed for the reason the file says: the rule
-          exists to stop render-blocking JavaScript, and this script's entire job
-          is to run before the first paint. It is 20 lines, it is served from our
-          own origin with a long cache lifetime, and nothing else in the document
-          runs before it. This is the one place the rule's default is wrong.
-        */}
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script src="/theme-init.js" />
         <JsonLd data={ROOT_JSON_LD} />
         <Providers>
           <Header />

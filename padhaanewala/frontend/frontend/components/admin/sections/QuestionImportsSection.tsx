@@ -354,7 +354,7 @@ export function QuestionImportsSection({
   const busy = detailBusy;
 
   return (
-    <div className="mb-6 rounded-2xl border border-purple-100 bg-purple-50/30 p-4 dark:border-purple-900/50 dark:bg-purple-950/20">
+    <div className="mb-6 rounded-2xl border border-purple-100 bg-purple-50/30 p-4 ">
       <SectionHeading
         title="Import from a PDF"
         description="Upload a question paper and review the drafted questions before anything reaches students"
@@ -375,7 +375,7 @@ export function QuestionImportsSection({
       </p>
 
       {listError && (
-        <p className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+        <p className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 ">
           {listError}
         </p>
       )}
@@ -399,13 +399,13 @@ export function QuestionImportsSection({
               <li
                 key={job.id}
                 className={
-                  "rounded-xl border bg-white p-3 dark:bg-slate-900 " +
-                  (open ? "border-purple-300 dark:border-purple-700" : "border-slate-200 dark:border-slate-800")
+                  "rounded-xl border bg-white p-3 " +
+                  (open ? "border-purple-300" : "border-slate-200")
                 }
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
+                    <p className="truncate text-sm font-semibold text-slate-800">
                       {job.mock_test_name ?? job.filename}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-400">
@@ -473,13 +473,13 @@ export function QuestionImportsSection({
                 </div>
 
                 {job.status === "failed" && job.error_message && (
-                  <p className="mt-2 rounded-lg border border-red-200 bg-red-50 p-2 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+                  <p className="mt-2 rounded-lg border border-red-200 bg-red-50 p-2 text-xs text-red-700 ">
                     {job.error_message}
                   </p>
                 )}
 
                 {open && detail !== null && (
-                  <div className="mt-3 border-t border-slate-100 pt-3 dark:border-slate-800">
+                  <div className="mt-3 border-t border-slate-100 pt-3">
                     {job.status === "processing" ? (
                       <p className="flex items-center gap-2 text-sm text-slate-500">
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -553,10 +553,10 @@ export function QuestionImportsSection({
                             return (
                               <li
                                 key={draft.question_id}
-                                className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-slate-100 p-2.5 dark:border-slate-800"
+                                className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-slate-100 p-2.5"
                               >
                                 <div className="min-w-0 flex-1">
-                                  <p className="text-sm text-slate-800 dark:text-slate-100">
+                                  <p className="text-sm text-slate-800">
                                     <span className="mr-1.5 font-semibold text-slate-400">
                                       {index + 1}.
                                     </span>
@@ -988,7 +988,7 @@ function DraftEditor({
     <Modal open onClose={onClose} title="Correct draft" className="max-w-3xl">
       <div className="space-y-4">
         {formError && (
-          <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+          <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 ">
             {formError}
           </p>
         )}
@@ -1133,7 +1133,7 @@ function DraftEditor({
         </div>
 
         {draft.review_status === "approved" && (
-          <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+          <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 ">
             <AlertTriangle className="mr-1 inline h-3.5 w-3.5" />
             This question is already in the paper. Saving sends it back to pending, so
             the changed version is what students get once you approve it again.
@@ -1155,7 +1155,7 @@ function DraftEditor({
 
 function FieldErrorText({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
+    <p className="mt-1 text-xs font-medium text-rose-600">
       {children}
     </p>
   );

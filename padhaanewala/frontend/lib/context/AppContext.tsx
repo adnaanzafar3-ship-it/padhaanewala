@@ -69,8 +69,6 @@ interface AppContextValue {
   testHistory: MockTestResult[];
   notifications: NotificationItem[];
   reviews: Review[];
-  darkMode: boolean;
-  toggleDarkMode: () => void;
 
   isAuthenticated: boolean;
   authReady: boolean;
@@ -162,7 +160,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [testHistory, setTestHistory] = useState<MockTestResult[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
-  const [darkMode, setDarkMode] = useState<boolean>(false);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [authReady, setAuthReady] = useState<boolean>(false);
   const [roles, setRoles] = useState<string[]>([]);
@@ -223,17 +220,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setTestHistory(load("cp_test_history", []));
     setNotifications(load("cp_notifications", []));
     setReviews(load("cp_reviews", []));
-
-    const savedTheme = typeof window !== "undefined" ? localStorage.getItem("cp_theme") : null;
-    const isDark = savedTheme
-      ? savedTheme === "dark"
-      : typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    setDarkMode(isDark);
-    if (isDark) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
 
     hydrated.current = true;
 
@@ -342,20 +328,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       window.removeEventListener("focus", onFocus);
     };
   }, [isAuthenticated]);
-
-  const toggleDarkMode = useCallback(() => {
-    setDarkMode((prev) => {
-      const next = !prev;
-      if (next) {
-        document.documentElement.classList.add("dark");
-        localStorage.setItem("cp_theme", "dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-        localStorage.setItem("cp_theme", "light");
-      }
-      return next;
-    });
-  }, []);
 
   useEffect(() => {
     if (!hydrated.current) return;
@@ -746,8 +718,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       testHistory,
       notifications,
       reviews,
-      darkMode,
-      toggleDarkMode,
       isAuthenticated,
       authReady,
       roles,
@@ -807,8 +777,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       testHistory,
       notifications,
       reviews,
-      darkMode,
-      toggleDarkMode,
       isAuthenticated,
       authReady,
       roles,

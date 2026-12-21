@@ -84,7 +84,7 @@ export function NotificationFormFields({
         <div>
           <label
             htmlFor="notification-message"
-            className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300"
+            className="mb-1.5 block text-sm font-medium text-gray-700"
           >
             Message
           </label>

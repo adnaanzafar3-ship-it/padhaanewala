@@ -27,10 +27,10 @@ export default function AskAiPage() {
     <section className="mx-auto max-w-7xl px-4 pt-28 pb-8 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36">
       <JsonLd data={jsonLd} />
       <div className="mx-auto mb-6 max-w-3xl text-center">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-purple-950 dark:text-white sm:text-4xl">
+        <h1 className="font-display text-3xl font-extrabold tracking-tight text-purple-950 sm:text-4xl">
           Ask Padhaanewala AI
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm text-gray-600 dark:text-slate-300">
+        <p className="mx-auto mt-3 max-w-xl text-sm text-gray-600">
           Your personal education assistant for colleges, courses, exams and scholarships.
         </p>
       </div>

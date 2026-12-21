@@ -162,7 +162,7 @@ export function NotificationsSection() {
       />
 
       {!crud.canWrite && (
-        <p className="mb-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <p className="mb-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 ">
           Read-only: sending, editing and retracting notifications requires the
           super admin role. You can still see what went out and how many
           students read it.

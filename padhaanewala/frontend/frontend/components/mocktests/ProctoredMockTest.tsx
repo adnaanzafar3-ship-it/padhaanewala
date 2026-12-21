@@ -819,7 +819,7 @@ export function ProctoredMockTest({ test }: { test: MockTest }) {
   const hh = String(Math.floor(timeLeft / 3600)).padStart(2, "0");
 
   return (
-    <div className="fixed inset-0 z-[100] select-none overflow-hidden bg-slate-100 dark:bg-[#090d16]">
+    <div className="fixed inset-0 z-[100] select-none overflow-hidden bg-slate-100">
       {/* Proctor bar */}
       <div className="flex items-center justify-between gap-3 border-b border-red-900/40 bg-slate-950 px-4 py-2">
         <div className="flex items-center gap-2 text-xs font-semibold text-white">
@@ -875,15 +875,15 @@ export function ProctoredMockTest({ test }: { test: MockTest }) {
 
       <div className="mx-auto flex h-[calc(100%-40px)] max-w-6xl flex-col overflow-hidden p-4">
         {/* Top bar */}
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 shadow-sm">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3 shadow-sm">
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold text-gray-900 dark:text-white">{test.title}</p>
-            <p className="text-xs text-slate-400 dark:text-slate-400">
+            <p className="truncate text-sm font-bold text-gray-900">{test.title}</p>
+            <p className="text-xs text-slate-400">
               Question {current + 1} of {questions.length}
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1.5 rounded-full bg-purple-50 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 dark:border dark:border-purple-800/50 px-3 py-1.5 text-sm font-bold tabular-nums">
+            <span className="flex items-center gap-1.5 rounded-full bg-purple-50 text-purple-700 px-3 py-1.5 text-sm font-bold tabular-nums">
               <Timer className="h-4 w-4" /> {hh}:{mm}:{ss}
             </span>
             <Button
@@ -902,7 +902,7 @@ export function ProctoredMockTest({ test }: { test: MockTest }) {
             the server yet, so they need to know before they trust the paper is
             recorded. */}
         {saveError && (
-          <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-300">
+          <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 ">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <span className="flex-1">{saveError}</span>
             <button
@@ -917,7 +917,7 @@ export function ProctoredMockTest({ test }: { test: MockTest }) {
 
         <div className="mt-4 grid flex-1 grid-cols-1 gap-4 overflow-hidden lg:grid-cols-[1fr_260px]">
           {/* Question */}
-          <div className="overflow-y-auto rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6">
+          <div className="overflow-y-auto rounded-2xl border border-slate-100 bg-white p-5 sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <Badge variant="purple">
                 Q{current + 1} · {topicOf(q)}
@@ -930,19 +930,19 @@ export function ProctoredMockTest({ test }: { test: MockTest }) {
                   "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition",
                   answers[q.id]?.marked
                     ? "border-purple-600 bg-purple-600 text-white"
-                    : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-purple-300 dark:hover:border-purple-600",
+                    : "border-slate-200 bg-white text-slate-600 hover:border-purple-300",
                 )}
               >
                 <Flag className="h-3.5 w-3.5" /> {answers[q.id]?.marked ? "Marked" : "Mark for review"}
               </button>
             </div>
-            <p className="mt-4 text-base font-bold leading-relaxed text-gray-900 dark:text-white sm:text-lg">{q.question_text}</p>
+            <p className="mt-4 text-base font-bold leading-relaxed text-gray-900 sm:text-lg">{q.question_text}</p>
             <div className="mt-5 space-y-2.5">
               {isNumericQuestion(q) ? (
                 <div>
                   <label
                     htmlFor={`numeric-${q.id}`}
-                    className="block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                    className="block text-xs font-semibold uppercase tracking-wide text-slate-500"
                   >
                     Numerical answer
                   </label>
@@ -954,9 +954,9 @@ export function ProctoredMockTest({ test }: { test: MockTest }) {
                     value={answers[q.id]?.numeric ?? ""}
                     onChange={(e) => setNumericAnswer(current, e.target.value)}
                     placeholder="Enter a number"
-                    className="mt-2 w-full max-w-xs rounded-xl border border-slate-200 bg-white px-4 py-3 text-base font-semibold tabular-nums text-gray-900 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+                    className="mt-2 w-full max-w-xs rounded-xl border border-slate-200 bg-white px-4 py-3 text-base font-semibold tabular-nums text-gray-900 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/30 "
                   />
-                  <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">
+                  <p className="mt-2 text-xs text-slate-400">
                     Enter the nearest integer. Leave blank to skip this question.
                   </p>
                 </div>
@@ -971,8 +971,8 @@ export function ProctoredMockTest({ test }: { test: MockTest }) {
                       className={cn(
                         "flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition",
                         selected
-                          ? "border-purple-500 bg-purple-50 dark:bg-purple-950/60 text-purple-800 dark:text-purple-200 font-semibold"
-                          : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-purple-300 dark:hover:border-purple-700",
+                          ? "border-purple-500 bg-purple-50 text-purple-800 font-semibold"
+                          : "border-slate-200 bg-white text-slate-700 hover:border-purple-300",
                       )}
                     >
                       <span
@@ -980,7 +980,7 @@ export function ProctoredMockTest({ test }: { test: MockTest }) {
                           "grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs font-bold",
                           selected
                             ? "border-purple-600 bg-purple-600 text-white"
-                            : "border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400",
+                            : "border-slate-300 bg-slate-50 text-slate-500",
                         )}
                       >
                         {String.fromCharCode(65 + i)}
@@ -991,8 +991,8 @@ export function ProctoredMockTest({ test }: { test: MockTest }) {
                 })
               )}
             </div>
-            <div className="mt-6 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
-              <Button variant="ghost" disabled={current === 0} onClick={() => goTo(current - 1)} className="dark:text-slate-300 dark:hover:bg-slate-800">
+            <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+              <Button variant="ghost" disabled={current === 0} onClick={() => goTo(current - 1)} className="">
                 <ChevronLeft className="h-4 w-4" /> Previous
               </Button>
               <Button variant="secondary" onClick={() => goTo(current + 1)}>
@@ -1002,10 +1002,10 @@ export function ProctoredMockTest({ test }: { test: MockTest }) {
           </div>
 
           {/* Palette */}
-          <div className="overflow-y-auto rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+          <div className="overflow-y-auto rounded-2xl border border-slate-100 bg-white p-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-gray-900 dark:text-white">Question palette</h3>
-              <span className="text-xs text-slate-400 dark:text-slate-400">{answeredCount + markedCount}/{questions.length}</span>
+              <h3 className="text-sm font-bold text-gray-900">Question palette</h3>
+              <span className="text-xs text-slate-400">{answeredCount + markedCount}/{questions.length}</span>
             </div>
             <div className="mt-3 grid grid-cols-5 gap-1.5">
               {questions.map((qq, i) => {
@@ -1017,11 +1017,11 @@ export function ProctoredMockTest({ test }: { test: MockTest }) {
                     onClick={() => goTo(i)}
                     className={cn(
                       "grid h-8 w-8 place-items-center rounded-lg text-xs font-bold transition",
-                      i === current ? "ring-2 ring-purple-500 ring-offset-1 dark:ring-offset-slate-900" : "",
+                      i === current ? "ring-2 ring-purple-500 ring-offset-1" : "",
                       st === "answered" && "bg-green-500 text-white",
                       st === "marked" && "bg-purple-600 text-white",
                       st === "unanswered" && "bg-orange-400 text-white",
-                      st === "not-visited" && "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300",
+                      st === "not-visited" && "bg-slate-100 text-slate-600",
                     )}
                   >
                     {i + 1}
@@ -1029,25 +1029,25 @@ export function ProctoredMockTest({ test }: { test: MockTest }) {
                 );
               })}
             </div>
-            <div className="mt-4 space-y-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="mt-4 space-y-1.5 text-[11px] text-slate-500">
               <p className="flex items-center gap-2"><span className="h-3 w-3 rounded bg-green-500" /> Answered</p>
               <p className="flex items-center gap-2"><span className="h-3 w-3 rounded bg-orange-400" /> Not answered</p>
               <p className="flex items-center gap-2"><span className="h-3 w-3 rounded bg-purple-600" /> Marked for review</p>
-              <p className="flex items-center gap-2"><span className="h-3 w-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /> Not visited</p>
+              <p className="flex items-center gap-2"><span className="h-3 w-3 rounded bg-slate-100 border border-slate-200" /> Not visited</p>
             </div>
-            <div className="mt-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-3">
+            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">
               {perms.camera === "granted" ? (
                 <>
-                  <div className="flex items-center justify-center gap-2 text-[11px] font-medium text-gray-700 dark:text-slate-300">
+                  <div className="flex items-center justify-center gap-2 text-[11px] font-medium text-gray-700">
                     <video
                       ref={attachVideoNode}
                       autoPlay
                       playsInline
                       muted
-                      className="aspect-[4/3] w-full max-w-[140px] rounded-lg border border-slate-300 dark:border-slate-700 bg-black object-cover"
+                      className="aspect-[4/3] w-full max-w-[140px] rounded-lg border border-slate-300 bg-black object-cover"
                     />
                   </div>
-                  <p className="mt-2 text-center text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center justify-center gap-1">
+                  <p className="mt-2 text-center text-[10px] font-semibold text-emerald-600 flex items-center justify-center gap-1">
                     <Lock className="h-3 w-3" /> Proctoring active
                   </p>
                 </>
@@ -1056,7 +1056,7 @@ export function ProctoredMockTest({ test }: { test: MockTest }) {
                   {/* No camera means no video to show. The tile used to render
                       an empty black rectangle labelled "Proctoring active",
                       which read as a dead camera rather than an absent one. */}
-                  <div className="flex aspect-[4/3] w-full max-w-[140px] items-center justify-center rounded-lg border border-dashed border-slate-300 text-[10px] font-medium text-slate-400 dark:border-slate-700">
+                  <div className="flex aspect-[4/3] w-full max-w-[140px] items-center justify-center rounded-lg border border-dashed border-slate-300 text-[10px] font-medium text-slate-400">
                     Camera off
                   </div>
                   <p className="mt-2 text-center text-[10px] font-semibold text-slate-400">

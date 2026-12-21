@@ -318,25 +318,25 @@ export function LeadsSection() {
 
       {/* KPI Stats Cards */}
       <div className="my-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm ">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Leads</p>
-          <p className="mt-1 text-2xl font-black text-slate-900 dark:text-white">{stats.total}</p>
+          <p className="mt-1 text-2xl font-black text-slate-900">{stats.total}</p>
           <p className="mt-0.5 text-xs text-slate-400">All captured enquiries</p>
         </div>
-        <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-4 shadow-sm dark:border-blue-900/50 dark:bg-blue-950/20">
-          <p className="text-xs font-semibold text-blue-700 uppercase tracking-wider dark:text-blue-300">New Uncontacted</p>
-          <p className="mt-1 text-2xl font-black text-blue-900 dark:text-blue-100">{stats.newLeads}</p>
-          <p className="mt-0.5 text-xs text-blue-600/80 dark:text-blue-300/80">Pending initial response</p>
+        <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-4 shadow-sm ">
+          <p className="text-xs font-semibold text-blue-700 uppercase tracking-wider">New Uncontacted</p>
+          <p className="mt-1 text-2xl font-black text-blue-900">{stats.newLeads}</p>
+          <p className="mt-0.5 text-xs text-blue-600/80">Pending initial response</p>
         </div>
-        <div className="rounded-2xl border border-amber-100 bg-amber-50/40 p-4 shadow-sm dark:border-amber-900/50 dark:bg-amber-950/20">
-          <p className="text-xs font-semibold text-amber-700 uppercase tracking-wider dark:text-amber-300">In Pipeline</p>
-          <p className="mt-1 text-2xl font-black text-amber-900 dark:text-amber-100">{stats.inProgress}</p>
-          <p className="mt-0.5 text-xs text-amber-600/80 dark:text-amber-300/80">Contacted & qualified</p>
+        <div className="rounded-2xl border border-amber-100 bg-amber-50/40 p-4 shadow-sm ">
+          <p className="text-xs font-semibold text-amber-700 uppercase tracking-wider">In Pipeline</p>
+          <p className="mt-1 text-2xl font-black text-amber-900">{stats.inProgress}</p>
+          <p className="mt-0.5 text-xs text-amber-600/80">Contacted & qualified</p>
         </div>
-        <div className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4 shadow-sm dark:border-emerald-900/50 dark:bg-emerald-950/20">
-          <p className="text-xs font-semibold text-emerald-700 uppercase tracking-wider dark:text-emerald-300">Won / Enrolled</p>
-          <p className="mt-1 text-2xl font-black text-emerald-900 dark:text-emerald-100">{stats.converted}</p>
-          <p className="mt-0.5 text-xs text-emerald-600/80 dark:text-emerald-300/80">Successfully converted</p>
+        <div className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4 shadow-sm ">
+          <p className="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Won / Enrolled</p>
+          <p className="mt-1 text-2xl font-black text-emerald-900">{stats.converted}</p>
+          <p className="mt-0.5 text-xs text-emerald-600/80">Successfully converted</p>
         </div>
       </div>
 
@@ -368,7 +368,7 @@ export function LeadsSection() {
       </div>
 
       {error && (
-        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 ">
           {error}
         </p>
       )}
@@ -1053,10 +1053,10 @@ function LeadWorkspace({
       ) : !lead ? null : (
         <div className="space-y-6">
           {/* Header Contact Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-purple-50 to-indigo-50 p-4 dark:from-purple-950/30 dark:to-indigo-950/30">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-purple-50 to-indigo-50 p-4 ">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-display text-lg font-bold text-gray-900 dark:text-white">
+                <span className="font-display text-lg font-bold text-gray-900">
                   {lead.name}
                 </span>
                 <Badge variant={BadgeForStatus(lead.status)}>{lead.status}</Badge>
@@ -1068,7 +1068,7 @@ function LeadWorkspace({
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href={`tel:${lead.mobile}`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-xs font-semibold text-emerald-700 shadow-sm ring-1 ring-emerald-200 hover:bg-emerald-50 dark:bg-slate-800 dark:text-emerald-300 dark:ring-emerald-800"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-xs font-semibold text-emerald-700 shadow-sm ring-1 ring-emerald-200 hover:bg-emerald-50 "
               >
                 <Phone className="h-3.5 w-3.5" /> Call
               </a>
@@ -1076,14 +1076,14 @@ function LeadWorkspace({
                 href={`https://wa.me/91${lead.mobile.replace(/\D/g, "")}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-xs font-semibold text-emerald-700 shadow-sm ring-1 ring-emerald-200 hover:bg-emerald-50 dark:bg-slate-800 dark:text-emerald-300 dark:ring-emerald-800"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-xs font-semibold text-emerald-700 shadow-sm ring-1 ring-emerald-200 hover:bg-emerald-50 "
               >
                 <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
               </a>
               {lead.email && lead.email !== DASH && (
                 <a
                   href={`mailto:${lead.email}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 shadow-sm ring-1 ring-blue-200 hover:bg-blue-50 dark:bg-slate-800 dark:text-blue-300 dark:ring-blue-800"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 shadow-sm ring-1 ring-blue-200 hover:bg-blue-50 "
                 >
                   <Mail className="h-3.5 w-3.5" /> Email
                 </a>
@@ -1101,8 +1101,8 @@ function LeadWorkspace({
 
           {/* Edit Details Form */}
           {isEditing ? (
-            <div className="rounded-2xl border border-purple-200 bg-purple-50/50 p-4 dark:border-purple-900/60 dark:bg-purple-950/20">
-              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-purple-900 dark:text-purple-300">
+            <div className="rounded-2xl border border-purple-200 bg-purple-50/50 p-4 ">
+              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-purple-900">
                 Edit Student Details
               </p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -1166,7 +1166,7 @@ function LeadWorkspace({
             </div>
           ) : (
             /* Student Readout Grid */
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-2xl border border-slate-100 bg-slate-50/50 p-4 text-sm sm:grid-cols-3 dark:border-slate-800 dark:bg-slate-900/50">
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-2xl border border-slate-100 bg-slate-50/50 p-4 text-sm sm:grid-cols-3 ">
               <Field label="Mobile" value={lead.mobile} />
               <Field label="Email" value={lead.email || DASH} />
               <Field label="Course" value={lead.course_name || DASH} />
@@ -1183,7 +1183,7 @@ function LeadWorkspace({
           )}
 
           {lead.message && (
-            <div className="rounded-xl border border-slate-200/60 bg-white p-3 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
+            <div className="rounded-xl border border-slate-200/60 bg-white p-3 text-sm text-slate-700 ">
               <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Student Query</p>
               <p className="mt-1 whitespace-pre-wrap">{lead.message}</p>
             </div>
@@ -1192,7 +1192,7 @@ function LeadWorkspace({
           {/* CRM Workflow Controls */}
           <div className="grid gap-4 sm:grid-cols-2">
             {/* Counsellor Assignment */}
-            <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm ">
               <Label htmlFor="lead-assignee">Assigned Counsellor</Label>
               {rosterNote ? (
                 <p className="rounded-xl border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-800">
@@ -1253,7 +1253,7 @@ function LeadWorkspace({
             </div>
 
             {/* Follow-up & Status */}
-            <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm ">
               <Label htmlFor="lead-follow-up">Follow-up Schedule</Label>
               <div className="flex gap-2">
                 <Input
@@ -1340,7 +1340,7 @@ function LeadWorkspace({
           )}
 
           {/* Add Follow-up Note */}
-          <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm ">
             <Label htmlFor="lead-note">Add Follow-up Note</Label>
             <textarea
               id="lead-note"
@@ -1368,13 +1368,13 @@ function LeadWorkspace({
           {/* Notes History */}
           {lead.notes.length > 0 && (
             <div className="border-t border-slate-100 pt-3">
-              <p className="mb-2 text-sm font-semibold text-gray-900 dark:text-white">
+              <p className="mb-2 text-sm font-semibold text-gray-900">
                 Follow-up Notes ({lead.notes.length})
               </p>
               <ul className="space-y-2">
                 {lead.notes.map((n) => (
-                  <li key={n.id} className="rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
-                    <p className="whitespace-pre-wrap text-slate-700 dark:text-slate-200">{n.note}</p>
+                  <li key={n.id} className="rounded-xl bg-slate-50 p-3 text-sm">
+                    <p className="whitespace-pre-wrap text-slate-700">{n.note}</p>
                     <p className="mt-1 text-xs text-slate-400">{formatDateTime(n.created_at)}</p>
                   </li>
                 ))}
@@ -1385,14 +1385,14 @@ function LeadWorkspace({
           {/* Status Timeline */}
           {lead.status_history.length > 0 && (
             <div className="border-t border-slate-100 pt-3">
-              <p className="mb-2 text-sm font-semibold text-gray-900 dark:text-white">
+              <p className="mb-2 text-sm font-semibold text-gray-900">
                 Status History
               </p>
-              <ol className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+              <ol className="space-y-1.5 text-xs text-slate-600">
                 {lead.status_history.map((h) => (
                   <li key={h.id} className="flex items-center gap-2">
                     <span className="text-slate-400">{formatDateTime(h.created_at)}</span>
-                    <span className="font-semibold text-purple-600 dark:text-purple-400">
+                    <span className="font-semibold text-purple-600">
                       {h.old_status ?? "new"} → {h.new_status}
                     </span>
                   </li>
@@ -1451,7 +1451,7 @@ function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">{label}</dt>
-      <dd className="mt-0.5 font-medium text-slate-700 dark:text-slate-200">{value}</dd>
+      <dd className="mt-0.5 font-medium text-slate-700">{value}</dd>
     </div>
   );
 }

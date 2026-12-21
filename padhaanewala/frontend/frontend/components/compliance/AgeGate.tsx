@@ -250,7 +250,7 @@ function AgeGateFlow({ onSignOut }: { onSignOut: () => void }) {
       {/* No backdrop action: the backdrop is visual only, so there is no
           onClick here to wire to a close that must not happen. */}
       <div aria-hidden="true" className="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" />
-      <div className="relative z-10 max-h-[92vh] w-full overflow-auto rounded-t-3xl bg-white px-5 py-6 shadow-2xl sm:max-w-md sm:rounded-2xl sm:px-7 sm:py-7 dark:bg-slate-900 dark:border dark:border-slate-800 animate-fade-up">
+      <div className="relative z-10 max-h-[92vh] w-full overflow-auto rounded-t-3xl bg-white px-5 py-6 shadow-2xl sm:max-w-md sm:rounded-2xl sm:px-7 sm:py-7 animate-fade-up">
         {phase === "age" && (
           <AgeStep pending={pending} error={error} onAnswer={onAge} />
         )}
@@ -318,19 +318,19 @@ function StepShell({
         className={cn(
           "mx-auto grid h-14 w-14 place-items-center rounded-full",
           tone === "purple"
-            ? "bg-purple-100 text-purple-600 dark:bg-purple-950/80 dark:text-purple-300"
-            : "bg-amber-100 text-amber-600 dark:bg-amber-950/70 dark:text-amber-300",
+            ? "bg-purple-100 text-purple-600 "
+            : "bg-amber-100 text-amber-600 ",
         )}
       >
         {icon}
       </span>
       <h2
         id="age-gate-title"
-        className="font-display mt-4 text-xl font-extrabold tracking-tight text-purple-950 dark:text-white"
+        className="font-display mt-4 text-xl font-extrabold tracking-tight text-purple-950"
       >
         {title}
       </h2>
-      <div id="age-gate-desc" className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-slate-400">
+      <div id="age-gate-desc" className="mt-2 text-sm leading-relaxed text-gray-500">
         {description}
       </div>
       <div className="mt-5 text-left">{children}</div>
@@ -342,7 +342,7 @@ function InlineError({ children }: { children: ReactNode }) {
   return (
     <div
       role="alert"
-      className="mb-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-600 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+      className="mb-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-600 "
     >
       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       <span>{children}</span>
@@ -353,7 +353,7 @@ function InlineError({ children }: { children: ReactNode }) {
 function FieldErrorText({ children }: { children?: ReactNode }) {
   if (!children) return null;
   return (
-    <p className="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400" role="alert">
+    <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
       {children}
     </p>
   );
@@ -402,7 +402,7 @@ function AgeStep({
         ).map((option) => (
           <label
             key={option.band}
-            className="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 px-4 py-3.5 transition hover:border-purple-300 hover:bg-purple-50/60 dark:border-slate-700 dark:hover:border-purple-700 dark:hover:bg-purple-950/40"
+            className="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 px-4 py-3.5 transition hover:border-purple-300 hover:bg-purple-50/60 "
           >
             <input
               type="radio"
@@ -412,10 +412,10 @@ function AgeStep({
               onChange={() => onAnswer(option.band)}
             />
             <span className="min-w-0">
-              <span className="block text-sm font-semibold text-gray-900 dark:text-slate-100">
+              <span className="block text-sm font-semibold text-gray-900">
                 {option.label}
               </span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-gray-500 dark:text-slate-400">
+              <span className="mt-0.5 block text-xs leading-relaxed text-gray-500">
                 {option.hint}
               </span>
             </span>
@@ -423,13 +423,13 @@ function AgeStep({
         ))}
       </fieldset>
 
-      <p className="mt-4 text-xs leading-relaxed text-gray-400 dark:text-slate-500">
+      <p className="mt-4 text-xs leading-relaxed text-gray-400">
         Why we ask:{" "}
         <a
           href="/legal/dpdp-notice"
           target="_blank"
           rel="noreferrer"
-          className="font-medium text-purple-600 hover:underline dark:text-purple-400"
+          className="font-medium text-purple-600 hover:underline"
         >
           our DPDP notice
         </a>{" "}
@@ -483,7 +483,7 @@ function GuardianRequestStep({
 
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <div>
-          <label htmlFor="guardian-name" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+          <label htmlFor="guardian-name" className="mb-1.5 block text-sm font-medium text-gray-700">
             Parent or guardian full name
           </label>
           <input
@@ -494,13 +494,13 @@ function GuardianRequestStep({
             onChange={(e) => onName(e.target.value)}
             placeholder="Sunita Sharma"
             aria-invalid={Boolean(fieldError.name)}
-            className="h-10 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-sm text-gray-900 shadow-sm transition-colors focus:border-purple-400 focus:ring-2 focus:ring-purple-200 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:focus:ring-purple-950"
+            className="h-10 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-sm text-gray-900 shadow-sm transition-colors focus:border-purple-400 focus:ring-2 focus:ring-purple-200 focus:outline-none "
           />
           <FieldErrorText>{fieldError.name}</FieldErrorText>
         </div>
 
         <div>
-          <label htmlFor="guardian-mobile" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+          <label htmlFor="guardian-mobile" className="mb-1.5 block text-sm font-medium text-gray-700">
             Their mobile number
           </label>
           <input
@@ -513,15 +513,15 @@ function GuardianRequestStep({
             onChange={(e) => onMobile(e.target.value)}
             placeholder="98765 43210"
             aria-invalid={Boolean(fieldError.contact)}
-            className="h-10 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-sm text-gray-900 shadow-sm transition-colors focus:border-purple-400 focus:ring-2 focus:ring-purple-200 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:focus:ring-purple-950"
+            className="h-10 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-sm text-gray-900 shadow-sm transition-colors focus:border-purple-400 focus:ring-2 focus:ring-purple-200 focus:outline-none "
           />
-          <p className="mt-1.5 text-xs text-gray-400 dark:text-slate-500">
+          <p className="mt-1.5 text-xs text-gray-400">
             Preferred — the code arrives by SMS.
           </p>
         </div>
 
         <div>
-          <label htmlFor="guardian-email" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+          <label htmlFor="guardian-email" className="mb-1.5 block text-sm font-medium text-gray-700">
             Their email address
           </label>
           <input
@@ -532,10 +532,10 @@ function GuardianRequestStep({
             onChange={(e) => onEmail(e.target.value)}
             placeholder="parent@example.com"
             aria-invalid={Boolean(fieldError.contact)}
-            className="h-10 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-sm text-gray-900 shadow-sm transition-colors focus:border-purple-400 focus:ring-2 focus:ring-purple-200 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:focus:ring-purple-950"
+            className="h-10 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-sm text-gray-900 shadow-sm transition-colors focus:border-purple-400 focus:ring-2 focus:ring-purple-200 focus:outline-none "
           />
           <FieldErrorText>{fieldError.contact}</FieldErrorText>
-          <p className="mt-1.5 text-xs text-gray-400 dark:text-slate-500">
+          <p className="mt-1.5 text-xs text-gray-400">
             Used only if a mobile number cannot be given.
           </p>
         </div>
@@ -555,12 +555,12 @@ function GuardianRequestStep({
         </Button>
       </form>
 
-      <div className="mt-4 flex items-center justify-between gap-3 text-xs text-gray-400 dark:text-slate-500">
+      <div className="mt-4 flex items-center justify-between gap-3 text-xs text-gray-400">
         <p className="leading-relaxed">Until this is done, your account is read-only.</p>
         <button
           type="button"
           onClick={onSignOut}
-          className="shrink-0 font-medium text-gray-500 underline-offset-2 hover:text-gray-700 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
+          className="shrink-0 font-medium text-gray-500 underline-offset-2 hover:text-gray-700 hover:underline "
         >
           Sign out
         </button>
@@ -611,7 +611,7 @@ function GuardianVerifyStep({
 
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <div>
-          <label htmlFor="guardian-code" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+          <label htmlFor="guardian-code" className="mb-1.5 block text-sm font-medium text-gray-700">
             Consent code
           </label>
           <input
@@ -624,7 +624,7 @@ function GuardianVerifyStep({
             onChange={(e) => onCode(e.target.value)}
             placeholder="123456"
             aria-invalid={Boolean(fieldError.code)}
-            className="h-12 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-center font-mono text-lg tracking-[0.35em] text-gray-900 shadow-sm transition-colors focus:border-purple-400 focus:ring-2 focus:ring-purple-200 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:focus:ring-purple-950"
+            className="h-12 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-center font-mono text-lg tracking-[0.35em] text-gray-900 shadow-sm transition-colors focus:border-purple-400 focus:ring-2 focus:ring-purple-200 focus:outline-none "
           />
           <FieldErrorText>{fieldError.code}</FieldErrorText>
         </div>
@@ -644,18 +644,18 @@ function GuardianVerifyStep({
         </Button>
       </form>
 
-      <div className="mt-4 flex items-center justify-between gap-3 text-xs text-gray-400 dark:text-slate-500">
+      <div className="mt-4 flex items-center justify-between gap-3 text-xs text-gray-400">
         <button
           type="button"
           onClick={onResend}
-          className="font-medium text-purple-600 underline-offset-2 hover:underline dark:text-purple-400"
+          className="font-medium text-purple-600 underline-offset-2 hover:underline"
         >
           Send a different code
         </button>
         <button
           type="button"
           onClick={onSignOut}
-          className="shrink-0 font-medium text-gray-500 underline-offset-2 hover:text-gray-700 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
+          className="shrink-0 font-medium text-gray-500 underline-offset-2 hover:text-gray-700 hover:underline "
         >
           Sign out
         </button>
@@ -672,7 +672,7 @@ function GuardianVerifyStep({
 export function ConsentNotice({ blockedReason }: { blockedReason?: string | null }) {
   if (!blockedReason) return null;
   return (
-    <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300">
+    <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 ">
       <UserRound className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       <span>
         Your account cannot save changes yet — we still need a parent or guardian to

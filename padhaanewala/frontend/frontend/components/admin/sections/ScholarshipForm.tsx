@@ -169,7 +169,7 @@ export function ScholarshipFormFields({
       <FieldSet legend="Who can apply" disabled={disabled}>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="scholarship-eligibility" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+            <label htmlFor="scholarship-eligibility" className="mb-1.5 block text-sm font-medium text-gray-700">
               Eligibility
             </label>
             <Textarea
@@ -181,7 +181,7 @@ export function ScholarshipFormFields({
             />
           </div>
           <div>
-            <label htmlFor="scholarship-income" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+            <label htmlFor="scholarship-income" className="mb-1.5 block text-sm font-medium text-gray-700">
               Income criteria
             </label>
             <Textarea
@@ -236,7 +236,7 @@ export function ScholarshipFormFields({
           </Field>
         </div>
         <div>
-          <label htmlFor="scholarship-procedure" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">
+          <label htmlFor="scholarship-procedure" className="mb-1.5 block text-sm font-medium text-gray-700">
             Application procedure
           </label>
           <Textarea
