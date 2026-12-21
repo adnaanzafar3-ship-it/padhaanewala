@@ -21,7 +21,7 @@ import {
 import { resolveColleges, resolveCourse, resolveCourses, resolveSlugs } from "@/lib/content";
 import { formatINR } from "@/lib/utils";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbLd, ldGraph, ogImage, pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, courseMetaLd, ldGraph, ogImage, pageMetadata } from "@/lib/seo";
 import { isSubstantiveCourse } from "@/lib/seo-quality";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
@@ -110,16 +110,8 @@ export default async function CourseDetailPage({ params }: PageProps) {
     ? detail.careerOpportunities
     : proseParagraphs(course.careerInformation);
 
-  /**
-   * Breadcrumb only. `courseLd()` takes a `Course` — the record embedded in a
-   * college profile, which carries a `specialization` and a per-year fee. This
-   * route resolves a `CourseMeta` (a catalogue row: name, level, duration, one
-   * averaged fee) and a `CourseDetailMeta`, and neither is that shape. Emitting
-   * a `Course` node from a partial object would mean asserting fields the
-   * database never sent, which is the failure mode structured data exists to
-   * avoid, so the node is left off until the resolver returns a real `Course`.
-   */
   const jsonLd = ldGraph([
+    courseMetaLd(course, `/courses/${course.slug}`),
     breadcrumbLd([
       { name: "Home", path: "/" },
       { name: "Courses", path: "/courses" },
@@ -355,7 +347,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
 
       <p className="mt-6 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-500">
         Course details are compiled for informational guidance and may vary by institution. Read our{" "}
-        <Link href="/about" className="font-medium text-purple-700 hover:underline">
+        <Link href="/about#methodology" className="font-medium text-purple-700 hover:underline">
           editorial standards
         </Link>
         ,{" "}

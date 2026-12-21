@@ -304,6 +304,9 @@ export interface BlogPost {
   author: string;
   authorRole: string;
   date: string;
+  /** Raw ISO 8601 timestamps for `article:published_time` and `BlogPosting`. */
+  publishedAtIso?: string;
+  updatedAtIso?: string;
   readTime: string;
   tags: string[];
   featured?: boolean;

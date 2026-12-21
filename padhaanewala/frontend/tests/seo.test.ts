@@ -16,10 +16,12 @@ import {
 import {
   DESCRIPTION_MAX,
   TITLE_MAX,
+  blogPostingLd,
   breadcrumbLd,
   canonicalFor,
   clamp,
   collegeLd,
+  courseMetaLd,
   eventLd,
   faqPageLd,
   isAbsoluteCanonicalUrl,
@@ -279,6 +281,75 @@ describe("structured data helpers", () => {
     ]);
     expect(graph["@context"]).toBe("https://schema.org");
     expect(graph["@graph"]).toHaveLength(1);
+  });
+
+  it("emits ISO datePublished/dateModified and up to 110-char headline in blogPostingLd", () => {
+    const longTitle =
+      "How to Choose the Right Engineering College in India: A Complete Student Guide for 2026-27 Admissions";
+    const post: BlogPost = {
+      id: "1",
+      slug: "choose-engineering-college",
+      title: longTitle,
+      category: "Admissions",
+      excerpt: "Practical checklist for comparing engineering colleges.",
+      content: ["Detailed guide."],
+      author: "Editorial Team",
+      authorRole: "Editorial",
+      date: "12 Dec 2026",
+      publishedAtIso: "2026-12-12T10:00:00Z",
+      updatedAtIso: "2026-12-18T12:30:00Z",
+      readTime: "5 min read",
+      tags: ["Admissions"],
+    };
+    const node = blogPostingLd(post);
+    expect(node.datePublished).toBe("2026-12-12T10:00:00Z");
+    expect(node.dateModified).toBe("2026-12-18T12:30:00Z");
+    expect(node.headline).toBe(longTitle);
+
+    const displayOnly = blogPostingLd({ ...post, publishedAtIso: undefined, updatedAtIso: undefined });
+    expect(displayOnly.datePublished).toBeUndefined();
+    expect(displayOnly.dateModified).toBeUndefined();
+  });
+
+  it("emits a valid Course node from CourseMeta via courseMetaLd", () => {
+    const node = courseMetaLd(
+      {
+        slug: "btech-computer-science",
+        name: "B.Tech Computer Science",
+        degree: "B.Tech",
+        level: "UG",
+        description: "Core software engineering degree.",
+        duration: "4 Years",
+        avgFeeYear: 250000,
+        hot: true,
+      },
+      "/courses/btech-computer-science",
+    );
+    expect(node).toMatchObject({
+      "@type": "Course",
+      name: "B.Tech Computer Science",
+      url: `${SITE_URL}/courses/btech-computer-science`,
+      provider: { "@id": `${SITE_URL}/#organization` },
+      educationalLevel: "UG",
+      timeRequired: "4 Years",
+    });
+  });
+
+  it("emits at most one <JsonLd> block per page route (single @graph)", () => {
+    function pageFiles(dir: string): string[] {
+      const out: string[] = [];
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = resolve(dir, entry.name);
+        if (entry.isDirectory()) out.push(...pageFiles(full));
+        else if (entry.name === "page.tsx") out.push(full);
+      }
+      return out;
+    }
+    for (const file of pageFiles(APP_DIR)) {
+      const src = readFileSync(file, "utf8");
+      const count = (src.match(/<JsonLd\b/g) ?? []).length;
+      expect(count, `${file} must emit at most one <JsonLd> block`).toBeLessThanOrEqual(1);
+    }
   });
 });
 

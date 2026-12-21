@@ -230,7 +230,7 @@ export default async function ExamDetailPage({ params }: PageProps) {
       <p className="mt-6 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-500">
         Conducted by <strong className="font-semibold text-slate-700">{exam.conductingBody}</strong>.
         Always confirm dates, fees and eligibility in the official notification. Read our{" "}
-        <Link href="/about" className="font-medium text-purple-700 hover:underline">
+        <Link href="/about#methodology" className="font-medium text-purple-700 hover:underline">
           editorial standards
         </Link>
         ,{" "}

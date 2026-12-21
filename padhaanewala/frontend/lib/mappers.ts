@@ -732,6 +732,8 @@ export function mapBlogPost(api: ApiBlog): BlogPost {
     author: text(api.author_name, "Padhaanewala Editorial"),
     authorRole: "Editorial",
     date: isoToDisplay(api.published_at ?? api.created_at),
+    publishedAtIso: (api.published_at ?? api.created_at) || undefined,
+    updatedAtIso: (api.updated_at ?? api.published_at ?? api.created_at) || undefined,
     readTime: `${Math.max(1, Math.round(wordCount / 200))} min read`,
     tags: [mapBlogCategory(api.category_name)],
     featured: Boolean(api.is_featured),

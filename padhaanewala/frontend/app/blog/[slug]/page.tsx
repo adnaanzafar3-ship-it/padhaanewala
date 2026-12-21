@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: `/blog/${post.slug}`,
     type: "article",
     keywords: post.tags,
-    publishedTime: post.date,
+    publishedTime: post.publishedAtIso,
     authors: [post.author],
     noindex: !isSubstantiveBlogPost(post),
   });
@@ -126,7 +126,14 @@ export default async function BlogDetailPage({ params }: PageProps) {
             <span className="block text-xs text-slate-400">{post.authorRole}</span>
           </span>
         </span>
-        <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4" /> {formatDate(post.date)}</span>
+        <span className="flex items-center gap-1.5">
+          <CalendarDays className="h-4 w-4" />{" "}
+          {post.publishedAtIso ? (
+            <time dateTime={post.publishedAtIso}>{formatDate(post.date)}</time>
+          ) : (
+            formatDate(post.date)
+          )}
+        </span>
         <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" /> {post.readTime}</span>
         <button
           type="button"
@@ -156,7 +163,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
         Published by <strong className="font-semibold text-slate-700">{post.author}</strong>
         {post.authorRole ? ` (${post.authorRole})` : ""} on {formatDate(post.date)}. Learn more
         about our{" "}
-        <Link href="/about" className="font-medium text-purple-700 hover:underline">
+        <Link href="/about#methodology" className="font-medium text-purple-700 hover:underline">
           data integrity &amp; editorial standards
         </Link>
         , read our{" "}

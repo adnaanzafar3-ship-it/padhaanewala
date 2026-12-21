@@ -25,6 +25,7 @@
 import type { Metadata } from "next";
 
 import { SITE, SITE_LOGO_PATH, SITE_URL, absoluteUrl } from "./site";
+import type { CourseMeta } from "./data/courses";
 import type { BlogPost, College, Course, Exam, Faq, MockTest, Scholarship } from "./types";
 
 /**
@@ -338,15 +339,23 @@ export function breadcrumbLd(trail: Crumb[]): JsonLdNode | null {
 
 export function blogPostingLd(post: BlogPost): JsonLdNode {
   const url = canonicalFor(`/blog/${post.slug}`);
+  const published = isIsoDate(post.publishedAtIso)
+    ? toIsoDate(post.publishedAtIso!)
+    : isIsoDate(post.date)
+      ? toIsoDate(post.date)
+      : undefined;
+  const modified = isIsoDate(post.updatedAtIso)
+    ? toIsoDate(post.updatedAtIso!)
+    : published;
   return {
     "@type": "BlogPosting",
     "@id": `${url}#article`,
-    headline: metaTitle(post.title),
+    headline: clamp(post.title, 110),
     description: metaDescription(post.excerpt),
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    datePublished: post.date,
-    dateModified: post.date,
+    ...(published ? { datePublished: published } : {}),
+    ...(modified ? { dateModified: modified } : {}),
     author: { "@type": "Person", name: post.author },
     publisher: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "en-IN",
@@ -394,6 +403,23 @@ export function courseLd(course: Course, path: string): JsonLdNode {
     description: plainText(course.specialization) || undefined,
     url: canonicalFor(path),
     provider: { "@id": `${SITE_URL}/#organization` },
+    ...(course.duration ? { timeRequired: course.duration } : {}),
+  };
+}
+
+/**
+ * `Course` node for the catalogue route `/courses/[slug]`, built strictly from
+ * real `CourseMeta` fields (no invented fees or college-specific data).
+ */
+export function courseMetaLd(course: CourseMeta, path: string): JsonLdNode {
+  const description = metaDescription(course.overview || course.description);
+  return {
+    "@type": "Course",
+    name: course.name,
+    ...(description ? { description } : {}),
+    url: canonicalFor(path),
+    provider: { "@id": `${SITE_URL}/#organization` },
+    educationalLevel: course.level,
     ...(course.duration ? { timeRequired: course.duration } : {}),
   };
 }
