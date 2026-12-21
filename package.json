@@ -1,0 +1,17 @@
+{
+  "name": "padhaanewala-root",
+  "private": true,
+  "packageManager": "npm@11.9.0",
+  "workspaces": [
+    "padhaanewala/frontend"
+  ],
+  "scripts": {
+    "typecheck:turbo": "turbo run typecheck",
+    "lint:turbo": "turbo run lint",
+    "test:turbo": "turbo run test",
+    "build:turbo": "turbo run build"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.17"
+  }
+}

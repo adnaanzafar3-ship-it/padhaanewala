@@ -1,0 +1,27 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "typecheck": {
+      "tags": ["ci"],
+      "outputs": [".next/types/**", ".next/dev/types/**"]
+    },
+    "lint": {
+      "tags": ["ci"]
+    },
+    "test": {
+      "tags": ["ci"]
+    },
+    "build": {
+      "tags": ["ci"],
+      "dependsOn": ["^build"],
+      "env": [
+        "APP_ENV",
+        "BACKEND_URL",
+        "NEXT_PUBLIC_API_URL",
+        "NEXT_PUBLIC_GRIEVANCE_OFFICER_NAME",
+        "NEXT_PUBLIC_SITE_URL"
+      ],
+      "outputs": [".next/**", "!.next/cache/**"]
+    }
+  }
+}
