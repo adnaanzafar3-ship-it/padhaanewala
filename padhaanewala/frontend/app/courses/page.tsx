@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CoursesExplorer from "@/components/courses/CoursesExplorer";
 import { AdmissionHelpBanner } from "@/components/admission/AdmissionHelpBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { CoursesOverviewSection } from "@/components/seo/CoursesOverviewSection";
 import { HubFaqSection } from "@/components/seo/HubFaqSection";
 import { resolveColleges, resolveCourses } from "@/lib/content";
 import { breadcrumbLd, faqPageLd, itemListLd, ldGraph, pageMetadata } from "@/lib/seo";
@@ -62,6 +63,7 @@ export default async function Page() {
     <>
       <JsonLd data={jsonLd} />
       <CoursesExplorer courses={courses} colleges={colleges} />
+      <CoursesOverviewSection courses={courses} />
       <AdmissionHelpBanner />
       <HubFaqSection faqs={faqs} />
     </>

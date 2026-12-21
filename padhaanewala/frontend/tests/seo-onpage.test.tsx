@@ -5,10 +5,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { CollegesOverviewSection } from "@/components/seo/CollegesOverviewSection";
+import { CounsellingPortalsSection } from "@/components/seo/CounsellingPortalsSection";
+import { CoursesOverviewSection } from "@/components/seo/CoursesOverviewSection";
+import { ExamsOverviewSection } from "@/components/seo/ExamsOverviewSection";
+import { ScholarshipsOverviewSection } from "@/components/seo/ScholarshipsOverviewSection";
 import { ScholarshipDetail } from "@/components/scholarships/ScholarshipDetail";
 import { TestSetupScreen } from "@/components/mocktests/TestSetupScreen";
 import { AppProvider } from "@/lib/context/AppContext";
 import { COLLEGES } from "@/lib/data/colleges";
+import { COURSES } from "@/lib/data/courses";
+import { EXAMS } from "@/lib/data/exams";
 import { SCHOLARSHIPS } from "@/lib/data/scholarships";
 import type { MockTest } from "@/lib/types";
 
@@ -172,5 +178,41 @@ describe("detail-page on-page SEO contracts (G8)", () => {
   it("renders nothing for CollegesOverviewSection when the catalogue is empty", () => {
     const html = renderToStaticMarkup(<CollegesOverviewSection colleges={[]} />);
     expect(html).toBe("");
+  });
+
+  it("renders ExamsOverviewSection with semantic table and official links", () => {
+    const html = renderToStaticMarkup(<ExamsOverviewSection exams={EXAMS} />);
+    expect(html).toContain("<table");
+    expect(html).toContain('href="/exams/jee-main"');
+    expect(html).toContain('href="/mock-tests"');
+    expect(renderToStaticMarkup(<ExamsOverviewSection exams={[]} />)).toBe("");
+  });
+
+  it("renders ScholarshipsOverviewSection with table and NSP OTR steps", () => {
+    const html = renderToStaticMarkup(
+      <ScholarshipsOverviewSection scholarships={SCHOLARSHIPS} />,
+    );
+    expect(html).toContain("<table");
+    expect(html).toContain('href="/scholarships/sch01"');
+    expect(html).toContain("One-Time Registration (OTR)");
+    expect(html).toContain("https://scholarships.gov.in");
+    expect(renderToStaticMarkup(<ScholarshipsOverviewSection scholarships={[]} />)).toBe("");
+  });
+
+  it("renders CoursesOverviewSection with semantic table and course links", () => {
+    const html = renderToStaticMarkup(<CoursesOverviewSection courses={COURSES} />);
+    expect(html).toContain("<table");
+    expect(html).toContain('href="/courses/btech-computer-science"');
+    expect(html).toContain("B.Tech");
+    expect(renderToStaticMarkup(<CoursesOverviewSection courses={[]} />)).toBe("");
+  });
+
+  it("renders CounsellingPortalsSection with official .nic.in/.gov.in portals and safety note", () => {
+    const html = renderToStaticMarkup(<CounsellingPortalsSection />);
+    expect(html).toContain("<table");
+    expect(html).toContain("https://josaa.nic.in");
+    expect(html).toContain("https://mcc.nic.in");
+    expect(html).toContain("https://aaccc.gov.in");
+    expect(html).toContain("Student safety note:");
   });
 });

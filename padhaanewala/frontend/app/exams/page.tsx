@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ExamsExplorer } from "@/components/exams/ExamComponents";
 import { AdmissionHelpBanner } from "@/components/admission/AdmissionHelpBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ExamsOverviewSection } from "@/components/seo/ExamsOverviewSection";
 import { HubFaqSection } from "@/components/seo/HubFaqSection";
 import { resolveExams } from "@/lib/content";
 import { breadcrumbLd, faqPageLd, itemListLd, ldGraph, pageMetadata } from "@/lib/seo";
@@ -68,6 +69,7 @@ export default async function ExamsPage() {
         </p>
       </div>
       <ExamsExplorer list={exams} />
+      <ExamsOverviewSection exams={exams} />
       <AdmissionHelpBanner />
       <div className="mt-10">
         <HubFaqSection faqs={faqs} />

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { AdmissionForm } from "@/components/admission/AdmissionForm";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { CounsellingPortalsSection } from "@/components/seo/CounsellingPortalsSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd, ldGraph, pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -113,6 +114,7 @@ export default function AdmissionPage() {
           <AdmissionForm compact />
         </div>
       </div>
+      <CounsellingPortalsSection />
     </section>
   );
 }

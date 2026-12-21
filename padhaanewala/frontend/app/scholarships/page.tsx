@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ScholarshipsExplorer from "@/components/scholarships/ScholarshipsExplorer";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ScholarshipsOverviewSection } from "@/components/seo/ScholarshipsOverviewSection";
 import { HubFaqSection } from "@/components/seo/HubFaqSection";
 import { resolveScholarships } from "@/lib/content";
 import { breadcrumbLd, faqPageLd, itemListLd, ldGraph, pageMetadata } from "@/lib/seo";
@@ -66,6 +67,7 @@ export default async function Page() {
     <>
       <JsonLd data={jsonLd} />
       <ScholarshipsExplorer scholarships={scholarships} />
+      <ScholarshipsOverviewSection scholarships={scholarships} />
       <HubFaqSection faqs={faqs} />
     </>
   );
