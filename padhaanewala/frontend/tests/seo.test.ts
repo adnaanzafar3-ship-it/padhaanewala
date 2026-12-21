@@ -366,6 +366,16 @@ describe("admin SEO audit catalogue (G2)", () => {
     );
     expect(issues).toEqual([]);
   });
+
+  it("has unique titles and descriptions across all catalog routes (E1)", () => {
+    const catalog = buildSeoAuditCatalog();
+    const titles = catalog.map((c) => c.title.trim().toLowerCase());
+    const descriptions = catalog.map((c) => c.description.trim().toLowerCase());
+    expect(new Set(titles).size, "duplicate titles found in catalog").toBe(titles.length);
+    expect(new Set(descriptions).size, "duplicate descriptions found in catalog").toBe(
+      descriptions.length,
+    );
+  });
 });
 
 describe("search console verification metadata (G3)", () => {

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { ExamsExplorer } from "@/components/exams/ExamComponents";
 import { AdmissionHelpBanner } from "@/components/admission/AdmissionHelpBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { HubFaqSection } from "@/components/seo/HubFaqSection";
 import { resolveExams } from "@/lib/content";
-import { breadcrumbLd, itemListLd, ldGraph, pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, faqPageLd, itemListLd, ldGraph, pageMetadata } from "@/lib/seo";
+import type { Faq } from "@/lib/types";
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
@@ -17,6 +19,17 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ExamsPage() {
   const { data: exams } = await resolveExams();
 
+  const faqs: Faq[] = [
+    {
+      q: "Which entrance exams can I track on padhaanewala?",
+      a: `Browse ${exams.length.toLocaleString("en-IN")} entrance exams across engineering, medical, management, law and university admissions with eligibility, fees, patterns and official links.`,
+    },
+    {
+      q: "Should I verify exam dates with the official conducting body?",
+      a: "Yes. Always confirm registration deadlines, exam dates and eligibility criteria in the latest official notification published by the conducting authority.",
+    },
+  ];
+
   const jsonLd = ldGraph([
     itemListLd(
       exams.map((exam) => ({ name: exam.shortName || exam.name, path: `/exams/${exam.slug}` })),
@@ -26,6 +39,7 @@ export default async function ExamsPage() {
       { name: "Home", path: "/" },
       { name: "Exams", path: "/exams" },
     ]),
+    faqPageLd(faqs),
   ]);
 
   return (
@@ -42,6 +56,9 @@ export default async function ExamsPage() {
       </div>
       <ExamsExplorer list={exams} />
       <AdmissionHelpBanner />
+      <div className="mt-10">
+        <HubFaqSection faqs={faqs} />
+      </div>
     </section>
   );
 }

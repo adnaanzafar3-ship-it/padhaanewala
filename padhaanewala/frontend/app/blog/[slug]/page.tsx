@@ -153,12 +153,17 @@ export default async function BlogDetailPage({ params }: PageProps) {
       </div>
 
       <p className="mt-6 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-500">
-        Published by <strong className="font-semibold text-slate-700">{post.author}</strong> on{" "}
-        {formatDate(post.date)}. Learn more about our{" "}
+        Published by <strong className="font-semibold text-slate-700">{post.author}</strong>
+        {post.authorRole ? ` (${post.authorRole})` : ""} on {formatDate(post.date)}. Learn more
+        about our{" "}
         <Link href="/about" className="font-medium text-purple-700 hover:underline">
           data integrity &amp; editorial standards
-        </Link>{" "}
-        or{" "}
+        </Link>
+        , read our{" "}
+        <Link href="/legal/disclaimer" className="font-medium text-purple-700 hover:underline">
+          disclaimer
+        </Link>
+        , or{" "}
         <Link href="/contact" className="font-medium text-purple-700 hover:underline">
           report a correction
         </Link>

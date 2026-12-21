@@ -4,9 +4,11 @@ import type { Metadata } from "next";
 import CollegesExplorer from "@/components/college/CollegesExplorer";
 import { AdmissionHelpBanner } from "@/components/admission/AdmissionHelpBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { HubFaqSection } from "@/components/seo/HubFaqSection";
 import { resolveColleges } from "@/lib/content";
-import { breadcrumbLd, itemListLd, ldGraph, pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, faqPageLd, itemListLd, ldGraph, pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import type { Faq } from "@/lib/types";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { data } = await resolveColleges();
@@ -27,6 +29,21 @@ export default async function Page() {
    * case, where the page says "no colleges are published yet" and the graph says
    * `numberOfItems: 0` rather than inventing entries.
    */
+  const faqs: Faq[] = [
+    {
+      q: "How many colleges can I explore on padhaanewala?",
+      a: `You can browse ${colleges.length.toLocaleString("en-IN")} colleges currently listed in our catalogue and filter them by course, city, state, fees and entrance exams.`,
+    },
+    {
+      q: "Can I compare colleges side by side?",
+      a: "Yes. Use the Compare Colleges tool to evaluate fees, placements, ratings and entrance exams side by side before applying.",
+    },
+    {
+      q: "Does padhaanewala sell college rankings or charge students?",
+      a: "No. Browsing, comparing and shortlisting colleges on padhaanewala is free for students, and we do not sell rankings.",
+    },
+  ];
+
   const jsonLd = ldGraph([
     itemListLd(
       colleges.map((college) => ({ name: college.name, path: `/colleges/${college.slug}` })),
@@ -36,6 +53,7 @@ export default async function Page() {
       { name: "Home", path: "/" },
       { name: "Colleges", path: "/colleges" },
     ]),
+    faqPageLd(faqs),
   ]);
 
   const ssrFallback = (
@@ -73,6 +91,7 @@ export default async function Page() {
         <CollegesExplorer colleges={colleges} />
       </Suspense>
       <AdmissionHelpBanner />
+      <HubFaqSection faqs={faqs} />
       {colleges.length === 0 ? (
         <p className="mx-auto max-w-7xl px-4 pb-6 text-xs text-gray-500 sm:px-6 lg:px-8">
           No colleges are published yet.

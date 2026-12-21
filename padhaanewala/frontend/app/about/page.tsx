@@ -120,6 +120,37 @@ export default function AboutPage() {
         </div>
       </div>
 
+      {/* methodology */}
+      <div
+        id="methodology"
+        className="mt-16 rounded-2xl border border-slate-100 bg-white p-8 sm:p-10"
+      >
+        <h2 className="font-display text-2xl font-extrabold tracking-tight text-purple-950">
+          How do we compile and verify data?
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-600">
+          Padhaanewala compiles college, course, entrance exam and scholarship listings from
+          official notifications, institutional disclosures and public portals. We do not sell
+          rankings or fabricate ratings, reviews or statistics.
+        </p>
+        <ul className="mt-4 space-y-2 text-sm text-gray-600">
+          <li>• Ratings on college pages are emitted only when backed by real student reviews.</li>
+          <li>• Exam dates are marked as confirmed only when published in ISO format by the conducting body.</li>
+          <li>• Empty or incomplete catalogue entries are excluded from our sitemap until enriched.</li>
+          <li>
+            • Found an outdated fee, cutoff or deadline?{" "}
+            <Link href="/contact" className="font-semibold text-purple-700 hover:underline">
+              Report a correction
+            </Link>{" "}
+            or review our{" "}
+            <Link href="/legal/disclaimer" className="font-semibold text-purple-700 hover:underline">
+              disclaimer
+            </Link>
+            .
+          </li>
+        </ul>
+      </div>
+
       {/* contact */}
       <div className="mt-16 rounded-2xl bg-gradient-to-br from-purple-700 to-blue-700 p-8 text-white shadow-2xl card-shadow sm:p-12 lg:flex lg:items-center lg:gap-10 lg:p-14">
         <div className="flex-1">

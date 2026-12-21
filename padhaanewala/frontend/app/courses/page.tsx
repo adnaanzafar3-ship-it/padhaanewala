@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import CoursesExplorer from "@/components/courses/CoursesExplorer";
 import { AdmissionHelpBanner } from "@/components/admission/AdmissionHelpBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { HubFaqSection } from "@/components/seo/HubFaqSection";
 import { resolveColleges, resolveCourses } from "@/lib/content";
-import { breadcrumbLd, itemListLd, ldGraph, pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, faqPageLd, itemListLd, ldGraph, pageMetadata } from "@/lib/seo";
+import type { Faq } from "@/lib/types";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { data } = await resolveCourses();
@@ -20,6 +22,17 @@ export default async function Page() {
     resolveColleges(),
   ]);
 
+  const faqs: Faq[] = [
+    {
+      q: "How many courses are listed on padhaanewala?",
+      a: `padhaanewala currently lists ${courses.length.toLocaleString("en-IN")} undergraduate, postgraduate, diploma and doctoral courses across Indian institutions.`,
+    },
+    {
+      q: "What details can I check for each course?",
+      a: "Open any course page to review duration, typical eligibility, career options and colleges offering that degree.",
+    },
+  ];
+
   const jsonLd = ldGraph([
     itemListLd(
       courses.map((course) => ({ name: course.name, path: `/courses/${course.slug}` })),
@@ -29,6 +42,7 @@ export default async function Page() {
       { name: "Home", path: "/" },
       { name: "Courses", path: "/courses" },
     ]),
+    faqPageLd(faqs),
   ]);
 
   return (
@@ -36,6 +50,7 @@ export default async function Page() {
       <JsonLd data={jsonLd} />
       <CoursesExplorer courses={courses} colleges={colleges} />
       <AdmissionHelpBanner />
+      <HubFaqSection faqs={faqs} />
     </>
   );
 }

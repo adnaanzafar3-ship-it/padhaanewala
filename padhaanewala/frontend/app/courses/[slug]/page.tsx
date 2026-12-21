@@ -353,6 +353,22 @@ export default async function CourseDetailPage({ params }: PageProps) {
         </ButtonLink>
       </div>
 
+      <p className="mt-6 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-500">
+        Course details are compiled for informational guidance and may vary by institution. Read our{" "}
+        <Link href="/about" className="font-medium text-purple-700 hover:underline">
+          editorial standards
+        </Link>
+        ,{" "}
+        <Link href="/legal/disclaimer" className="font-medium text-purple-700 hover:underline">
+          disclaimer
+        </Link>
+        , or{" "}
+        <Link href="/contact" className="font-medium text-purple-700 hover:underline">
+          report a correction
+        </Link>
+        .
+      </p>
+
       <div className="mt-6">
         <AdmissionHelpBanner />
       </div>

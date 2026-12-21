@@ -227,6 +227,23 @@ export default async function ExamDetailPage({ params }: PageProps) {
         </div>
       </div>
 
+      <p className="mt-6 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-500">
+        Conducted by <strong className="font-semibold text-slate-700">{exam.conductingBody}</strong>.
+        Always confirm dates, fees and eligibility in the official notification. Read our{" "}
+        <Link href="/about" className="font-medium text-purple-700 hover:underline">
+          editorial standards
+        </Link>
+        ,{" "}
+        <Link href="/legal/disclaimer" className="font-medium text-purple-700 hover:underline">
+          disclaimer
+        </Link>
+        , or{" "}
+        <Link href="/contact" className="font-medium text-purple-700 hover:underline">
+          report a correction
+        </Link>
+        .
+      </p>
+
       <div className="mt-4">
         <ButtonLink href="/exams" variant="ghost" size="sm">
           <ArrowLeft className="h-4 w-4" /> Back to all exams
