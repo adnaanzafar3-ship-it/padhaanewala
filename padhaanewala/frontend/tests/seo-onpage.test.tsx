@@ -4,9 +4,11 @@ import { resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { CollegesOverviewSection } from "@/components/seo/CollegesOverviewSection";
 import { ScholarshipDetail } from "@/components/scholarships/ScholarshipDetail";
 import { TestSetupScreen } from "@/components/mocktests/TestSetupScreen";
 import { AppProvider } from "@/lib/context/AppContext";
+import { COLLEGES } from "@/lib/data/colleges";
 import { SCHOLARSHIPS } from "@/lib/data/scholarships";
 import type { MockTest } from "@/lib/types";
 
@@ -153,5 +155,22 @@ describe("detail-page on-page SEO contracts (G8)", () => {
     expect(html).toContain('aria-label="Breadcrumb"');
     expect(html).toContain('href="/"');
     expect(html).toContain('href="/mock-tests"');
+  });
+
+  it("renders CollegesOverviewSection with semantic table, real rankings and filter links", () => {
+    const html = renderToStaticMarkup(<CollegesOverviewSection colleges={COLLEGES} />);
+    expect(html).toContain("<table");
+    expect(html).toContain("Best Colleges in India: Overview &amp; Published Rankings");
+    expect(html).toContain('href="/colleges/iisc-bangalore"');
+    expect(html).toContain("NIRF Overall #1 (2025)");
+    expect(html).toContain('href="/about#methodology"');
+    expect(html).toContain("/colleges?city=");
+    expect(html).toContain("/colleges?state=");
+    expect(html).toContain("/colleges?course=");
+  });
+
+  it("renders nothing for CollegesOverviewSection when the catalogue is empty", () => {
+    const html = renderToStaticMarkup(<CollegesOverviewSection colleges={[]} />);
+    expect(html).toBe("");
   });
 });

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import CollegesExplorer from "@/components/college/CollegesExplorer";
 import { AdmissionHelpBanner } from "@/components/admission/AdmissionHelpBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { CollegesOverviewSection } from "@/components/seo/CollegesOverviewSection";
 import { HubFaqSection } from "@/components/seo/HubFaqSection";
 import { resolveColleges } from "@/lib/content";
 import { breadcrumbLd, faqPageLd, itemListLd, ldGraph, pageMetadata } from "@/lib/seo";
@@ -13,8 +14,8 @@ import type { Faq } from "@/lib/types";
 export async function generateMetadata(): Promise<Metadata> {
   const { data } = await resolveColleges();
   return pageMetadata({
-    title: "Explore Colleges",
-    description: `Browse and compare ${data.length.toLocaleString("en-IN")} colleges in India. Filter by course, fees, entrance exam, location, placements and more.`,
+    title: "Best Colleges in India: Rankings, Fees & Cutoffs",
+    description: `Compare ${data.length.toLocaleString("en-IN")} best colleges in India by NIRF ranking, fees, placements, cutoffs and entrance exams. Filter by stream, city or state.`,
     path: "/colleges",
     keywords: [
       "best colleges in india",
@@ -60,7 +61,7 @@ export default async function Page() {
   const jsonLd = ldGraph([
     itemListLd(
       colleges.map((college) => ({ name: college.name, path: `/colleges/${college.slug}` })),
-      "Colleges in India",
+      "Best Colleges in India",
     ),
     breadcrumbLd([
       { name: "Home", path: "/" },
@@ -72,10 +73,11 @@ export default async function Page() {
   const ssrFallback = (
     <section className="mx-auto max-w-7xl px-4 pt-28 pb-12 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36">
       <h1 className="font-display text-3xl font-extrabold tracking-tight text-purple-950 sm:text-4xl">
-        Explore Colleges
+        Best Colleges in India
       </h1>
-      <p className="mt-2 max-w-xl text-sm text-gray-600 sm:text-base">
-        Search by name, course, city or specialization and refine with powerful filters.
+      <p className="mt-2 max-w-2xl text-sm text-gray-600 sm:text-base">
+        Compare top engineering, medical, MBA, law and degree colleges by fees, placements,
+        cutoffs and entrance exams.
       </p>
       {colleges.length > 0 ? (
         <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -103,6 +105,7 @@ export default async function Page() {
       <Suspense fallback={ssrFallback}>
         <CollegesExplorer colleges={colleges} />
       </Suspense>
+      <CollegesOverviewSection colleges={colleges} />
       <AdmissionHelpBanner />
       <HubFaqSection faqs={faqs} />
       {colleges.length === 0 ? (

@@ -155,11 +155,11 @@ export default function CollegesExplorer({
         </div>
         <div className="mx-auto max-w-7xl px-4 pt-28 pb-10 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36">
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-purple-950 sm:text-4xl">
-            Explore Colleges
+            Best Colleges in India
           </h1>
-          <p className="mt-2 max-w-xl text-sm text-gray-600 sm:text-base">
-            Search by name, course, city or specialization and refine with
-            powerful filters.
+          <p className="mt-2 max-w-2xl text-sm text-gray-600 sm:text-base">
+            Compare top engineering, medical, MBA, law and degree colleges by fees,
+            placements, cutoffs and entrance exams.
           </p>
           <div className="relative z-30 mt-5 max-w-2xl">
             <SearchBar

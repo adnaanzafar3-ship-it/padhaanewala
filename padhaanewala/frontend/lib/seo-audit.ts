@@ -32,9 +32,9 @@ const PREVIEW_COPY: Readonly<Record<string, { title: string; description: string
       "Search colleges across India by course, fees, entrance exam and placements. Compare them side by side and get free admission guidance.",
   },
   "/colleges": {
-    title: "Explore Colleges",
+    title: "Best Colleges in India: Rankings, Fees & Cutoffs",
     description:
-      "Browse and compare colleges in India. Filter by course, fees, entrance exam, location, placements and more.",
+      "Compare best colleges in India by NIRF ranking, fees, placements, cutoffs and entrance exams. Filter by stream, city or state.",
   },
   "/courses": {
     title: "Explore Courses",
