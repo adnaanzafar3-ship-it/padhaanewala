@@ -50,6 +50,7 @@ def _to_response(scholarship: Scholarship) -> ScholarshipResponse:
         last_verified_date=scholarship.last_verified_date,
         next_verification_date=scholarship.next_verification_date,
         is_active=scholarship.is_active,
+        updated_at=scholarship.updated_at,
     )
 
 

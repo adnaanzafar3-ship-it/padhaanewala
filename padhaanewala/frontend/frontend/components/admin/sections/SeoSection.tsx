@@ -37,6 +37,7 @@ import {
   SITE_KEYWORDS,
   seoIssues,
 } from "@/lib/seo";
+import { buildSeoAuditCatalog } from "@/lib/seo-audit";
 import { SITE, SITE_URL } from "@/lib/site";
 import { Panel, SectionHeading } from "@/components/admin/primitives";
 
@@ -53,126 +54,7 @@ interface RouteAuditItem {
   status: "pass" | "warn" | "fail";
 }
 
-const STATIC_CATALOG_AUDIT: {
-  path: string;
-  title: string;
-  description: string;
-  priority: number;
-  changeFreq: string;
-}[] = [
-  {
-    path: "/",
-    title: "padhaanewala — Find the College That Fits Your Future",
-    description: "India-wide college discovery, admissions guidance, exam updates and AI-assisted shortlisting for students across every state.",
-    priority: 1.0,
-    changeFreq: "weekly",
-  },
-  {
-    path: "/colleges",
-    title: "Top Colleges in India 2026 — Rankings, Fees, Cutoffs",
-    description: "Explore 1,200+ verified engineering, management, medical and degree colleges across India with NIRF ranks, placements and admission cutoffs.",
-    priority: 0.9,
-    changeFreq: "weekly",
-  },
-  {
-    path: "/courses",
-    title: "Explore Courses & Degrees in India — Eligibility, Careers",
-    description: "Find undergraduate, postgraduate and diploma courses across engineering, medicine, management, commerce, arts and sciences with career prospects.",
-    priority: 0.7,
-    changeFreq: "weekly",
-  },
-  {
-    path: "/exams",
-    title: "Entrance Exams in India 2026 — Dates, Syllabus, Pattern",
-    description: "Stay ahead with key dates, eligibility criteria, exam patterns, cutoffs and prep strategies for JEE, NEET, CUET, CAT, GATE and 50+ exams.",
-    priority: 0.7,
-    changeFreq: "weekly",
-  },
-  {
-    path: "/mock-tests",
-    title: "Free Mock Tests with Instant Analysis — JEE, NEET, CUET",
-    description: "Practice real exam pattern mock tests with sectional timers, negative marking and detailed performance analytics to boost your score.",
-    priority: 0.7,
-    changeFreq: "weekly",
-  },
-  {
-    path: "/scholarships",
-    title: "Government & Private Scholarships in India 2026",
-    description: "Discover verified merit and need-based scholarships, grants and financial aid for school and college students across all categories.",
-    priority: 0.7,
-    changeFreq: "monthly",
-  },
-  {
-    path: "/compare",
-    title: "Compare Colleges Side by Side — Fees, Placements, Cutoffs",
-    description: "Compare up to 4 colleges side-by-side on accreditation, median salary packages, campus infrastructure, seat intake and student reviews.",
-    priority: 0.6,
-    changeFreq: "monthly",
-  },
-  {
-    path: "/reviews",
-    title: "Verified Student Reviews & Campus Ratings",
-    description: "Read honest, verified reviews from students and alumni covering academics, faculty, hostel life, placements and campus culture.",
-    priority: 0.5,
-    changeFreq: "monthly",
-  },
-  {
-    path: "/blog",
-    title: "Education Blog & Career Advice — padhaanewala",
-    description: "In-depth guides, preparation tips, college comparisons, counselling advice and career insights by education experts.",
-    priority: 0.6,
-    changeFreq: "weekly",
-  },
-  {
-    path: "/admission",
-    title: "Get Free Admission Counselling & Expert Guidance",
-    description: "Connect with certified educational counsellors for personalised college selection, application support and career guidance.",
-    priority: 0.6,
-    changeFreq: "monthly",
-  },
-  {
-    path: "/resources",
-    title: "Student Resources, Cutoff Lists & Download Guides",
-    description: "Free downloadable cutoff reports, counselling cheat-sheets, syllabus PDFs and college brochures to plan your admission.",
-    priority: 0.5,
-    changeFreq: "monthly",
-  },
-  {
-    path: "/about",
-    title: "About Us — padhaanewala Edutech Services",
-    description: "Empowering millions of Indian students with transparent, data-driven college discovery and ethical admissions guidance.",
-    priority: 0.3,
-    changeFreq: "yearly",
-  },
-  {
-    path: "/contact",
-    title: "Contact padhaanewala — Help & Support",
-    description: "Get in touch with our support and counselling team in Bengaluru. Reach out via email, phone, or submit an enquiry.",
-    priority: 0.3,
-    changeFreq: "yearly",
-  },
-  {
-    path: "/legal/terms",
-    title: "Terms of Service — padhaanewala",
-    description: "Terms and conditions governing the use of the padhaanewala educational discovery platform and services.",
-    priority: 0.2,
-    changeFreq: "yearly",
-  },
-  {
-    path: "/legal/privacy",
-    title: "Privacy Policy — padhaanewala",
-    description: "How padhaanewala collects, uses and protects student personal data in compliance with DPDP Act regulations.",
-    priority: 0.2,
-    changeFreq: "yearly",
-  },
-  {
-    path: "/login",
-    title: "Sign In & Create Account — padhaanewala",
-    description: "Sign in or create your student account to bookmark colleges, compare options and access mock test analysis.",
-    priority: 0.1,
-    changeFreq: "monthly",
-  },
-];
+const CATALOG_AUDIT = buildSeoAuditCatalog();
 
 export function SeoSection() {
   const { showToast } = useApp();
@@ -185,10 +67,10 @@ export function SeoSection() {
   // SERP simulator state
   const [selectedPath, setSelectedPath] = useState<string>("/");
   const [customTitle, setCustomTitle] = useState<string>(
-    STATIC_CATALOG_AUDIT[0].title,
+    CATALOG_AUDIT[0]?.title ?? "",
   );
   const [customDescription, setCustomDescription] = useState<string>(
-    STATIC_CATALOG_AUDIT[0].description,
+    CATALOG_AUDIT[0]?.description ?? "",
   );
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">(
     "desktop",
@@ -206,9 +88,9 @@ export function SeoSection() {
   // Revalidate cache state
   const [revalidatingTag, setRevalidatingTag] = useState<string | null>(null);
 
-  // Run audit across routes
+  // Run audit across live manifest routes
   const auditedRoutes = useMemo<RouteAuditItem[]>(() => {
-    return STATIC_CATALOG_AUDIT.map((item, index) => {
+    return CATALOG_AUDIT.map((item, index) => {
       const isDisallowed = ROBOTS_DISALLOW.some(
         (r) => item.path === r || item.path.startsWith(`${r}/`),
       );
@@ -287,7 +169,7 @@ export function SeoSection() {
 
   const handleSelectRoute = (path: string) => {
     setSelectedPath(path);
-    const match = STATIC_CATALOG_AUDIT.find((r) => r.path === path);
+    const match = CATALOG_AUDIT.find((r) => r.path === path);
     if (match) {
       setCustomTitle(match.title);
       setCustomDescription(match.description);
@@ -616,7 +498,7 @@ export function SeoSection() {
                 value={selectedPath}
                 onChange={(e) => handleSelectRoute(e.target.value)}
               >
-                {STATIC_CATALOG_AUDIT.map((item) => (
+                {CATALOG_AUDIT.map((item) => (
                   <option key={item.path} value={item.path}>
                     {item.path} — {item.title.slice(0, 35)}...
                   </option>
@@ -863,7 +745,9 @@ export function SeoSection() {
                 <p className="mt-1 text-xl font-black text-gray-900">
                   {SITEMAP_SLUG_SECTIONS.length}
                 </p>
-                <p className="text-[11px] text-slate-400">Colleges, courses, exams, blogs, tests</p>
+                <p className="text-[11px] text-slate-400">
+                  {SITEMAP_SLUG_SECTIONS.map((s) => s.section).join(", ")}
+                </p>
               </div>
 
               <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 ">

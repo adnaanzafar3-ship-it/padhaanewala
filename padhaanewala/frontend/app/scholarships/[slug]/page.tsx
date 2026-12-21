@@ -6,7 +6,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ScholarshipDetail } from "@/components/scholarships/ScholarshipDetail";
 import { ButtonLink } from "@/components/ui/Button";
 import { resolveScholarship } from "@/lib/content";
-import { breadcrumbLd, ldGraph, pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, ldGraph, pageMetadata, scholarshipLd } from "@/lib/seo";
+import { isSubstantiveScholarship } from "@/lib/seo-quality";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: `${scholarship.provider}: ${scholarship.eligibility}`,
     path: `/scholarships/${encodeURIComponent(scholarship.id)}`,
     type: "article",
+    noindex: !isSubstantiveScholarship(scholarship),
   });
 }
 
@@ -37,6 +39,7 @@ export default async function ScholarshipDetailPage({ params }: PageProps) {
   if (!scholarship) notFound();
 
   const jsonLd = ldGraph([
+    scholarshipLd(scholarship),
     breadcrumbLd([
       { name: "Home", path: "/" },
       { name: "Scholarships", path: "/scholarships" },
@@ -48,7 +51,7 @@ export default async function ScholarshipDetailPage({ params }: PageProps) {
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
       <JsonLd data={jsonLd} />
 
-      <nav className="mb-5 flex items-center gap-1.5 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-slate-400">
         <Link href="/" className="hover:text-purple-700">Home</Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <Link href="/scholarships" className="hover:text-purple-700">Scholarships</Link>

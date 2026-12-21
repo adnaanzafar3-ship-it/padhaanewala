@@ -22,6 +22,7 @@ import { resolveColleges, resolveCourse, resolveCourses, resolveSlugs } from "@/
 import { formatINR } from "@/lib/utils";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd, ldGraph, ogImage, pageMetadata } from "@/lib/seo";
+import { isSubstantiveCourse } from "@/lib/seo-quality";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -57,6 +58,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: `/courses/${course.slug}`,
     type: "article",
     image: ogImage(`${course.name} — duration, fees and eligibility`),
+    noindex: !isSubstantiveCourse(course),
   });
 }
 
@@ -128,7 +130,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
       <JsonLd data={jsonLd} />
-      <nav className="mb-5 flex items-center gap-1.5 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-slate-400">
         <Link href="/" className="hover:text-purple-700">Home</Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <Link href="/courses" className="hover:text-purple-700">Courses</Link>

@@ -170,6 +170,9 @@ export function pageMetadata(seo: PageSeo): Metadata {
     robots: seo.noindex
       ? { index: false, follow: !seo.nofollow }
       : { index: true, follow: true },
+    ...(isArticle && seo.authors?.length
+      ? { authors: seo.authors.map((name) => ({ name })) }
+      : {}),
     openGraph: {
       type: isArticle ? "article" : "website",
       locale: "en_IN",
@@ -181,7 +184,7 @@ export function pageMetadata(seo: PageSeo): Metadata {
       ...(isArticle
         ? {
             publishedTime: seo.publishedTime,
-            authors: seo.authors?.map((name) => ({ name })),
+            ...(seo.authors?.length ? { authors: seo.authors } : {}),
           }
         : {}),
     },
@@ -433,12 +436,14 @@ export function eventLd(exam: Exam): JsonLdNode {
       },
     },
     organizer: { "@id": `${SITE_URL}/#organization` },
-    ...(exam.website ? { url: exam.website } : {}),
+    ...(exam.website ? { sameAs: exam.website } : {}),
   };
 }
 
 export function scholarshipLd(scholarship: Scholarship): JsonLdNode {
-  const url = canonicalFor(`/scholarships`);
+  const url = canonicalFor(`/scholarships/${encodeURIComponent(scholarship.id)}`);
+  const provider = plainText(scholarship.provider);
+  const hasProvider = Boolean(provider && provider !== "—");
   return {
     "@type": "Grant",
     name: scholarship.name,
@@ -446,7 +451,7 @@ export function scholarshipLd(scholarship: Scholarship): JsonLdNode {
       `${scholarship.provider} scholarship for ${scholarship.eligibility}. ${scholarship.amount}.`,
     ),
     url,
-    funder: { "@id": `${SITE_URL}/#organization` },
+    ...(hasProvider ? { funder: { "@type": "Organization", name: provider } } : {}),
   };
 }
 
@@ -518,4 +523,24 @@ export function isIsoDate(value: string | undefined | null): boolean {
 export function toIsoDate(value: string): string {
   const trimmed = value.trim();
   return ISO_DATE.test(trimmed) ? trimmed : value;
+}
+
+/**
+ * Search-engine ownership verification meta tags (G3) — zero JavaScript, zero
+ * cookies, zero third-party trackers, so this stays fully consistent with the
+ * privacy/cookie disclosures in `lib/legal.ts`.
+ *
+ * Returns `undefined` when neither env var is configured so Next omits empty
+ * meta tags from `<head>`.
+ */
+export function siteVerification(
+  env: Record<string, string | undefined> = process.env,
+): Metadata["verification"] | undefined {
+  const google = env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+  const bing = env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
+  if (!google && !bing) return undefined;
+  return {
+    ...(google ? { google } : {}),
+    ...(bing ? { other: { "msvalidate.01": bing } } : {}),
+  };
 }

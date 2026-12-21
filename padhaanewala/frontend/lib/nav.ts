@@ -261,6 +261,7 @@ export const SITEMAP_SLUG_SECTIONS = [
   { section: "colleges", pathPrefix: "/colleges", changeFrequency: "monthly", priority: 0.8 },
   { section: "courses", pathPrefix: "/courses", changeFrequency: "monthly", priority: 0.7 },
   { section: "exams", pathPrefix: "/exams", changeFrequency: "weekly", priority: 0.7 },
+  { section: "scholarships", pathPrefix: "/scholarships", changeFrequency: "monthly", priority: 0.7 },
   { section: "blogs", pathPrefix: "/blog", changeFrequency: "monthly", priority: 0.6 },
   { section: "mock-tests", pathPrefix: "/mock-tests", changeFrequency: "weekly", priority: 0.7 },
 ] as const satisfies readonly {

@@ -13,6 +13,7 @@ import { resolveBlogPost, resolveBlogPosts, resolveSlugs } from "@/lib/content";
 import { formatDate } from "@/lib/utils";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { blogPostingLd, breadcrumbLd, ldGraph, pageMetadata } from "@/lib/seo";
+import { isSubstantiveBlogPost } from "@/lib/seo-quality";
 import { Badge } from "@/components/ui/Badge";
 import { ArticleCard } from "@/components/blog/BlogExplorer";
 import { AdmissionHelpButton } from "@/components/admission/AdmissionForm";
@@ -60,6 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     keywords: post.tags,
     publishedTime: post.date,
     authors: [post.author],
+    noindex: !isSubstantiveBlogPost(post),
   });
 
   return post.canonicalUrl
@@ -91,7 +93,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
   return (
     <article className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
       <JsonLd data={jsonLd} />
-      <nav className="mb-5 flex items-center gap-1.5 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-slate-400">
         <Link href="/" className="hover:text-purple-700">Home</Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <Link href="/blog" className="hover:text-purple-700">Blog</Link>

@@ -142,6 +142,7 @@ def _to_list_item(
         is_featured=college.is_featured,
         admissions=admissions or [],
         course_names=course_names or [],
+        updated_at=college.updated_at,
     )
 
 

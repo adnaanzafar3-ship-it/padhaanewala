@@ -288,6 +288,7 @@ export interface ApiCourse {
   eligibility: string | null;
   career_information: string | null;
   is_active: boolean;
+  updated_at?: string | null;
 }
 
 /** `GET /courses/{slug}` adds the long-form fields the list omits. */
@@ -325,6 +326,7 @@ export interface ApiCollegeListItem {
    * duration and specialisation stay detail-only.
    */
   course_names?: string[];
+  updated_at?: string | null;
 }
 
 export interface ApiAdmissionWindow {
@@ -510,6 +512,7 @@ export interface ApiExam {
   /** Admin-uploaded hero image, or null to fall back to the gradient. */
   image_url: string | null;
   is_active: boolean;
+  updated_at?: string | null;
 }
 
 export interface ApiScholarship {
@@ -530,9 +533,11 @@ export interface ApiScholarship {
   application_procedure: string | null;
   official_website: string | null;
   verification_status: string | null;
+  last_verified_date?: string | null;
   /** Admin-uploaded image, or null to fall back to the gradient. */
   image_url: string | null;
   is_active: boolean;
+  updated_at?: string | null;
 }
 
 export interface ApiBlog {
@@ -554,6 +559,7 @@ export interface ApiBlog {
   is_featured: boolean;
   view_count: number;
   created_at: string;
+  updated_at?: string;
 }
 
 export interface ApiBlogCategory {
@@ -586,6 +592,7 @@ export interface ApiMockTest {
   test_type: string | null;
   question_count: number;
   is_active: boolean;
+  updated_at?: string | null;
 }
 
 export interface ApiBanner {

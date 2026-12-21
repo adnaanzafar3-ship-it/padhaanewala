@@ -14,6 +14,7 @@ import { EXAM_STAGES } from "@/lib/data/exams";
 import { resolveExam, resolveSlugs } from "@/lib/content";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd, eventLd, faqPageLd, ldGraph, ogImage, pageMetadata } from "@/lib/seo";
+import { isSubstantiveExam } from "@/lib/seo-quality";
 import {
   ExamFaqs,
   ExamImportantDates,
@@ -51,6 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: `/exams/${exam.slug}`,
     type: "article",
     image: ogImage(`${exam.shortName} — dates, pattern and eligibility`),
+    noindex: !isSubstantiveExam(exam),
   });
 }
 
@@ -73,7 +75,7 @@ export default async function ExamDetailPage({ params }: PageProps) {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
       <JsonLd data={jsonLd} />
 
-      <nav className="mb-5 flex items-center gap-1.5 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-slate-400">
         <Link href="/" className="hover:text-purple-700">Home</Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <Link href="/exams" className="hover:text-purple-700">Exams</Link>

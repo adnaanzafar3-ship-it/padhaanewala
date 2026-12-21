@@ -1,0 +1,32 @@
+# padhaanewala
+
+> India-wide college discovery, admissions guidance, entrance exam updates, scholarships, mock tests and AI-assisted shortlisting for students across every state.
+
+Canonical site: https://padhaanewala.com
+Legal entity: Padhaanewala Edutech Services (Bengaluru, Karnataka, India)
+Contact: padhaanewalaquery@gmail.com | +91 97391 53349
+Sitemap: https://padhaanewala.com/sitemap.xml
+
+## Core Hubs
+
+- [Colleges](https://padhaanewala.com/colleges): Search and compare colleges across India by course, fees, entrance exam, location and placements.
+- [Courses](https://padhaanewala.com/courses): Undergraduate, postgraduate, diploma and doctoral degrees with duration, eligibility and career paths.
+- [Entrance Exams](https://padhaanewala.com/exams): Exam dates, eligibility, pattern, syllabus, fees and FAQs for major Indian entrance exams.
+- [Scholarships](https://padhaanewala.com/scholarships): Government and private scholarships with eligibility, amounts, deadlines and application steps.
+- [Mock Tests](https://padhaanewala.com/mock-tests): Free timed exam-style practice papers with instant analysis.
+- [Compare Colleges](https://padhaanewala.com/compare): Side-by-side comparison of colleges on fees, placements, ratings and entrance exams.
+- [Reviews](https://padhaanewala.com/reviews): Student and alumni reviews covering academics, placements and campus life.
+- [Blog](https://padhaanewala.com/blog): Answer-first guides on admissions, exams, scholarships and careers.
+- [Resources](https://padhaanewala.com/resources): Admission guides, exam tips and counselling resources.
+- [Admission Help](https://padhaanewala.com/admission): Free admission counselling enquiry form.
+- [Ask Padhaanewala AI](https://padhaanewala.com/ask-ai): Education assistant for college, course, exam and scholarship queries.
+
+## Organisation & Legal
+
+- [About](https://padhaanewala.com/about)
+- [Contact](https://padhaanewala.com/contact)
+- [Privacy Policy](https://padhaanewala.com/legal/privacy)
+- [Terms of Service](https://padhaanewala.com/legal/terms)
+- [DPDP Notice](https://padhaanewala.com/legal/dpdp-notice)
+- [Cookie Policy](https://padhaanewala.com/legal/cookie-policy)
+- [Grievance Redressal](https://padhaanewala.com/legal/grievance)

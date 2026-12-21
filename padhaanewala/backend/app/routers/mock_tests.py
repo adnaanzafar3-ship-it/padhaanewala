@@ -118,6 +118,7 @@ def _to_response(
         test_type=mock_test.test_type,
         question_count=question_count,
         is_active=mock_test.is_active,
+        updated_at=mock_test.updated_at,
     )
 
 def _find_mock_test(db: Session, ref: str) -> MockTest | None:

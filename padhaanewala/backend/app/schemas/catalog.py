@@ -148,6 +148,7 @@ class CollegeListItemResponse(BaseModel):
     # absent and `mapCollegeListItem` supplied an empty `courses` array. Names
     # rather than full rows so the projection stays one cheap query.
     course_names: list[str] = []
+    updated_at: datetime | None = None
 
     model_config = {"from_attributes": True}
 
@@ -182,6 +183,7 @@ class CourseResponse(BaseModel):
     duration: str | None
     category: str | None
     image_url: str | None = None
+    updated_at: datetime | None = None
 
     model_config = {"from_attributes": True}
 
@@ -325,6 +327,7 @@ class ScholarshipResponse(BaseModel):
     last_verified_date: date | None
     next_verification_date: date | None
     is_active: bool
+    updated_at: datetime | None = None
 
     model_config = {"from_attributes": True}
 
@@ -347,6 +350,7 @@ class ExamResponse(BaseModel):
     faqs: list | None
     image_url: str | None = None
     is_active: bool
+    updated_at: datetime | None = None
 
     model_config = {"from_attributes": True}
 
@@ -374,6 +378,7 @@ class MockTestResponse(BaseModel):
     test_type: str
     question_count: int = 0
     is_active: bool
+    updated_at: datetime | None = None
 
     model_config = {"from_attributes": True}
 

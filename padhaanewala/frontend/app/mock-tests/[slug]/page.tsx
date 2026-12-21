@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { resolveMockTest, resolveSlugs } from "@/lib/content";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd, ldGraph, mockTestLd, ogImage, pageMetadata } from "@/lib/seo";
+import { isSubstantiveMockTest } from "@/lib/seo-quality";
 import { ProctoredMockTest } from "@/components/mocktests/ProctoredMockTest";
 
 interface PageProps {
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: `/mock-tests/${test.slug}`,
     type: "article",
     image: ogImage(`${test.title} — free timed practice paper`),
+    noindex: !isSubstantiveMockTest(test),
   });
 }
 

@@ -12,6 +12,7 @@ import {
   ogImage,
   pageMetadata,
 } from "@/lib/seo";
+import { isSubstantiveCollege } from "@/lib/seo-quality";
 import CollegeDetailContent from "@/components/college/CollegeDetailContent";
 
 interface PageProps {
@@ -71,6 +72,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     // preview uses for a publish date.
     type: "article",
     image: ogImage(`${college.name} — courses, fees and placements`),
+    noindex: !isSubstantiveCollege(college),
   });
 }
 

@@ -60,6 +60,7 @@ import {
   mapReviews,
   mapScholarship,
 } from "@/lib/mappers";
+import { hasSubstantiveText } from "@/lib/seo-quality";
 
 /**
  * `api`   — the backend answered.
@@ -480,36 +481,176 @@ export async function resolveHomeStrip(): Promise<Resolved<StripBanner[]>> {
  * page stays discoverable — seeding the build and enumerating the catalogue
  * are different jobs and should not share one number.
  */
-export async function resolveSlugs(
-  kind: "colleges" | "exams" | "courses" | "blogs" | "mock-tests",
+export type SitemapSlugKind =
+  | "colleges"
+  | "exams"
+  | "courses"
+  | "scholarships"
+  | "blogs"
+  | "mock-tests";
+
+export interface SitemapSlugEntry {
+  slug: string;
+  /** Real source timestamp when exposed by the API; omitted when unknown. */
+  lastModified?: string;
+}
+
+/**
+ * Slug + optional real `lastModified` entries for `app/sitemap.ts`.
+ *
+ * Only emits `lastModified` when the backend exposes a genuine timestamp
+ * (e.g. `updated_at` / `published_at` / `created_at` on blogs, or
+ * `last_verified_date` on scholarships). Never substitutes `new Date()` so
+ * unchanged pages produce stable sitemap XML across builds.
+ */
+export async function resolveSitemapEntries(
+  kind: SitemapSlugKind,
   limit?: number,
-): Promise<string[]> {
-  const cap = (slugs: string[]) => (limit ? slugs.slice(0, limit) : slugs);
+): Promise<SitemapSlugEntry[]> {
+  const cap = <T,>(items: T[]) => (limit ? items.slice(0, limit) : items);
   switch (kind) {
     case "colleges": {
       const rows = await getColleges();
-      if (rows.length) return cap(rows.map((r) => r.slug));
-      return cap(COLLEGES.map((c) => c.slug));
+      if (rows.length) {
+        return cap(
+          rows
+            .filter((r) => hasSubstantiveText(r.slug) && hasSubstantiveText(r.name))
+            .map((r) => ({
+              slug: r.slug,
+              ...(r.updated_at ? { lastModified: r.updated_at } : {}),
+            })),
+        );
+      }
+      return cap(
+        COLLEGES.filter((c) => hasSubstantiveText(c.slug) && hasSubstantiveText(c.name)).map(
+          (c) => ({ slug: c.slug }),
+        ),
+      );
     }
     case "exams": {
       const rows = await getExams();
-      if (rows.length) return cap(rows.map((r) => r.slug));
-      return cap(EXAMS.map((e) => e.slug));
+      if (rows.length) {
+        return cap(
+          rows
+            .filter((r) => hasSubstantiveText(r.slug) && hasSubstantiveText(r.name))
+            .map((r) => ({
+              slug: r.slug,
+              ...(r.updated_at ? { lastModified: r.updated_at } : {}),
+            })),
+        );
+      }
+      return cap(
+        EXAMS.filter((e) => hasSubstantiveText(e.slug) && hasSubstantiveText(e.name)).map((e) => ({
+          slug: e.slug,
+        })),
+      );
     }
     case "courses": {
       const rows = await getCourses();
-      if (rows.length) return cap(rows.map((r) => r.slug));
-      return cap(COURSES.map((c) => c.slug));
+      if (rows.length) {
+        return cap(
+          rows
+            .filter((r) => hasSubstantiveText(r.slug) && hasSubstantiveText(r.name))
+            .map((r) => ({
+              slug: r.slug,
+              ...(r.updated_at ? { lastModified: r.updated_at } : {}),
+            })),
+        );
+      }
+      return cap(
+        COURSES.filter((c) => hasSubstantiveText(c.slug) && hasSubstantiveText(c.name)).map(
+          (c) => ({ slug: c.slug }),
+        ),
+      );
+    }
+    case "scholarships": {
+      const rows = await getScholarships();
+      if (rows.length) {
+        return cap(
+          rows
+            .filter(
+              (r) =>
+                hasSubstantiveText(r.name) &&
+                (hasSubstantiveText(r.eligibility) ||
+                  hasSubstantiveText(r.amount) ||
+                  hasSubstantiveText(r.application_procedure) ||
+                  (r.documents_required?.length ?? 0) > 0),
+            )
+            .map((r) => {
+              const lastModified = r.updated_at ?? r.last_verified_date;
+              return {
+                slug: encodeURIComponent(String(r.id)),
+                ...(lastModified ? { lastModified } : {}),
+              };
+            }),
+        );
+      }
+      return cap(
+        SCHOLARSHIPS.filter(
+          (s) =>
+            hasSubstantiveText(s.name) &&
+            (hasSubstantiveText(s.eligibility) ||
+              hasSubstantiveText(s.amount) ||
+              s.applicationProcess.length > 0 ||
+              s.documents.length > 0),
+        ).map((s) => ({ slug: encodeURIComponent(s.id) })),
+      );
     }
     case "blogs": {
       const rows = await getBlogs();
-      if (rows.length) return cap(rows.map((r) => r.slug));
-      return cap(BLOG_POSTS.map((b) => b.slug));
+      if (rows.length) {
+        return cap(
+          rows
+            .filter(
+              (r) =>
+                hasSubstantiveText(r.slug) &&
+                (hasSubstantiveText(r.content) || hasSubstantiveText(r.excerpt)),
+            )
+            .map((r) => {
+              const lastModified = r.updated_at ?? r.published_at ?? r.created_at;
+              return {
+                slug: r.slug,
+                ...(lastModified ? { lastModified } : {}),
+              };
+            }),
+        );
+      }
+      return cap(
+        BLOG_POSTS.filter(
+          (b) =>
+            hasSubstantiveText(b.slug) &&
+            (b.content.some(hasSubstantiveText) || hasSubstantiveText(b.excerpt)),
+        ).map((b) => ({
+          slug: b.slug,
+          ...(b.date ? { lastModified: b.date } : {}),
+        })),
+      );
     }
     case "mock-tests": {
       const rows = await getMockTests();
-      if (rows.length) return cap(rows.map((r) => r.slug));
-      return cap(MOCK_TESTS.map((t) => t.slug));
+      if (rows.length) {
+        return cap(
+          rows
+            .filter((r) => hasSubstantiveText(r.slug) && r.question_count > 0)
+            .map((r) => ({
+              slug: r.slug,
+              ...(r.updated_at ? { lastModified: r.updated_at } : {}),
+            })),
+        );
+      }
+      return cap(
+        MOCK_TESTS.filter((t) => hasSubstantiveText(t.slug) && t.questionCount > 0).map((t) => ({
+          slug: t.slug,
+        })),
+      );
     }
   }
+}
+
+export async function resolveSlugs(
+  kind: SitemapSlugKind,
+  limit?: number,
+): Promise<string[]> {
+  const entries = await resolveSitemapEntries(kind, limit);
+  return entries.map((entry) => entry.slug);
 }

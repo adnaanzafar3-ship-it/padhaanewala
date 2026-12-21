@@ -13,6 +13,7 @@ import {
   SITE_KEYWORDS,
   ldGraph,
   organizationLd,
+  siteVerification,
   webSiteLd,
 } from "@/lib/seo";
 import { SITE, SITE_THEME_COLOR, SITE_URL } from "@/lib/site";
@@ -86,6 +87,7 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE],
   },
   robots: { index: true, follow: true },
+  verification: siteVerification(),
   other: {
     "format-detection": "telephone=no",
   },

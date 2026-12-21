@@ -92,6 +92,19 @@
 	}
 }
 
+# Canonical host redirect: always send www to the apex HTTPS origin.
+# Kept separate from the .in block below so dropping .in never removes this.
+http://www.padhaanewala.com, https://www.padhaanewala.com {
+	@acme path /.well-known/acme-challenge/*
+	handle @acme {
+		respond 200
+	}
+
+	handle {
+		redir https://padhaanewala.com{uri} permanent
+	}
+}
+
 # The original domain is kept only as a permanent redirect. Both schemes are
 # declared so Caddy provisions certificates for .in as well; the ACME path is
 # answered here because this host block is more specific than the :80 catch-all

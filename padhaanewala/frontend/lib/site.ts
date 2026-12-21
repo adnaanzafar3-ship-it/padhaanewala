@@ -52,8 +52,9 @@ export const SITE = {
 /** `${SITE.address...}` in one line, for legal and contact copy. */
 export const SITE_ADDRESS_LINE = `${SITE.legalName}, ${SITE.address.street}, ${SITE.address.locality}, ${SITE.address.region} ${SITE.address.postalCode}, India`;
 
-export const SITE_URL =
-  (process.env.NEXT_PUBLIC_SITE_URL ?? `https://${SITE.domain}`).replace(/\/+$/, "");
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || `https://${SITE.domain}`
+).replace(/\/+$/, "");
 
 export const absoluteUrl = (path: string): string =>
   `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;

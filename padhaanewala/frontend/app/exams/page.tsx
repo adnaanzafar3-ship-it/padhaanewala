@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: "Entrance Exams",
     description:
-      "Browse all major entrance examinations in India — JEE Main, JEE Advanced, NEET UG, CUET, BITSAT, GATE, CAT, CLAT and more. Check eligibility, dates, pattern and fees.",
+      "Explore major Indian entrance exams — JEE Main, NEET UG, CUET, BITSAT, GATE, CAT, CLAT and more. Check eligibility, dates, pattern and fees.",
     path: "/exams",
   });
 }
