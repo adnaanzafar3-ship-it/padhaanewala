@@ -148,6 +148,17 @@ export function canonicalFor(path: string): string {
   return absoluteUrl(path);
 }
 
+/** True only for well-formed absolute `http(s)` canonical URLs. */
+export function isAbsoluteCanonicalUrl(value: string | null | undefined): boolean {
+  if (!value) return false;
+  try {
+    const parsed = new URL(value.trim());
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 /**
  * The Twitter/X handle, without the `@`. Declared once because the same string
  * is used by the `twitter:site` tag and by the `sameAs` list on the
@@ -233,6 +244,9 @@ export function seoIssues(page: SeoCheck): string[] {
   }
   if (!page.path.startsWith("/")) {
     issues.push(`${page.path}: canonical path must start with "/"`);
+  }
+  if (/[?#]/.test(page.path)) {
+    issues.push(`${page.path}: canonical path must not contain query string or hash`);
   }
   return issues;
 }

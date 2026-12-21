@@ -101,6 +101,28 @@ const PREVIEW_COPY: Readonly<Record<string, { title: string; description: string
     description:
       "Sign in to Padhaanewala or create a free account to save colleges, courses and scholarships across your devices.",
   },
+  "/forgot-password": {
+    title: "Reset your password",
+    description: "Request a password reset link for your Padhaanewala account.",
+  },
+  "/reset-password": {
+    title: "Choose a new password",
+    description: "Set a new password for your Padhaanewala account.",
+  },
+  "/verify-email": {
+    title: "Confirming your email",
+    description: "Confirming the email address on your Padhaanewala account.",
+  },
+  "/add-college": {
+    title: "Add Your College",
+    description:
+      "College owner or representative? Add your college to Padhaanewala. Every submission is reviewed by our team before it is published.",
+  },
+  "/suggest-college": {
+    title: "Suggest Colleges For Me",
+    description:
+      "Answer a short questionnaire about your course, rank, budget and preferences to get a personalised shortlist of colleges.",
+  },
 };
 
 function labelFromPath(path: string): string {

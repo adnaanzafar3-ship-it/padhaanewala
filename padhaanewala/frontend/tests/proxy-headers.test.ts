@@ -106,4 +106,18 @@ describe("proxy security headers", () => {
     expect(ordinary).toContain("display-capture=()");
     expect(ordinary).not.toContain("(self)");
   });
+
+  it("keeps /mock-tests publicly crawlable while redirecting /dashboard and /admin to /login", () => {
+    for (const path of ["/mock-tests", "/mock-tests/jee-main-sample"]) {
+      const res = responseFor(path, { prod: true });
+      expect(res.status, `${path} must not 307 to /login`).toBe(200);
+      expect(res.headers.get("location")).toBeNull();
+    }
+
+    for (const path of ["/dashboard", "/admin"]) {
+      const res = responseFor(path, { prod: true });
+      expect(res.status, `${path} must redirect unauthenticated users`).toBe(307);
+      expect(res.headers.get("location")).toContain(`/login?next=${encodeURIComponent(path)}`);
+    }
+  });
 });

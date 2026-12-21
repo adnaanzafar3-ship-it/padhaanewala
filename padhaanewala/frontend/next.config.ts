@@ -79,6 +79,7 @@ const nextConfig: NextConfig = {
   // strips it via `-Server`, but the app should not emit it when run directly.
   poweredByHeader: false,
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",

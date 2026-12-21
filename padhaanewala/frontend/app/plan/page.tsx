@@ -8,6 +8,7 @@ export const metadata: Metadata = pageMetadata({
     "Plan your mock tests and exam dates on a calendar, so your prep progress is visible day by day.",
   path: "/plan",
   noindex: true,
+  nofollow: true,
 });
 
 export default function PlannerPage() {

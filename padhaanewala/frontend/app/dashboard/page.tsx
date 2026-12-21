@@ -9,6 +9,7 @@ export const metadata: Metadata = pageMetadata({
     "Your account — the colleges you have saved and the updates we have sent you, in one place.",
   path: "/dashboard",
   noindex: true,
+  nofollow: true,
 });
 
 export default function Page() {

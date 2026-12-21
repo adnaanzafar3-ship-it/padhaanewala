@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   Send,
   CheckCircle2,
@@ -243,7 +244,10 @@ export function AdmissionForm({ compact = false }: { compact?: boolean }) {
 
   if (submitted) {
     return (
-      <div className="mx-auto max-w-md rounded-3xl border border-green-100 bg-green-50/70 p-10 text-center">
+      <div
+        role="status"
+        className="mx-auto max-w-md rounded-3xl border border-green-100 bg-green-50/70 p-10 text-center"
+      >
         <CheckCircle2 className="mx-auto h-12 w-12 text-green-600" />
         <h3 className="mt-4 text-xl font-bold text-gray-900">Thank you.</h3>
         <p className="mt-2 text-sm text-gray-600">Our counsellor will contact you.</p>
@@ -454,7 +458,11 @@ export function AdmissionForm({ compact = false }: { compact?: boolean }) {
           />
           <span>
             I consent to Padhaanewala storing these details and contacting me
-            about my admission enquiry.
+            about my admission enquiry, as described in the{" "}
+            <Link href="/legal/privacy" className="font-semibold text-purple-700 underline">
+              privacy policy
+            </Link>
+            .
           </span>
         </label>
         {errors.consent && <p className="text-xs text-red-600">{errors.consent}</p>}
@@ -473,6 +481,9 @@ export function AdmissionForm({ compact = false }: { compact?: boolean }) {
             </>
           )}
         </Button>
+        <p className="mt-2 text-center text-xs text-gray-500">
+          Free counselling · No spam · Your details stay private.
+        </p>
       </div>
     </form>
   );

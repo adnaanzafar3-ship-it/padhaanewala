@@ -1,11 +1,18 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import robots from "@/app/robots";
 import { LEGAL_NAV } from "@/lib/legal";
-import { NOINDEX_ROUTES, SITEMAP_PAGES, SITEMAP_SLUG_SECTIONS } from "@/lib/nav";
+import {
+  BETA_HIDDEN_ROUTES,
+  NOINDEX_ROUTES,
+  PRIVATE_ROUTES,
+  ROBOTS_DISALLOW,
+  SITEMAP_PAGES,
+  SITEMAP_SLUG_SECTIONS,
+} from "@/lib/nav";
 import {
   DESCRIPTION_MAX,
   TITLE_MAX,
@@ -15,6 +22,7 @@ import {
   collegeLd,
   eventLd,
   faqPageLd,
+  isAbsoluteCanonicalUrl,
   ldGraph,
   pageMetadata,
   scholarshipLd,
@@ -162,6 +170,18 @@ describe("seoIssues", () => {
       seoIssues({ path: "/bad", title: "ok", description: "x".repeat(DESCRIPTION_MAX + 1) }),
     ).toHaveLength(1);
     expect(seoIssues({ path: "colleges", title: "ok", description: "ok" })).toHaveLength(1);
+    expect(seoIssues({ path: "/colleges?city=delhi", title: "ok", description: "ok" })).toHaveLength(
+      1,
+    );
+    expect(seoIssues({ path: "/colleges#fees", title: "ok", description: "ok" })).toHaveLength(1);
+  });
+
+  it("validates absolute canonical override URLs", () => {
+    expect(isAbsoluteCanonicalUrl("https://example.com/article")).toBe(true);
+    expect(isAbsoluteCanonicalUrl("http://example.com/article")).toBe(true);
+    expect(isAbsoluteCanonicalUrl("/relative/path")).toBe(false);
+    expect(isAbsoluteCanonicalUrl("javascript:alert(1)")).toBe(false);
+    expect(isAbsoluteCanonicalUrl("")).toBe(false);
   });
 });
 
@@ -484,5 +504,225 @@ describe("AI crawler access & llms.txt (G9)", () => {
     expect(llms).toContain(`https://${SITE.domain}/exams`);
     expect(llms).not.toContain("www.padhaanewala.com");
     expect(llms).not.toContain("padhaanewala.in");
+  });
+});
+
+describe("§4.1 route classification and robots policy enforcement", () => {
+  function staticAppRoutes(dir = APP_DIR, prefix = ""): string[] {
+    const routes: string[] = [];
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isDirectory()) {
+        if (entry.name.startsWith("[") || entry.name === "api") continue;
+        routes.push(...staticAppRoutes(resolve(dir, entry.name), `${prefix}/${entry.name}`));
+      } else if (entry.name === "page.tsx") {
+        routes.push(prefix || "/");
+      }
+    }
+    return routes;
+  }
+
+  function metadataSourceFor(route: string): string {
+    const pageFile = routeFileFor(route);
+    const source = readFileSync(pageFile, "utf8");
+    if (source.includes("pageMetadata(")) return source;
+    const layoutFile = resolve(pageFile, "../layout.tsx");
+    return existsSync(layoutFile) ? readFileSync(layoutFile, "utf8") : source;
+  }
+
+  it("classifies every static route and requires pageMetadata() everywhere", () => {
+    const sitemapSet = new Set(SITEMAP_PAGES.map((p) => p.path));
+    const noindexSet = new Set<string>(NOINDEX_ROUTES);
+    const disallowedSet = new Set<string>([...BETA_HIDDEN_ROUTES, ...PRIVATE_ROUTES]);
+
+    for (const route of staticAppRoutes()) {
+      const buckets = [
+        sitemapSet.has(route) ? "sitemap" : null,
+        noindexSet.has(route) ? "noindex" : null,
+        disallowedSet.has(route) ? "disallow" : null,
+      ].filter(Boolean);
+
+      expect(buckets, `${route} must belong to exactly one index policy bucket`).toHaveLength(1);
+
+      const src = metadataSourceFor(route);
+      expect(src, `${route} must call pageMetadata()`).toContain("pageMetadata(");
+      expect(src, `${route} must not hand-roll a raw Metadata literal`).not.toMatch(
+        /export const metadata[^=]*=\s*\{/,
+      );
+    }
+  });
+
+  it("keeps NOINDEX_ROUTES crawlable (never in ROBOTS_DISALLOW) with follow:true", () => {
+    for (const route of NOINDEX_ROUTES) {
+      expect(ROBOTS_DISALLOW, `${route} must not be disallowed`).not.toContain(route);
+      const src = metadataSourceFor(route);
+      expect(src, `${route} must pass noindex: true`).toMatch(/noindex\s*:\s*true/);
+      expect(src, `${route} must stay follow: true`).not.toMatch(/nofollow\s*:\s*true/);
+    }
+  });
+
+  it("marks every beta/private page noindex:true and nofollow:true", () => {
+    for (const route of [...BETA_HIDDEN_ROUTES, ...PRIVATE_ROUTES]) {
+      const pageFile = routeFileFor(route);
+      if (!existsSync(pageFile)) continue;
+      const src = metadataSourceFor(route);
+      expect(src, `${route} must pass noindex: true`).toMatch(/noindex\s*:\s*true/);
+      expect(src, `${route} must pass nofollow: true`).toMatch(/nofollow\s*:\s*true/);
+    }
+  });
+});
+
+describe("§4.2 technical SEO rules", () => {
+  it("never keeps hand-edited robots.txt or sitemap.xml in public/", () => {
+    const publicDir = resolve(import.meta.dirname, "../public");
+    expect(existsSync(resolve(publicDir, "robots.txt"))).toBe(false);
+    expect(existsSync(resolve(publicDir, "sitemap.xml"))).toBe(false);
+  });
+
+  it("sets poweredByHeader: false and AVIF/WebP image formats in next.config.ts", () => {
+    const cfg = readFileSync(resolve(import.meta.dirname, "../next.config.ts"), "utf8");
+    expect(cfg).toContain("poweredByHeader: false");
+    expect(cfg).toContain('formats: ["image/avif", "image/webp"]');
+  });
+
+  it("marks not-found and error pages as noindex", () => {
+    const notFound = readFileSync(resolve(APP_DIR, "not-found.tsx"), "utf8");
+    expect(notFound).toContain("pageMetadata(");
+    expect(notFound).toMatch(/noindex\s*:\s*true/);
+
+    const err = readFileSync(resolve(APP_DIR, "error.tsx"), "utf8");
+    expect(err).toContain('name="robots" content="noindex, nofollow"');
+
+    const globalErr = readFileSync(resolve(APP_DIR, "global-error.tsx"), "utf8");
+    expect(globalErr).toContain('name="robots" content="noindex, nofollow"');
+  });
+
+  it("calls notFound() on every [slug] detail route (no soft 404s)", () => {
+    const dynamicRoutes = [
+      "colleges/[slug]/page.tsx",
+      "courses/[slug]/page.tsx",
+      "exams/[slug]/page.tsx",
+      "scholarships/[slug]/page.tsx",
+      "blog/[slug]/page.tsx",
+      "mock-tests/[slug]/page.tsx",
+      "legal/[slug]/page.tsx",
+    ];
+    for (const rel of dynamicRoutes) {
+      const src = readFileSync(resolve(APP_DIR, rel), "utf8");
+      expect(src, `${rel} must call notFound() for unknown slugs`).toMatch(/\bnotFound\(\)/);
+    }
+  });
+});
+
+describe("§4.5 brand entity consistency (GEO/LLMO)", () => {
+  const FRONTEND_DIR = resolve(import.meta.dirname, "..");
+  const FORBIDDEN_LITERALS = [
+    "padhaanewalaquery@gmail.com",
+    "9739153349",
+    "97391 53349",
+    "instagram.com/padhaanewala",
+    "linkedin.com/company/padhaanewala",
+    "youtube.com/@padhaanewala",
+    "x.com/padhaanewala",
+  ];
+
+  function tsxFiles(dir: string): string[] {
+    const out: string[] = [];
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = resolve(dir, entry.name);
+      if (entry.isDirectory()) out.push(...tsxFiles(full));
+      else if (entry.name.endsWith(".tsx") || entry.name.endsWith(".ts")) out.push(full);
+    }
+    return out;
+  }
+
+  it("reads NAP and social profile URLs exclusively from lib/site.ts", () => {
+    const targets = [
+      ...tsxFiles(APP_DIR),
+      ...tsxFiles(resolve(FRONTEND_DIR, "frontend/components")),
+    ];
+    for (const file of targets) {
+      const src = readFileSync(file, "utf8");
+      for (const literal of FORBIDDEN_LITERALS) {
+        expect(
+          src,
+          `${file} hardcodes "${literal}" — import from lib/site.ts instead`,
+        ).not.toContain(literal);
+      }
+    }
+  });
+});
+
+describe("§4.6 brand, local & reputation guards", () => {
+  const FRONTEND_DIR = resolve(import.meta.dirname, "..");
+
+  function sourceFiles(dir: string): string[] {
+    const out: string[] = [];
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = resolve(dir, entry.name);
+      if (entry.isDirectory()) out.push(...sourceFiles(full));
+      else if (entry.name.endsWith(".tsx") || entry.name.endsWith(".ts")) out.push(full);
+    }
+    return out;
+  }
+
+  it("contains no hardcoded phone numbers or aggregateRating outside lib/site.ts / lib/seo.ts", () => {
+    const targets = [
+      ...sourceFiles(APP_DIR),
+      ...sourceFiles(resolve(FRONTEND_DIR, "frontend/components")),
+    ];
+    for (const file of targets) {
+      const src = readFileSync(file, "utf8");
+      expect(src, `${file} must not hardcode a phone number`).not.toMatch(
+        /\+91[\s-]?\d{4,}|tel:\+?\d{6,}|wa\.me\/\d{6,}/,
+      );
+      expect(src, `${file} must emit aggregateRating only via collegeLd()`).not.toContain(
+        "aggregateRating",
+      );
+    }
+  });
+
+  it("retains the statutory grievance-officer production build gate in next.config.ts", () => {
+    const cfg = readFileSync(resolve(FRONTEND_DIR, "next.config.ts"), "utf8");
+    expect(cfg).toContain("NEXT_PUBLIC_GRIEVANCE_OFFICER_NAME");
+    expect(cfg).toContain('process.env.APP_ENV === "production"');
+  });
+});
+
+describe("§4.8 privacy-first measurement guard", () => {
+  const FRONTEND_DIR = resolve(import.meta.dirname, "..");
+
+  it("installs no third-party analytics or session-recording SDKs while legal copy promises none", () => {
+    const pkg = JSON.parse(readFileSync(resolve(FRONTEND_DIR, "package.json"), "utf8")) as {
+      dependencies?: Record<string, string>;
+      devDependencies?: Record<string, string>;
+    };
+    const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
+    const forbidden = [
+      "@vercel/analytics",
+      "@sentry/",
+      "react-ga",
+      "mixpanel",
+      "posthog",
+      "amplitude",
+      "@segment/",
+      "hotjar",
+    ];
+    for (const prefix of forbidden) {
+      expect(
+        deps.filter((name) => name.startsWith(prefix)),
+        `Found third-party tracker package matching "${prefix}" — update lib/legal.ts first`,
+      ).toEqual([]);
+    }
+
+    const layout = readFileSync(resolve(APP_DIR, "layout.tsx"), "utf8");
+    for (const host of [
+      "googletagmanager.com",
+      "google-analytics.com",
+      "connect.facebook.net",
+      "clarity.ms",
+      "hotjar.com",
+    ]) {
+      expect(layout, `layout.tsx injects tracker host "${host}"`).not.toContain(host);
+    }
   });
 });

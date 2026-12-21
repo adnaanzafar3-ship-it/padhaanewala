@@ -124,7 +124,7 @@ export function ContactForm() {
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="contact-email">Email *</Label>
+          <Label htmlFor="contact-email">Email (optional)</Label>
           <Input
             id="contact-email"
             name="email"
@@ -191,6 +191,9 @@ export function ContactForm() {
           </>
         )}
       </Button>
+      <p className="text-center text-xs text-gray-500">
+        No spam · We reply within 24 hours on business days.
+      </p>
     </form>
   );
 }

@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
 import { FileQuestion, ArrowRight, Home } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Page not found",
+  description: "We could not find the page you are looking for on padhaanewala.",
+  path: "/not-found",
+  noindex: true,
+  nofollow: true,
+});
 
 export default function NotFound() {
   return (

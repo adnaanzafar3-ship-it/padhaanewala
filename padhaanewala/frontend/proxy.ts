@@ -100,7 +100,14 @@ const PROCTORING_PREFIX = "/mock-tests";
  * data source, and the client-side admin guard handles the role-based UX.
  */
 const REFRESH_COOKIE_NAME = "pdw_refresh";
-const PROTECTED_PREFIXES = ["/dashboard", "/admin", PROCTORING_PREFIX] as const;
+/**
+ * Only account/admin surfaces are redirected to `/login` at the edge.
+ * `/mock-tests` and `/mock-tests/[slug]` are public, sitemap-listed catalogue
+ * pages; keeping them out of this list stops crawlers from hitting a 307 to
+ * `/login` (noindex). Attempt creation stays authenticated server-side at
+ * `POST /api/v1/mock-tests/{ref}/start`.
+ */
+const PROTECTED_PREFIXES = ["/dashboard", "/admin"] as const;
 
 const DENIED_FEATURES = [
   "accelerometer",

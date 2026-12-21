@@ -8,6 +8,7 @@ export const metadata: Metadata = pageMetadata({
   description: "Padhaanewala admin console for managing colleges, students, leads, content and analytics.",
   path: "/admin",
   noindex: true,
+  nofollow: true,
 });
 
 export default function AdminPage() {

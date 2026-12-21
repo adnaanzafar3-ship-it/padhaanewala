@@ -37,6 +37,7 @@ export default function Error({
 
   return (
     <section className="mx-auto flex min-h-[60vh] flex-col items-center justify-center px-4 py-16 text-center">
+      <meta name="robots" content="noindex, nofollow" />
       <div className="grid h-16 w-16 place-items-center rounded-2xl bg-orange-100 text-orange-500">
         <AlertTriangle className="h-8 w-8" />
       </div>

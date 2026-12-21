@@ -288,7 +288,14 @@ export const PRIVATE_ROUTES = ["/admin", "/api"] as const;
  * advertising its authentication page for indexing. `app/login/page.tsx` now
  * carries `noindex` via `pageMetadata()`.
  */
-export const NOINDEX_ROUTES = ["/login"] as const;
+export const NOINDEX_ROUTES = [
+  "/login",
+  "/forgot-password",
+  "/reset-password",
+  "/verify-email",
+  "/add-college",
+  "/suggest-college",
+] as const;
 
 /** True when `pathname` is `NOINDEX_ROUTES` or a child of one. */
 export function isNoindex(pathname: string): boolean {

@@ -10,6 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Enter your entrance exam rank, course, state and budget to get a personalised shortlist of colleges that match your profile.",
     path: "/college-predictor",
     noindex: true,
+    nofollow: true,
   });
 }
 

@@ -40,6 +40,7 @@ export default function GlobalError({
     <html lang="en-IN">
       <head>
         <title>Something went wrong</title>
+        <meta name="robots" content="noindex, nofollow" />
       </head>
       <body className="flex min-h-screen flex-col items-center justify-center bg-white px-4 text-center font-sans text-gray-900">
         <div className="grid h-16 w-16 place-items-center rounded-2xl bg-orange-100 text-orange-500">

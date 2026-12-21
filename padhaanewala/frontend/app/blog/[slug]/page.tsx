@@ -12,7 +12,13 @@ import { getRelatedPosts } from "@/lib/data/blog";
 import { resolveBlogPost, resolveBlogPosts, resolveSlugs } from "@/lib/content";
 import { formatDate } from "@/lib/utils";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { blogPostingLd, breadcrumbLd, ldGraph, pageMetadata } from "@/lib/seo";
+import {
+  blogPostingLd,
+  breadcrumbLd,
+  isAbsoluteCanonicalUrl,
+  ldGraph,
+  pageMetadata,
+} from "@/lib/seo";
 import { isSubstantiveBlogPost } from "@/lib/seo-quality";
 import { Badge } from "@/components/ui/Badge";
 import { ArticleCard } from "@/components/blog/BlogExplorer";
@@ -64,8 +70,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     noindex: !isSubstantiveBlogPost(post),
   });
 
-  return post.canonicalUrl
-    ? { ...seo, alternates: { canonical: post.canonicalUrl } }
+  return isAbsoluteCanonicalUrl(post.canonicalUrl)
+    ? { ...seo, alternates: { canonical: post.canonicalUrl!.trim() } }
     : seo;
 }
 
@@ -145,6 +151,19 @@ export default async function BlogDetailPage({ params }: PageProps) {
           <Badge key={t} variant="gray">#{t}</Badge>
         ))}
       </div>
+
+      <p className="mt-6 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-500">
+        Published by <strong className="font-semibold text-slate-700">{post.author}</strong> on{" "}
+        {formatDate(post.date)}. Learn more about our{" "}
+        <Link href="/about" className="font-medium text-purple-700 hover:underline">
+          data integrity &amp; editorial standards
+        </Link>{" "}
+        or{" "}
+        <Link href="/contact" className="font-medium text-purple-700 hover:underline">
+          report a correction
+        </Link>
+        .
+      </p>
 
       <div className="mt-10 rounded-3xl border border-purple-100 bg-gradient-to-r from-purple-50 to-indigo-50 p-6 text-center">
         <h2 className="font-display text-xl font-extrabold text-purple-950">Want personalised admission guidance?</h2>
