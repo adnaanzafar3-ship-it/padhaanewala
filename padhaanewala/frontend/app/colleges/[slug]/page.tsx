@@ -5,6 +5,7 @@ import { resolveCollege, resolveColleges, resolveSlugs } from "@/lib/content";
 import { getSimilarColleges } from "@/lib/data/colleges";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
+  TITLE_MAX,
   breadcrumbLd,
   collegeLd,
   faqPageLd,
@@ -63,8 +64,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     .filter(Boolean)
     .join(" ");
 
+  const suffix = college.city
+    ? `, ${college.city} — Fees & Placements`
+    : " — Fees & Placements";
+  const citySuffix = college.city ? `, ${college.city}` : "";
+  const title =
+    `${college.name}${suffix}`.length <= TITLE_MAX
+      ? `${college.name}${suffix}`
+      : citySuffix && `${college.name}${citySuffix}`.length <= TITLE_MAX
+        ? `${college.name}${citySuffix}`
+        : college.name;
+
   return pageMetadata({
-    title: college.name,
+    title,
     description,
     path: `/colleges/${college.slug}`,
     // `article` rather than `website`: a college page is a standalone document

@@ -27,7 +27,7 @@ export interface SeoAuditCatalogEntry {
 
 const PREVIEW_COPY: Readonly<Record<string, { title: string; description: string }>> = {
   "/": {
-    title: SITE.tagline,
+    title: "Colleges in India: Fees, Cutoffs & Compare",
     description:
       "Search colleges across India by course, fees, entrance exam and placements. Compare them side by side and get free admission guidance.",
   },

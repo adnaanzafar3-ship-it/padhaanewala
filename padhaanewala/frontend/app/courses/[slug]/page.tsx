@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     course.description.trim() ||
     `${course.name} (${course.level}${course.duration ? `, ${course.duration}` : ""}): overview, eligibility, career options and colleges in India.`;
   return pageMetadata({
-    title: `${course.name} — Course Details`,
+    title: `${course.name} — Fees, Eligibility & Scope`,
     description,
     path: `/courses/${course.slug}`,
     type: "article",

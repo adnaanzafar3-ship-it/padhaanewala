@@ -12,6 +12,14 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "Articles and guides on admissions, NEET, AYUSH, scholarships, careers, exams and college guides from the Padhaanewala editorial team.",
     path: "/blog",
+    keywords: [
+      "college admission guide india",
+      "how to choose a college after 12th",
+      "neet ayush counselling guide",
+      "entrance exam preparation tips",
+      "scholarship application guide",
+      "career guidance indian students",
+    ],
   });
 }
 

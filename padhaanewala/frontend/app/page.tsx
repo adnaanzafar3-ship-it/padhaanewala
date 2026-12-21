@@ -22,7 +22,6 @@ import {
   resolveScholarships,
 } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
-import { SITE } from "@/lib/site";
 
 export const revalidate = 300;
 
@@ -34,10 +33,19 @@ export const revalidate = 300;
  * every other route.
  */
 export const metadata = pageMetadata({
-  title: SITE.tagline,
+  title: "Colleges in India: Fees, Cutoffs & Compare",
   description:
     "Search colleges across India by course, fees, entrance exam and placements. Compare them side by side and get free admission guidance.",
   path: "/",
+  keywords: [
+    "padhaanewala",
+    "colleges in india",
+    "college search india",
+    "compare colleges side by side",
+    "free admission counselling india",
+    "entrance exams and mock tests",
+    "scholarships after 12th",
+  ],
 });
 
 export default async function HomePage() {

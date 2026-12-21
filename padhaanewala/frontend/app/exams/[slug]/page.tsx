@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     });
   }
   return pageMetadata({
-    title: `${exam.shortName} — Exam Details`,
+    title: `${exam.shortName} — Dates, Pattern & Fees`,
     description: `${exam.shortName} (${exam.name}): eligibility, application dates, exam pattern, fees and FAQs. Conducted by ${exam.conductingBody}.`,
     path: `/exams/${exam.slug}`,
     type: "article",

@@ -48,15 +48,18 @@ export const OG_IMAGE_ALT = `${SITE.name} — ${SITE.tagline}`;
  */
 export const SITE_KEYWORDS = [
   "padhaanewala",
-  "college discovery",
-  "college search india",
-  "compare colleges",
-  "engineering colleges",
-  "medical colleges",
-  "mba colleges",
-  "entrance exams",
-  "mock tests",
-  "scholarships",
+  "college discovery india",
+  "best colleges in india",
+  "compare colleges india",
+  "engineering colleges india",
+  "medical colleges india",
+  "mba colleges india",
+  "college fees and placements",
+  "entrance exams india",
+  "jee main neet cuet",
+  "free mock tests online",
+  "scholarships for indian students",
+  "free admission counselling india",
 ];
 
 export interface OgImage {

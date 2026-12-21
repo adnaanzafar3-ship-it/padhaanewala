@@ -16,6 +16,15 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Explore Colleges",
     description: `Browse and compare ${data.length.toLocaleString("en-IN")} colleges in India. Filter by course, fees, entrance exam, location, placements and more.`,
     path: "/colleges",
+    keywords: [
+      "best colleges in india",
+      "top engineering colleges india",
+      "medical colleges in india",
+      "mba colleges fees and placements",
+      "colleges by entrance exam",
+      "college cutoffs and rankings",
+      "nirf ranked colleges",
+    ],
   });
 }
 
@@ -32,11 +41,15 @@ export default async function Page() {
   const faqs: Faq[] = [
     {
       q: "How many colleges can I explore on padhaanewala?",
-      a: `You can browse ${colleges.length.toLocaleString("en-IN")} colleges currently listed in our catalogue and filter them by course, city, state, fees and entrance exams.`,
+      a: `You can browse ${colleges.length.toLocaleString("en-IN")} colleges currently listed in our catalogue across major hubs like Bengaluru, Mumbai, Pune, Delhi NCR, Chennai, Hyderabad and Kolkata, and filter by course, city, state, fees and entrance exams.`,
     },
     {
-      q: "Can I compare colleges side by side?",
-      a: "Yes. Use the Compare Colleges tool to evaluate fees, placements, ratings and entrance exams side by side before applying.",
+      q: "What details should I check when comparing engineering, medical or MBA colleges?",
+      a: "Check NIRF ranking, NAAC accreditation, total tuition and hostel fees, median placement package (ROI), accepted entrance exams (JEE Main, JEE Advanced, NEET UG, CAT, CUET), and official cutoffs.",
+    },
+    {
+      q: "Can I compare government and private colleges side by side?",
+      a: "Yes. Use the Compare Colleges tool to evaluate up to four government or private colleges side by side on fees, placements, ratings, hostels and entrance exams before applying.",
     },
     {
       q: "Does padhaanewala sell college rankings or charge students?",

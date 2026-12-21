@@ -21,6 +21,13 @@ export const metadata: Metadata = pageMetadata({
   description:
     "College admission guides, entrance exam tips, counselling strategies and career advice — all curated for Indian students.",
   path: "/resources",
+  keywords: [
+    "college admission resources india",
+    "counselling checklist for students",
+    "entrance exam guides",
+    "career advice after 12th",
+    "student admission planner",
+  ],
 });
 
 /**

@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     });
   }
   return pageMetadata({
-    title: `${scholarship.name} — Scholarship Details`,
+    title: `${scholarship.name} — Eligibility & Apply`,
     description: `${scholarship.provider}: ${scholarship.eligibility}`,
     path: `/scholarships/${encodeURIComponent(scholarship.id)}`,
     type: "article",

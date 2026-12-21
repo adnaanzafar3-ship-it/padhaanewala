@@ -9,6 +9,13 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Read and write reviews for colleges across India. See ratings for academics, placements, campus life and more from students and alumni.",
   path: "/reviews",
+  keywords: [
+    "college reviews india",
+    "student college ratings",
+    "placement reviews engineering colleges",
+    "hostel and campus life reviews",
+    "alumni reviews indian colleges",
+  ],
 });
 
 export default async function ReviewsPage() {

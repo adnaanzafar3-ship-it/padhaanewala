@@ -13,6 +13,15 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "Explore major Indian entrance exams — JEE Main, NEET UG, CUET, BITSAT, GATE, CAT, CLAT and more. Check eligibility, dates, pattern and fees.",
     path: "/exams",
+    keywords: [
+      "entrance exams in india",
+      "jee main dates and eligibility",
+      "jee advanced exam pattern",
+      "neet ug syllabus and dates",
+      "cuet ug application and colleges",
+      "cat gate clat entrance exams",
+      "national entrance exam calendar",
+    ],
   });
 }
 
@@ -22,11 +31,15 @@ export default async function ExamsPage() {
   const faqs: Faq[] = [
     {
       q: "Which entrance exams can I track on padhaanewala?",
-      a: `Browse ${exams.length.toLocaleString("en-IN")} entrance exams across engineering, medical, management, law and university admissions with eligibility, fees, patterns and official links.`,
+      a: `Browse ${exams.length.toLocaleString("en-IN")} national and state entrance exams — including JEE Main, JEE Advanced, NEET UG, CUET UG, CAT, GATE, CLAT, BITSAT, IPMAT, COMEDK and MHT-CET — with eligibility, fees, patterns and official links.`,
+    },
+    {
+      q: "Which official counselling portals handle college seat allotment?",
+      a: "Engineering seats at IITs, NITs, IIITs and GFTIs go through JoSAA (and CSAB special rounds). All India Quota MBBS/BDS seats use MCC, AYUSH seats (BAMS/BHMS) use AACCC, and central universities use portals such as DU CSAS.",
     },
     {
       q: "Should I verify exam dates with the official conducting body?",
-      a: "Yes. Always confirm registration deadlines, exam dates and eligibility criteria in the latest official notification published by the conducting authority.",
+      a: "Yes. Always confirm registration deadlines, exam dates, syllabus and eligibility criteria in the latest official notification published by the conducting authority.",
     },
   ];
 

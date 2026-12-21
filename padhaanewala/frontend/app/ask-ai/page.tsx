@@ -13,6 +13,13 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Chat with Padhaanewala AI — your education assistant. Ask about colleges, courses, exams, scholarships and admission processes.",
   path: "/ask-ai",
+  keywords: [
+    "ai college counsellor india",
+    "education ai assistant",
+    "ask questions about colleges",
+    "ai exam and scholarship guide",
+    "college shortlisting ai",
+  ],
 });
 
 export default function AskAiPage() {

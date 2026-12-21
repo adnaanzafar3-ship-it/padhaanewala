@@ -12,6 +12,15 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Scholarships",
     description: `Discover ${data.length} merit-based and need-based scholarships for Indian students — national schemes, private foundations and college-specific support.`,
     path: "/scholarships",
+    keywords: [
+      "scholarships for indian students",
+      "government scholarships india",
+      "scholarships after 12th",
+      "national scholarship portal nsp",
+      "post matric scholarship eligibility",
+      "central sector scholarship scheme",
+      "merit cum means scholarship india",
+    ],
   });
 }
 
@@ -26,11 +35,15 @@ export default async function Page() {
   const faqs: Faq[] = [
     {
       q: "How many scholarships are listed on padhaanewala?",
-      a: `You can explore ${scholarships.length.toLocaleString("en-IN")} government and private scholarship schemes covering merit-based, need-based and category-specific financial aid.`,
+      a: `You can explore ${scholarships.length.toLocaleString("en-IN")} government and private scholarship schemes covering merit-based, need-based and category-specific (SC, ST, OBC, EWS, minority) financial aid.`,
     },
     {
-      q: "Where should I submit my scholarship application?",
-      a: "Always apply directly on the official scholarship portal linked on each scholarship detail page and verify documents and deadlines before submitting.",
+      q: "Which government scholarship portals should Indian students check?",
+      a: "Central schemes — including Central Sector, Post-Matric and AICTE Pragati, Saksham and Swanath — run on the National Scholarship Portal (NSP) via One-Time Registration and DBT. Major state portals include SSP Karnataka, MahaDBT (Maharashtra) and UP Scholarship.",
+    },
+    {
+      q: "Are private and corporate CSR scholarships available after Class 12?",
+      a: "Yes. Programs such as Reliance Foundation Scholarships and HDFC Bank Parivartan ECSS offer need- and merit-based financial aid alongside government schemes. Always verify eligibility, income limits and deadlines on the official portal before applying.",
     },
   ];
 

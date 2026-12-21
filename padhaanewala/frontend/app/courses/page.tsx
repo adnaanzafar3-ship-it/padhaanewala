@@ -13,6 +13,15 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Explore Courses",
     description: `Browse ${data.length} degrees and specializations — B.Tech, MBA, BBA, B.Sc, Law, Pharmacy and more — offered by colleges across India.`,
     path: "/courses",
+    keywords: [
+      "courses after 12th india",
+      "btech specializations india",
+      "mba programs india",
+      "bba bca eligibility and fees",
+      "mbbs bams pharmacy courses",
+      "ug pg courses india",
+      "degree career options",
+    ],
   });
 }
 
@@ -25,11 +34,15 @@ export default async function Page() {
   const faqs: Faq[] = [
     {
       q: "How many courses are listed on padhaanewala?",
-      a: `padhaanewala currently lists ${courses.length.toLocaleString("en-IN")} undergraduate, postgraduate, diploma and doctoral courses across Indian institutions.`,
+      a: `padhaanewala currently lists ${courses.length.toLocaleString("en-IN")} undergraduate, postgraduate, diploma and doctoral degrees across India — including B.Tech, MBBS, BDS, BAMS, BHMS, B.Pharm, MBA, BBA, BCA and LLB / BA LLB.`,
     },
     {
-      q: "What details can I check for each course?",
-      a: "Open any course page to review duration, typical eligibility, career options and colleges offering that degree.",
+      q: "How do I choose the right course after Class 12?",
+      a: "Compare eligibility criteria, course duration, average fees, accepted entrance exams (JEE Main, NEET UG, CUET UG, CLAT, IPMAT) and long-term career scope on each course page before shortlisting colleges.",
+    },
+    {
+      q: "Which medical and AYUSH degrees can I explore?",
+      a: "You can compare MBBS, BDS, BAMS (Ayurveda), BHMS (Homeopathy), B.Pharm and nursing options, along with colleges offering each program.",
     },
   ];
 

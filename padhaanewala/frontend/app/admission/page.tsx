@@ -19,6 +19,13 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Get free admission counselling from Padhaanewala. Fill in your details and our expert counsellors will contact you with a personalised admission plan.",
   path: "/admission",
+  keywords: [
+    "free admission counselling india",
+    "college admission help after 12th",
+    "btech mba mbbs admission guidance",
+    "college shortlisting counsellor",
+    "online admission counselling",
+  ],
 });
 
 const STEPS = [
